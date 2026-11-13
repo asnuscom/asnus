@@ -224,7 +224,7 @@
           <h3 class="text-lg font-bold text-slate-900">Tüm Çevrimiçi Araçlar</h3>
           <p class="text-xs text-slate-500">İhtiyacınız olan aracı seçin veya doğrudan sayfa içinde kullanın</p>
         </div>
-        <span id="tool-count-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">13 Araç</span>
+        <span id="tool-count-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">21 Araç</span>
       </div>
 
       <div id="tools-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -526,14 +526,166 @@
             <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-lg mb-3">
               ⛽
             </div>
-            <h4 class="font-bold text-slate-900 text-base">Yakıt Tüketimi & Yol Masrafı</h4>
+            <h4 class="font-bold text-slate-900 text-base">Yakıt Tüketimi & Masraf</h4>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Gidilecek mesafe (km), 100 km'deki ortalama tüketim ve güncel litre fiyatına göre seyahatinizin toplam yakıt masrafını hesaplayın.
+              Gidilecek mesafe (km), 100 km'deki ortalama tüketim ve güncel litre fiyatına göre toplam yakıt masrafını hesaplayın.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100">
             <button onclick="openQuickModal('fuel')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
               <span>Masraf Hesapla</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 11. IBAN Doğrulama & Banka Bulucu -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="iban dogrulama banka bulucu tr iban check ziraat garanti is bankasi bilesenleri">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center font-bold text-lg mb-3">
+              💳
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">IBAN Doğrulama & Banka Bulucu</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              26 haneli TR IBAN'ının geçerliliğini MOD-97 kuralıyla denetleyin ve hangi bankaya ait olduğunu anında öğrenin.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('iban')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>IBAN Kontrol Et</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 12. Hesap Bölüştürme & Bahşiş Hesaplayıcı -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="hesap bolusturme bahsis hesaplama bill splitter adisyon kisi basi odecek restoran cafe">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">
+              🍽️
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Hesap Bölüştürme & Bahşiş</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Restoran veya kafede gelen adisyonu bahşiş oranı ekleyerek arkadaşlarınız arasında kişi başı eşit olarak paylaştırın.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('billsplit')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>Hesabı Paylaştır</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 13. İki Tarih Arası Gün Sayısı -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="tarih hesaplama iki tarih arasi kac gun hafta ay is gunu takvim">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-lg mb-3">
+              📅
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">İki Tarih Arası Gün Sayısı</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              İki tarih arasındaki toplam gün, hafta, ay ve hafta sonu tatilleri hariç net iş günü farkını anında hesaplayın.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('datediff')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>Gün Say</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 14. Büyük / Küçük Harf Çevirici -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="metin" data-name="buyuk harf kucuk harf cevirici turkce karakter baslik duzeni case converter">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center font-bold text-lg mb-3">
+              Aa
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Büyük / Küçük Harf Çevirici</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Yazılarınızı tek tıkla TÜMÜ BÜYÜK (İ/I uyumlu), tümü küçük, Baş Harfleri Büyük veya Başlık Formatına dönüştürün.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('case')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>Metni Dönüştür</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 15. Altın & Döviz Kâr-Zarar Hesaplayıcı -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="altin doviz kar zarar hesaplama gram altin ceyrek dolar euro getiri yuzdesi">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-yellow-100 text-yellow-700 flex items-center justify-center font-bold text-lg mb-3">
+              🪙
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Altın & Döviz Kâr / Zarar</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Aldığınız fiyat, güncel satış fiyatı ve miktarı girerek net kâr/zarar tutarınızı ve yüzde getirinizi görün.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('goldcalc')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>Kârı Hesapla</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 16. Pratik Birim Çevirici -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="birim cevirici uzunluk agirlik sicaklik metre km mil inc pound celsius fahrenheit">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg mb-3">
+              📐
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Pratik Birim Çevirici</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Metre/Kilometre/Mil/İnç, Kilogram/Pound(lbs) ve °C/°F sıcaklık birimlerini anlık olarak birbirine dönüştürün.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('unit')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>Birim Çevir</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 17. Pomodoro & Odaklanma Sayacı -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="egitim" data-name="pomodoro sayaci odaklanma zamanlayici kronometre 25 dakika calisma ders calisma verimlilik">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-bold text-lg mb-3">
+              🍅
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Pomodoro Odaklanma Sayacı</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              25 dakika çalışma ve 5 dakika mola döngüleriyle çalışma ve ders motivasyonunuzu zirvede tutan geri sayım aracı.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('timer')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>Sayacı Başlat</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 18. Roma Rakamı Çevirici -->
+        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="egitim" data-name="roma rakami cevirici roman numerals sayi rakam mmxxvi i v x l c d m">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center font-bold text-lg mb-3">
+              🏛️
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Roma Rakamı Çevirici</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Normal sayıları (Örn: 2026) Roma rakamına (MMXXVI) veya Roma rakamlarını normal sayılara anında çevirin.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="openQuickModal('roman')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
+              <span>Rakam Çevir</span>
               <span>→</span>
             </button>
           </div>
@@ -821,6 +973,197 @@
         </div>
       </div>
 
+      <!-- 11. IBAN Modal -->
+      <div id="modal-content-iban" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>💳</span> IBAN Doğrulama & Banka Bulucu
+        </h3>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">TR ile Başlayan 26 Haneli IBAN</label>
+          <input type="text" id="m-iban-val" value="TR33 0006 1005 1978 6451 2309 01" oninput="checkModalIBAN()" placeholder="TR..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-slate-900">
+        </div>
+        <div id="m-iban-result-box" class="bg-violet-50 border border-violet-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-violet-950">
+          <div class="flex justify-between"><span>Durum:</span><strong id="m-iban-status" class="text-emerald-700 font-bold">✓ Geçerli IBAN</strong></div>
+          <div class="flex justify-between"><span>Banka:</span><strong id="m-iban-bank" class="text-violet-900 font-bold">Garanti BBVA</strong></div>
+          <div class="flex justify-between border-t border-violet-200 pt-1 text-[11px]"><span>Formatlı:</span><strong id="m-iban-formatted" class="text-slate-800">TR33 0006 1005 1978 6451 2309 01</strong></div>
+        </div>
+      </div>
+
+      <!-- 12. Bill Split Modal -->
+      <div id="modal-content-billsplit" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>🍽️</span> Hesap Bölüştürme & Bahşiş Hesaplayıcı
+        </h3>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Toplam Hesap Tutarı (TL)</label>
+          <input type="number" id="m-split-total" value="1850" oninput="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Bahşiş Oranı (%)</label>
+            <select id="m-split-tip" onchange="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
+              <option value="0">%0 (Bahşiş Yok)</option>
+              <option value="5">%5</option>
+              <option value="10" selected>%10 (Standart)</option>
+              <option value="15">%15 (İyi Servis)</option>
+              <option value="20">%20 (Harika Servis)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Kişi Sayısı</label>
+            <input type="number" id="m-split-people" value="4" min="1" max="50" oninput="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+          </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-emerald-950">
+          <div class="flex justify-between"><span>Bahşiş Tutarı:</span><strong id="m-split-tip-total" class="text-emerald-700">185 TL</strong></div>
+          <div class="flex justify-between"><span>Genel Toplam:</span><strong id="m-split-grand-total">2.035 TL</strong></div>
+          <div class="flex justify-between text-sm font-bold border-t border-emerald-200 pt-1"><span>Kişi Başı Ödenecek:</span><strong id="m-split-per-person" class="text-brand-800 text-base">508,75 TL</strong></div>
+        </div>
+      </div>
+
+      <!-- 13. Date Diff Modal -->
+      <div id="modal-content-datediff" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>📅</span> İki Tarih Arası Gün Sayısı
+        </h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Başlangıç Tarihi</label>
+            <input type="date" id="m-date-start" onchange="calcModalDateDiff()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Bitiş Tarihi</label>
+            <input type="date" id="m-date-end" onchange="calcModalDateDiff()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+          </div>
+        </div>
+        <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-cyan-950">
+          <div class="flex justify-between"><span>Toplam Gün Farkı:</span><strong id="m-date-days" class="text-base text-cyan-800 font-bold">45 Gün</strong></div>
+          <div class="flex justify-between"><span>Hafta & Artık Gün:</span><strong id="m-date-weeks">6 Hafta 3 Gün</strong></div>
+          <div class="flex justify-between border-t border-cyan-200 pt-1"><span>Hafta Sonu Hariç (İş Günü):</span><strong id="m-date-workdays" class="text-slate-900 font-bold">32 İş Günü</strong></div>
+        </div>
+      </div>
+
+      <!-- 14. Case Converter Modal -->
+      <div id="modal-content-case" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>Aa</span> Büyük / Küçük Harf Çevirici
+        </h3>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Dönüştürülecek Metin</label>
+          <textarea id="m-case-input" rows="3" placeholder="Metninizi buraya yapıştırın..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-500">İstanbul Boğazı ve Türkiye'nin Eşsiz Güzellikleri</textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <button onclick="convertCase('upper')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800">TÜMÜ BÜYÜK</button>
+          <button onclick="convertCase('lower')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800">tümü küçük</button>
+          <button onclick="convertCase('capitalize')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800">Baş Harfler Büyük</button>
+          <button onclick="convertCase('title')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800">Başlık Düzeni</button>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs font-bold text-slate-700">Dönüştürülen Metin</span>
+            <button onclick="copyCaseResult()" id="btn-copy-case" class="text-[11px] font-bold text-pink-700 hover:underline">Kopyala</button>
+          </div>
+          <textarea id="m-case-output" rows="3" readonly class="w-full bg-pink-50 border border-pink-200 rounded-xl p-3 text-xs text-pink-950 font-medium"></textarea>
+        </div>
+      </div>
+
+      <!-- 15. Gold & Currency Calc Modal -->
+      <div id="modal-content-goldcalc" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>🪙</span> Altın & Döviz Kâr-Zarar Hesaplayıcı
+        </h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Alış Fiyatı (Birim TL)</label>
+            <input type="number" id="m-gold-buy" value="2850" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Güncel Satış (Birim TL)</label>
+            <input type="number" id="m-gold-sell" value="3120" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Miktar (Gram / Adet)</label>
+          <input type="number" id="m-gold-amount" value="50" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-yellow-950">
+          <div class="flex justify-between"><span>Toplam Maliyet:</span><strong id="m-gold-cost">142.500 TL</strong></div>
+          <div class="flex justify-between"><span>Güncel Değer:</span><strong id="m-gold-val">156.000 TL</strong></div>
+          <div class="flex justify-between text-sm font-bold border-t border-yellow-200 pt-1"><span>Net Kâr / Zarar:</span><strong id="m-gold-profit" class="text-emerald-700">+13.500 TL (%9.47)</strong></div>
+        </div>
+      </div>
+
+      <!-- 16. Unit Converter Modal -->
+      <div id="modal-content-unit" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>📐</span> Pratik Birim Çevirici
+        </h3>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Kategori</label>
+          <select id="m-unit-cat" onchange="updateUnitOptions(); calcModalUnit();" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="length">Uzunluk (Metre, Km, Mil, İnç, Feet)</option>
+            <option value="weight">Ağırlık (Kg, Gram, Pound/lbs, Ons)</option>
+            <option value="temp">Sıcaklık (°C, °F, Kelvin)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Dönüştürülecek Değer</label>
+          <input type="number" id="m-unit-val" value="10" oninput="calcModalUnit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 block mb-1">Giriş Birimi</label>
+            <select id="m-unit-from" onchange="calcModalUnit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold"></select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 block mb-1">Çıkış Birimi</label>
+            <select id="m-unit-to" onchange="calcModalUnit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold"></select>
+          </div>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-xs font-mono text-center text-indigo-950">
+          <span class="text-slate-500 text-[11px] block">Sonuç:</span>
+          <strong id="m-unit-result" class="text-lg font-black text-indigo-900 mt-0.5 block">10 Kilometre = 6.21 Mil</strong>
+        </div>
+      </div>
+
+      <!-- 17. Pomodoro Timer Modal -->
+      <div id="modal-content-timer" class="hidden space-y-4 text-center">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center justify-center gap-2">
+          <span>🍅</span> Pomodoro Odaklanma Sayacı
+        </h3>
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl text-xs font-bold">
+          <button id="btn-pomo-work" onclick="setPomoMode('work')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-slate-900">25 dk Çalışma</button>
+          <button id="btn-pomo-break" onclick="setPomoMode('break')" class="px-3 py-1.5 rounded-lg text-slate-600">5 dk Mola</button>
+        </div>
+        <div class="py-4">
+          <span id="pomo-display" class="text-5xl font-black font-mono text-slate-900 tracking-wider">25:00</span>
+        </div>
+        <div class="flex justify-center gap-3">
+          <button id="btn-pomo-start" onclick="togglePomodoro()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl text-sm shadow transition">Başlat</button>
+          <button onclick="resetPomodoro()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- 18. Roman Numerals Modal -->
+      <div id="modal-content-roman" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>🏛️</span> Roma Rakamı Çevirici
+        </h3>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Normal Sayı (Arap Rakamı: 1 - 3999)</label>
+          <input type="number" id="m-roman-num" value="2026" min="1" max="3999" oninput="convertNumToRoman()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold">
+        </div>
+        <div class="text-center font-bold text-slate-400 text-xs">⇅ VEYA ⇅</div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">Roma Rakamı (Örn: MMXXVI, XIV)</label>
+          <input type="text" id="m-roman-str" value="MMXXVI" oninput="convertRomanToNum()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono font-bold uppercase">
+        </div>
+        <div class="bg-stone-100 border border-stone-200 rounded-2xl p-4 text-xs font-mono text-center text-stone-900">
+          <span class="text-slate-500 text-[11px] block">Dönüşüm:</span>
+          <strong id="m-roman-result" class="text-base font-black text-stone-800 mt-0.5 block">2026 = MMXXVI</strong>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -894,7 +1237,10 @@
 
     // Modal Manager
     const modalBackdrop = document.getElementById('quick-modal-backdrop');
-    const modalContainers = ['rent', 'kdv', 'password', 'wordcount', 'interest', 'download', 'bmi', 'age', 'percentage', 'fuel'];
+    const modalContainers = [
+      'rent', 'kdv', 'password', 'wordcount', 'interest', 'download', 'bmi', 'age', 'percentage', 'fuel',
+      'iban', 'billsplit', 'datediff', 'case', 'goldcalc', 'unit', 'timer', 'roman'
+    ];
 
     function openQuickModal(type) {
       modalContainers.forEach(id => {
@@ -917,6 +1263,12 @@
         if (type === 'age') calcModalAge();
         if (type === 'percentage') calcModalPercentage();
         if (type === 'fuel') calcModalFuel();
+        if (type === 'iban') checkModalIBAN();
+        if (type === 'billsplit') calcModalSplit();
+        if (type === 'datediff') initModalDateDiff();
+        if (type === 'goldcalc') calcModalGold();
+        if (type === 'unit') { updateUnitOptions(); calcModalUnit(); }
+        if (type === 'roman') convertNumToRoman();
       }
     }
 
@@ -1122,6 +1474,369 @@
       document.getElementById('m-fuel-liters').textContent = totalLiters.toFixed(2) + ' Litre';
       document.getElementById('m-fuel-perkm').textContent = perKmCost.toFixed(2) + ' TL / km';
       document.getElementById('m-fuel-total').textContent = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(totalCost)) + ' TL';
+    }
+
+    // 11. IBAN Checker
+    const BANK_CODES = {
+      '0001': 'T.C. Merkez Bankası',
+      '0010': 'T.C. Ziraat Bankası',
+      '0012': 'Türkiye Halk Bankası',
+      '0015': 'Türkiye Vakıflar Bankası',
+      '0032': 'Türk Ekonomi Bankası (TEB)',
+      '0046': 'Akbank T.A.Ş.',
+      '0062': 'Türkiye Garanti Bankası (Garanti BBVA)',
+      '0064': 'Türkiye İş Bankası',
+      '0067': 'Yapı ve Kredi Bankası',
+      '0099': 'ING Bank A.Ş.',
+      '0103': 'Fibabanka A.Ş.',
+      '0108': 'Aktif Yatırım Bankası',
+      '0111': 'QNB Finansbank',
+      '0123': 'HSBC Bank A.Ş.',
+      '0134': 'Denizbank A.Ş.',
+      '0135': 'Anadolubank A.Ş.',
+      '0146': 'Odea Bank A.Ş.',
+      '0203': 'Albaraka Türk Katılım Bankası',
+      '0205': 'Kuveyt Türk Katılım Bankası',
+      '0206': 'Türkiye Finans Katılım Bankası',
+      '0210': 'Vakıf Katılım Bankası',
+      '0211': 'Emlak Katılım Bankası',
+      '0800': 'Papara Elektronik Para',
+      '0801': 'İninal Ödeme ve Elektronik Para'
+    };
+
+    function checkModalIBAN() {
+      let raw = document.getElementById('m-iban-val').value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      const statusEl = document.getElementById('m-iban-status');
+      const bankEl = document.getElementById('m-iban-bank');
+      const formattedEl = document.getElementById('m-iban-formatted');
+      const box = document.getElementById('m-iban-result-box');
+
+      if (!raw.startsWith('TR')) {
+        raw = 'TR' + raw.replace(/^TR/, '');
+      }
+
+      // Formatla
+      let formatted = raw.match(/.{1,4}/g)?.join(' ') || raw;
+      formattedEl.textContent = formatted;
+
+      if (raw.length !== 26) {
+        statusEl.textContent = `Eksik Hane (${raw.length}/26)`;
+        statusEl.className = "text-amber-700 font-bold";
+        bankEl.textContent = "-";
+        return;
+      }
+
+      // Banka Kodu (Karakter 4-8 arası, 5 hane)
+      const bankCode = raw.substring(4, 9);
+      const bankName = BANK_CODES[bankCode] || BANK_CODES['0' + bankCode.substring(1)] || 'Bilinmeyen Banka / Ödeme Kuruluşu';
+      bankEl.textContent = bankName;
+
+      // MOD-97 Doğrulama
+      const rearranged = raw.substring(4) + "2927" + raw.substring(2, 4); // TR: T=29, R=27
+      let remainder = 0;
+      for (let i = 0; i < rearranged.length; i++) {
+        remainder = (remainder * 10 + parseInt(rearranged[i])) % 97;
+      }
+
+      if (remainder === 1) {
+        statusEl.textContent = "✓ Geçerli TR IBAN";
+        statusEl.className = "text-emerald-700 font-bold";
+        box.className = "bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-emerald-950";
+      } else {
+        statusEl.textContent = "✕ Geçersiz Kontrol Kodu (IBAN Hatalı)";
+        statusEl.className = "text-rose-700 font-bold";
+        box.className = "bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-rose-950";
+      }
+    }
+
+    // 12. Bill Split
+    function calcModalSplit() {
+      const total = parseFloat(document.getElementById('m-split-total').value) || 0;
+      const tipPct = (parseFloat(document.getElementById('m-split-tip').value) || 0) / 100;
+      const people = Math.max(1, parseInt(document.getElementById('m-split-people').value) || 1);
+
+      const tipTotal = total * tipPct;
+      const grandTotal = total + tipTotal;
+      const perPerson = grandTotal / people;
+
+      document.getElementById('m-split-tip-total').textContent = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(tipTotal) + ' TL';
+      document.getElementById('m-split-grand-total').textContent = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(grandTotal) + ' TL';
+      document.getElementById('m-split-per-person').textContent = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(perPerson) + ' TL';
+    }
+
+    // 13. Date Diff
+    function initModalDateDiff() {
+      const startEl = document.getElementById('m-date-start');
+      const endEl = document.getElementById('m-date-end');
+      if (!startEl.value) {
+        const today = new Date();
+        startEl.value = today.toISOString().split('T')[0];
+        const nextMonth = new Date(today);
+        nextMonth.setDate(today.getDate() + 45);
+        endEl.value = nextMonth.toISOString().split('T')[0];
+      }
+      calcModalDateDiff();
+    }
+
+    function calcModalDateDiff() {
+      const sVal = document.getElementById('m-date-start').value;
+      const eVal = document.getElementById('m-date-end').value;
+      if (!sVal || !eVal) return;
+
+      const d1 = new Date(sVal);
+      const d2 = new Date(eVal);
+      const diffMs = d2 - d1;
+      const totalDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      const absDays = Math.abs(totalDays);
+      const weeks = Math.floor(absDays / 7);
+      const remDays = absDays % 7;
+
+      // İş Günleri (Pazartesi-Cuma)
+      let workdays = 0;
+      let cur = new Date(Math.min(d1, d2));
+      const end = new Date(Math.max(d1, d2));
+      while (cur < end) {
+        cur.setDate(cur.getDate() + 1);
+        const day = cur.getDay();
+        if (day !== 0 && day !== 6) workdays++;
+      }
+
+      document.getElementById('m-date-days').textContent = `${absDays} Gün`;
+      document.getElementById('m-date-weeks').textContent = `${weeks} Hafta ${remDays} Gün`;
+      document.getElementById('m-date-workdays').textContent = `${workdays} İş Günü`;
+    }
+
+    // 14. Case Converter
+    function convertCase(type) {
+      const input = document.getElementById('m-case-input').value;
+      let res = '';
+      if (type === 'upper') {
+        res = input.toLocaleUpperCase('tr-TR');
+      } else if (type === 'lower') {
+        res = input.toLocaleLowerCase('tr-TR');
+      } else if (type === 'capitalize') {
+        res = input.replace(/\b([a-zA-ZçğıöşüÇĞİÖŞÜ])/g, (c) => c.toLocaleUpperCase('tr-TR'));
+      } else if (type === 'title') {
+        const lowerWords = ['ve', 'ile', 'veya', 'de', 'da', 'ki', 'için', 'bir'];
+        res = input.toLocaleLowerCase('tr-TR').split(' ').map((w, idx) => {
+          if (idx > 0 && lowerWords.includes(w)) return w;
+          return w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1);
+        }).join(' ');
+      }
+      document.getElementById('m-case-output').value = res;
+    }
+
+    function copyCaseResult() {
+      const val = document.getElementById('m-case-output').value;
+      if (!val) return;
+      navigator.clipboard.writeText(val);
+      const btn = document.getElementById('btn-copy-case');
+      btn.textContent = 'Kopyalandı! ✓';
+      setTimeout(() => { btn.textContent = 'Kopyala'; }, 2000);
+    }
+
+    // 15. Gold & Currency Calc
+    function calcModalGold() {
+      const buy = parseFloat(document.getElementById('m-gold-buy').value) || 0;
+      const sell = parseFloat(document.getElementById('m-gold-sell').value) || 0;
+      const amount = parseFloat(document.getElementById('m-gold-amount').value) || 0;
+
+      const totalCost = buy * amount;
+      const totalVal = sell * amount;
+      const profit = totalVal - totalCost;
+      const pct = totalCost > 0 ? (profit / totalCost) * 100 : 0;
+
+      document.getElementById('m-gold-cost').textContent = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(totalCost)) + ' TL';
+      document.getElementById('m-gold-val').textContent = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(totalVal)) + ' TL';
+
+      const sign = profit >= 0 ? '+' : '';
+      const color = profit >= 0 ? 'text-emerald-700' : 'text-rose-700';
+      const profitEl = document.getElementById('m-gold-profit');
+      profitEl.textContent = `${sign}${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(profit))} TL (%${pct.toFixed(2)})`;
+      profitEl.className = `${color} font-bold`;
+    }
+
+    // 16. Unit Converter
+    const UNIT_DEFINITIONS = {
+      length: {
+        units: [
+          { id: 'm', label: 'Metre (m)', factor: 1 },
+          { id: 'km', label: 'Kilometre (km)', factor: 1000 },
+          { id: 'cm', label: 'Santimetre (cm)', factor: 0.01 },
+          { id: 'mi', label: 'Mil (mi)', factor: 1609.344 },
+          { id: 'in', label: 'İnç (in)', factor: 0.0254 },
+          { id: 'ft', label: 'Feet (ft)', factor: 0.3048 }
+        ]
+      },
+      weight: {
+        units: [
+          { id: 'kg', label: 'Kilogram (kg)', factor: 1 },
+          { id: 'g', label: 'Gram (g)', factor: 0.001 },
+          { id: 'lb', label: 'Pound (lbs)', factor: 0.45359237 },
+          { id: 'oz', label: 'Ons (oz)', factor: 0.02834952 }
+        ]
+      },
+      temp: {
+        units: [
+          { id: 'c', label: 'Celsius (°C)' },
+          { id: 'f', label: 'Fahrenheit (°F)' },
+          { id: 'k', label: 'Kelvin (K)' }
+        ]
+      }
+    };
+
+    function updateUnitOptions() {
+      const cat = document.getElementById('m-unit-cat').value;
+      const fromSel = document.getElementById('m-unit-from');
+      const toSel = document.getElementById('m-unit-to');
+      const defs = UNIT_DEFINITIONS[cat].units;
+
+      fromSel.innerHTML = '';
+      toSel.innerHTML = '';
+
+      defs.forEach((u, i) => {
+        fromSel.add(new Option(u.label, u.id, false, i === 1)); // Default km or kg or c
+        toSel.add(new Option(u.label, u.id, false, i === (cat === 'temp' ? 1 : (cat === 'length' ? 3 : 2))));
+      });
+    }
+
+    function calcModalUnit() {
+      const cat = document.getElementById('m-unit-cat').value;
+      const val = parseFloat(document.getElementById('m-unit-val').value) || 0;
+      const fromId = document.getElementById('m-unit-from').value;
+      const toId = document.getElementById('m-unit-to').value;
+      const resEl = document.getElementById('m-unit-result');
+
+      if (cat === 'temp') {
+        let celsius = val;
+        if (fromId === 'f') celsius = (val - 32) * (5 / 9);
+        if (fromId === 'k') celsius = val - 273.15;
+
+        let out = celsius;
+        if (toId === 'f') out = (celsius * (9 / 5)) + 32;
+        if (toId === 'k') out = celsius + 273.15;
+
+        resEl.textContent = `${val} °${fromId.toUpperCase()} = ${out.toFixed(2)} °${toId.toUpperCase()}`;
+        return;
+      }
+
+      const defs = UNIT_DEFINITIONS[cat].units;
+      const fromObj = defs.find(u => u.id === fromId);
+      const toObj = defs.find(u => u.id === toId);
+
+      const baseVal = val * fromObj.factor;
+      const outVal = baseVal / toObj.factor;
+
+      resEl.textContent = `${val} ${fromObj.label.split(' ')[0]} = ${outVal.toFixed(3)} ${toObj.label.split(' ')[0]}`;
+    }
+
+    // 17. Pomodoro Timer
+    let pomoSeconds = 25 * 60;
+    let pomoTimer = null;
+    let pomoMode = 'work';
+
+    function setPomoMode(mode) {
+      pomoMode = mode;
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      document.getElementById('btn-pomo-start').textContent = 'Başlat';
+      const btnW = document.getElementById('btn-pomo-work');
+      const btnB = document.getElementById('btn-pomo-break');
+
+      if (mode === 'work') {
+        pomoSeconds = 25 * 60;
+        btnW.className = "px-3 py-1.5 rounded-lg bg-white shadow-sm text-slate-900";
+        btnB.className = "px-3 py-1.5 rounded-lg text-slate-600";
+      } else {
+        pomoSeconds = 5 * 60;
+        btnB.className = "px-3 py-1.5 rounded-lg bg-white shadow-sm text-slate-900";
+        btnW.className = "px-3 py-1.5 rounded-lg text-slate-600";
+      }
+      updatePomoDisplay();
+    }
+
+    function updatePomoDisplay() {
+      const mins = Math.floor(pomoSeconds / 60);
+      const secs = pomoSeconds % 60;
+      document.getElementById('pomo-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function togglePomodoro() {
+      const btn = document.getElementById('btn-pomo-start');
+      if (pomoTimer) {
+        clearInterval(pomoTimer);
+        pomoTimer = null;
+        btn.textContent = 'Devam Et';
+      } else {
+        btn.textContent = 'Duraklat';
+        pomoTimer = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomoDisplay();
+          } else {
+            clearInterval(pomoTimer);
+            pomoTimer = null;
+            btn.textContent = 'Tamamlandı! 🎉';
+            alert(pomoMode === 'work' ? 'Süre doldu! Şimdi 5 dakikalık mola zamanı.' : 'Mola bitti! Şimdi çalışma zamanı.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      document.getElementById('btn-pomo-start').textContent = 'Başlat';
+      pomoSeconds = (pomoMode === 'work' ? 25 : 5) * 60;
+      updatePomoDisplay();
+    }
+
+    // 18. Roman Numerals
+    const ROMAN_MAP = [
+      [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
+      [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+      [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+    ];
+
+    function convertNumToRoman() {
+      let num = parseInt(document.getElementById('m-roman-num').value) || 0;
+      const resEl = document.getElementById('m-roman-result');
+      if (num < 1 || num > 3999) {
+        resEl.textContent = 'Lütfen 1 ile 3999 arasında bir sayı girin.';
+        return;
+      }
+      let orig = num;
+      let roman = '';
+      for (const [val, char] of ROMAN_MAP) {
+        while (num >= val) {
+          roman += char;
+          num -= val;
+        }
+      }
+      document.getElementById('m-roman-str').value = roman;
+      resEl.textContent = `${orig} = ${roman}`;
+    }
+
+    function convertRomanToNum() {
+      const str = document.getElementById('m-roman-str').value.toUpperCase().trim();
+      const resEl = document.getElementById('m-roman-result');
+      const map = { 'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000 };
+      let total = 0;
+      let prev = 0;
+
+      for (let i = str.length - 1; i >= 0; i--) {
+        const curr = map[str[i]] || 0;
+        if (curr >= prev) {
+          total += curr;
+        } else {
+          total -= curr;
+        }
+        prev = curr;
+      }
+
+      document.getElementById('m-roman-num').value = total;
+      resEl.textContent = `${str} = ${total}`;
     }
   </script>
 </body>
