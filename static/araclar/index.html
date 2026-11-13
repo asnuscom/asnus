@@ -124,7 +124,9 @@
       <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
         <button onclick="setCategory('all')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition" data-cat="all">Tümü</button>
         <button onclick="setCategory('finans')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="finans">Finans & Kredi</button>
-        <button onclick="setCategory('vergi')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="vergi">Kira & Vergi</button>
+        <button onclick="setCategory('vergi')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="vergi">Maaş & Vergi</button>
+        <button onclick="setCategory('egitim')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="egitim">Eğitim & Sınav</button>
+        <button onclick="setCategory('saglik')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="saglik">Sağlık & Anne</button>
         <button onclick="setCategory('metin')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="metin">Metin & SEO</button>
         <button onclick="setCategory('web')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="web">Web & Güvenlik</button>
       </div>
@@ -222,7 +224,7 @@
           <h3 class="text-lg font-bold text-slate-900">Tüm Çevrimiçi Araçlar</h3>
           <p class="text-xs text-slate-500">İhtiyacınız olan aracı seçin veya doğrudan sayfa içinde kullanın</p>
         </div>
-        <span id="tool-count-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">9 Araç</span>
+        <span id="tool-count-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">13 Araç</span>
       </div>
 
       <div id="tools-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -262,6 +264,86 @@
           <div class="mt-4 pt-3 border-t border-slate-100">
             <a href="/araclar/kidem-ve-ihbar-tazminati-hesaplama/" class="w-full text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
               <span>Tazminatı Hesapla</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. YKS (TYT - AYT) Puan Hesaplama -->
+        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-amber-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="egitim" data-name="yks tyt ayt ydt puan hesaplama net hesaplama osym obp diploma notu sayisal esit agirlik sozel">
+          <div class="absolute top-0 right-0 bg-amber-500 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">ÖĞRENCİ FAVORİSİ</div>
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg mb-3">
+              🎓
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">YKS (TYT - AYT) Puan Hesaplama</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              4 yanlış 1 doğru kuralı ile net hesabı, OBP okul puanı katkısı ve SAY, EA, SÖZ, DİL yerleştirme puanı hesaplama motoru.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <a href="/araclar/yks-tyt-ayt-puan-hesaplama/" class="w-full text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
+              <span>Puanını Hesapla</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Hafta Hafta Gebelik & Doğum Takvimi -->
+        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-rose-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="saglik" data-name="gebelik hesaplama kac haftalik hamileyim dogum tarihi takvimi sat ultrason bebek kilosu boyu">
+          <div class="absolute top-0 right-0 bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">YÜKSEK GELİR</div>
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-lg mb-3">
+              👶
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Gebelik & Doğum Takvimi</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Son adet tarihine göre kaç haftalık hamilelik, tahmini doğum günü, trimester dönemi ve bebeğin anlık meyve boyutu takibi.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <a href="/araclar/gebelik-hesaplama/" class="w-full text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
+              <span>Haftanı Hesapla</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. Kredi Hesaplama & Amortisman Tablosu -->
+        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-blue-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="finans" data-name="kredi hesaplama banka kredisi ihtiyac konut tasit aylik taksit faiz kkdf bsmv itfa plani amortisman tablosu">
+          <div class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">POPÜLER FİNANS</div>
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-lg mb-3">
+              🏦
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Banka Kredi & Taksit Hesaplama</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              İhtiyaç, taşıt ve konut kredisi taksit tutarı, KKDF/BSMV vergileri ve ay ay anapara-faiz dökümlü amortisman (itfa) planı.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <a href="/araclar/kredi-hesaplama/" class="w-full text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
+              <span>Krediyi Hesapla</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. İşsizlik Maaşı Hesaplama -->
+        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-emerald-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="finans vergi" data-name="issizlik maasi hesaplama iskur odenegi kac ay ne kadar tavan 4447 damga vergisi prim gunu">
+          <div class="absolute top-0 right-0 bg-brand-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">GÜNCEL MEVZUAT</div>
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg mb-3">
+              💼
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">İşsizlik Maaşı Hesaplama</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Son 4 aylık brüt kazanç ve prim gününe göre kaç ay (6, 8, 10 ay) boyunca ne kadar işsizlik ödeneği alacağınızı hesaplayın.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <a href="/araclar/issizlik-maasi-hesaplama/" class="w-full text-xs font-bold text-slate-950 bg-brand-500 hover:bg-brand-400 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
+              <span>Maaşını Hesapla</span>
               <span>→</span>
             </a>
           </div>

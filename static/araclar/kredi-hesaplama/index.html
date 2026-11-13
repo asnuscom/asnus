@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kredi Hesaplama 2026 - İhtiyaç, Konut ve Taşıt Kredisi Taksit Hesaplayıcı | Asnus</title>
+  <meta name="description" content="2026 banka faiz oranlarına göre aylık taksit tutarı, toplam faiz, KKDF ve BSMV vergi kesintileri ile ay ay ayrıntılı kredi geri ödeme (itfa) planı tablosu.">
+  <link rel="canonical" href="https://asnus.com/araclar/kredi-hesaplama/">
+  <link rel="icon" href="/images/favicon.ico">
+
+  <!-- Google Fonts & Tailwind CSS CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X775Z5FTRJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X775Z5FTRJ');
+  </script>
+
+  <!-- Yandex.Metrika -->
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(88427880, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/88427880" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1373717518987632" crossorigin="anonymous"></script>
+
+  <!-- Schema.org WebApplication JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Banka Kredi ve Geri Ödeme Planı Hesaplama",
+        "url": "https://asnus.com/araclar/kredi-hesaplama/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "description": "İhtiyaç, Taşıt ve Konut kredisi için KKDF ve BSMV vergileri dahil aylık taksit ve amortisman tablosu hesaplayıcı."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kredi faizinde KKDF ve BSMV vergisi nedir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "İhtiyaç kredisinde faiz üzerinden %15 KKDF ve %15 BSMV alınır. Taşıt kredisinde %15 KKDF ve %5 BSMV alınır. Konut kredisi ise yasal olarak her iki vergiden de muaftır (%0)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kredi taksiti nasıl hesaplanır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aylık akdi faiz oranına vergiler eklenerek efektif faiz bulunur. Taksit = Kredi Tutarı x [r(1+r)^n] / [(1+r)^n - 1] formülü ile kuruşu kuruşuna eşit taksit tutarı elde edilir."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 backdrop-blur-md bg-white/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2.5">
+          <img src="/images/logo.svg" alt="Asnus" class="h-8 w-auto">
+          <span class="font-extrabold text-slate-900 text-lg tracking-tight">Asnus</span>
+          <span class="text-[11px] bg-brand-100 text-brand-800 font-bold px-2 py-0.5 rounded-full ml-0.5">Araçlar</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/araclar/" class="text-xs sm:text-sm font-bold text-brand-700 hover:text-brand-800 px-3 py-1.5 rounded-xl bg-brand-50 border border-brand-200 transition flex items-center gap-1">
+          <span>←</span> Tüm Araçlar
+        </a>
+        <a href="/blog/" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 px-2 py-1.5 hidden sm:inline-block">Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="bg-slate-100/60 border-b border-slate-200/80 py-2 px-4 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex items-center gap-1.5">
+      <a href="/" class="hover:text-slate-900">Anasayfa</a>
+      <span>/</span>
+      <a href="/araclar/" class="hover:text-slate-900">Araçlar</a>
+      <span>/</span>
+      <span class="text-slate-800 font-bold">Kredi Hesaplama & Amortisman Planı</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-blue-50/60 via-slate-50 to-slate-50 pt-8 pb-4 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 text-center space-y-2">
+      <span class="inline-flex items-center gap-1.5 bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+        <span>🏦</span> KKDF & BSMV Yasal Vergi Uyumlu
+      </span>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Kredi Hesaplama & Geri Ödeme Planı
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
+        İhtiyaç, konut veya taşıt kredinizi hesaplayın; aylık taksit tutarını, toplam faiz yükünü ve ay ay anapara-faiz dökümlü amortisman tablosunu anında görün.
+      </p>
+    </div>
+  </section>
+
+  <!-- Google AdSense Top Banner -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
+      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">REKLAM ALANI</span>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1373717518987632"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- Main Calculator Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- SOL KOLON: KREDİ FORMU -->
+      <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Kredi Parametreleri</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Kredi türünü, tutarı ve faiz oranını belirleyin.</p>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Kredi Türü Seçimi -->
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1.5 uppercase tracking-wide">Kredi Türü</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setLoanType('ihtiyac')" id="btn-type-ihtiyac" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-slate-900 text-white border-slate-900 shadow-sm">
+                İhtiyaç Kredisi
+              </button>
+              <button type="button" onclick="setLoanType('konut')" id="btn-type-konut" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+                Konut Kredisi
+              </button>
+              <button type="button" onclick="setLoanType('tasit')" id="btn-type-tasit" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+                Taşıt Kredisi
+              </button>
+            </div>
+            <div class="mt-2 text-[11px] font-mono text-slate-500" id="tax-info-text">
+              Yasal Vergi: %15 KKDF + %15 BSMV
+            </div>
+          </div>
+
+          <!-- Kredi Tutarı -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Kredi Tutarı (TL)</label>
+              <span id="display-loan-amount" class="text-xs font-bold font-mono text-brand-700">100.000 TL</span>
+            </div>
+            <div class="relative">
+              <input type="number" id="input-loan-amount" value="100000" step="5000" min="5000" max="10000000" oninput="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <span class="absolute right-3.5 top-3 text-xs font-semibold text-slate-400">TL</span>
+            </div>
+            <!-- Hızlı Butonlar -->
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" onclick="setAmount(50000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">50 Bin</button>
+              <button type="button" onclick="setAmount(100000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">100 Bin</button>
+              <button type="button" onclick="setAmount(250000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">250 Bin</button>
+              <button type="button" onclick="setAmount(500000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">500 Bin</button>
+              <button type="button" onclick="setAmount(1000000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">1 Milyon</button>
+            </div>
+          </div>
+
+          <!-- Vade (Ay) -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Vade Süresi</label>
+              <span id="display-vade" class="text-xs font-bold font-mono text-brand-700">24 Ay</span>
+            </div>
+            <select id="input-vade" onchange="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800">
+              <option value="6">6 Ay</option>
+              <option value="12">12 Ay (1 Yıl)</option>
+              <option value="18">18 Ay</option>
+              <option value="24" selected>24 Ay (2 Yıl)</option>
+              <option value="36">36 Ay (3 Yıl)</option>
+              <option value="48">48 Ay (4 Yıl)</option>
+              <option value="60">60 Ay (5 Yıl)</option>
+              <option value="120">120 Ay (10 Yıl - Konut)</option>
+            </select>
+          </div>
+
+          <!-- Aylık Faiz Oranı (%) -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Aylık Faiz Oranı (%)</label>
+              <span class="text-[11px] text-slate-400">Örn: 3.49%</span>
+            </div>
+            <div class="relative">
+              <input type="number" id="input-interest-rate" value="3.49" step="0.05" min="0.1" max="15" oninput="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <span class="absolute right-3.5 top-3 text-xs font-semibold text-slate-400">% / Ay</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SAĞ KOLON: ÖZET METRİKLER & ÖDEME PLANI -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- KREDİ ÖZET KARTI -->
+        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-7 rounded-3xl shadow-xl space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+            <div>
+              <span class="text-xs text-slate-400 font-semibold uppercase">Aylık Taksit Tutarı</span>
+              <h3 id="res-monthly-installment" class="text-3xl sm:text-4xl font-black text-brand-400 mt-0.5 font-mono">
+                6.842 TL
+              </h3>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] text-slate-400 block font-mono">Efektif Aylık Faiz</span>
+              <span id="res-effective-rate" class="text-sm font-bold text-slate-200 font-mono">%4.537 / ay</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+            <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
+              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">Kredi Tutarı</span>
+              <strong id="res-total-principal" class="text-sm font-bold text-white block mt-0.5">100.000 TL</strong>
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
+              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">Toplam Faiz</span>
+              <strong id="res-total-interest" class="text-sm font-bold text-amber-400 block mt-0.5">49.400 TL</strong>
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
+              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">KKDF + BSMV</span>
+              <strong id="res-total-tax" class="text-sm font-bold text-rose-400 block mt-0.5">14.820 TL</strong>
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
+              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">Toplam Geri Ödeme</span>
+              <strong id="res-total-payment" class="text-sm font-black text-brand-400 block mt-0.5">164.220 TL</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- AMORTİSMAN / İTFA TABLOSU (AY AY ÖDEME PLANI) -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">Geri Ödeme Planı (İtfa Tablosu)</h3>
+              <p class="text-xs text-slate-500">Her ay anaparadan düşen ve faize giden tutarların tam dökümü</p>
+            </div>
+            <button onclick="exportToCSV()" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl border border-slate-300 transition flex items-center gap-1.5">
+              <span>📥</span> Excel / CSV İndir
+            </button>
+          </div>
+
+          <div class="overflow-x-auto max-h-96">
+            <table class="w-full text-xs text-left" id="amortization-table">
+              <thead class="sticky top-0 bg-slate-100 text-slate-600 font-mono uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3">Taksit</th>
+                  <th class="py-2.5 px-3 text-right">Taksit Tutarı</th>
+                  <th class="py-2.5 px-3 text-right">Anapara</th>
+                  <th class="py-2.5 px-3 text-right">Faiz</th>
+                  <th class="py-2.5 px-3 text-right">Vergi</th>
+                  <th class="py-2.5 px-3 text-right">Kalan Anapara</th>
+                </tr>
+              </thead>
+              <tbody id="table-body" class="divide-y divide-slate-100 font-mono text-slate-700">
+                <!-- Javascript ile doldurulur -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- REHBER & BİLGİ BÖLÜMÜ -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <h3 class="text-xl font-extrabold text-slate-900">Kredi Hesaplamasında Dikkat Edilmesi Gerekenler</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 leading-relaxed">
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">Akdi Faiz ile Efektif Faiz Arasındaki Fark Nedir?</h4>
+          <p>
+            Bankaların ilan ettiği faiz oranı <em>akdi faiz</em>dir. Ancak ihtiyaç ve taşıt kredilerinde faiz tutarının üzerine devlet adına KKDF ve BSMV vergileri eklenir. Bu vergiler maliyetinizi yaklaşık %20 ile %30 oranında artırarak <em>efektif faiz</em>i oluşturur.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">Neden İlk Aylarda Anapara Daha Az Düşer?</h4>
+          <p>
+            Eşit taksitli kredilerde (Fransız amortisman modeli) faiz her ay kalan anapara üzerinden hesaplanır. Başlangıçta borcunuz en yüksek seviyede olduğundan taksitinizin büyük kısmı faize gider; son aylara doğru ise faiz azalır ve anapara ödemesi hızlanır.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">Konut Kredisinde Vergi Muafiyeti</h4>
+          <p>
+            Bireysel konut alım kredileri 6802 sayılı Gider Vergileri Kanunu kapsamında KKDF (%0) ve BSMV'den (%0) tamamen muaftır. Bu nedenle konut kredisinde brüt faiz doğrudan efektif faize eşittir.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">Erken Kapatma veya Ara Ödeme Cezası Var mı?</h4>
+          <p>
+            İhtiyaç kredilerinde erken kapatma cezası yasal olarak alınamaz. Konut kredilerinde ise kalan vadesi 36 ayı aşmayan kredilerde en fazla %1, 36 ayı aşanlarda ise en fazla %2 erken ödeme tazminatı uygulanabilir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Google AdSense Bottom Banner -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
+      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">SPONSORLU BAĞLANTI</span>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1373717518987632"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-3">
+      <div class="flex justify-center items-center gap-4 text-slate-600 font-semibold">
+        <a href="/" class="hover:text-slate-900">Anasayfa</a>
+        <span>•</span>
+        <a href="/blog/" class="hover:text-slate-900">Blog</a>
+        <span>•</span>
+        <a href="/araclar/" class="hover:text-slate-900">Tüm Araçlar</a>
+        <span>•</span>
+        <a href="/araclar/tasit-ve-konut-finansman-hesaplama/" class="hover:text-slate-900">Faizsiz Finansman</a>
+        <span>•</span>
+        <a href="/araclar/brutten-nete-maas-hesaplama/" class="hover:text-slate-900">Maaş Bordrosu</a>
+      </div>
+      <p>© 2026 Asnus. Tüm hakları saklıdır. Bu hesaplama tahmini geri ödeme planı sunar; kesin şartlar bankanızın sözleşmesinde geçerlidir.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT KREDİ HESAPLAMA MOTORU -->
+  <script>
+    let loanType = 'ihtiyac'; // 'ihtiyac', 'konut', 'tasit'
+    let amortizationSchedule = [];
+
+    function formatMoney(num) {
+      return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(num)) + ' TL';
+    }
+
+    function formatMoneyExact(num) {
+      return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num) + ' TL';
+    }
+
+    function setLoanType(type) {
+      loanType = type;
+      const btnIht = document.getElementById('btn-type-ihtiyac');
+      const btnKon = document.getElementById('btn-type-konut');
+      const btnTas = document.getElementById('btn-type-tasit');
+      const taxText = document.getElementById('tax-info-text');
+
+      const activeClass = "py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-slate-900 text-white border-slate-900 shadow-sm";
+      const inactiveClass = "py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+
+      btnIht.className = type === 'ihtiyac' ? activeClass : inactiveClass;
+      btnKon.className = type === 'konut' ? activeClass : inactiveClass;
+      btnTas.className = type === 'tasit' ? activeClass : inactiveClass;
+
+      if (type === 'ihtiyac') {
+        taxText.textContent = "Yasal Vergi: %15 KKDF + %15 BSMV";
+      } else if (type === 'konut') {
+        taxText.textContent = "Yasal Vergi: %0 (KKDF ve BSMV Muafiyeti)";
+      } else {
+        taxText.textContent = "Yasal Vergi: %15 KKDF + %5 BSMV";
+      }
+
+      calcLoan();
+    }
+
+    function setAmount(val) {
+      document.getElementById('input-loan-amount').value = val;
+      calcLoan();
+    }
+
+    function calcLoan() {
+      const principal = parseFloat(document.getElementById('input-loan-amount').value) || 0;
+      const months = parseInt(document.getElementById('input-vade').value) || 12;
+      const monthlyRatePct = parseFloat(document.getElementById('input-interest-rate').value) || 0;
+
+      document.getElementById('display-loan-amount').textContent = formatMoney(principal);
+      document.getElementById('display-vade').textContent = `${months} Ay (${(months / 12).toFixed(1)} Yıl)`;
+
+      if (principal <= 0 || months <= 0 || monthlyRatePct <= 0) return;
+
+      // Vergi Oranları
+      let kkdfRate = 0.15;
+      let bsmvRate = 0.15;
+      if (loanType === 'konut') {
+        kkdfRate = 0.0;
+        bsmvRate = 0.0;
+      } else if (loanType === 'tasit') {
+        kkdfRate = 0.15;
+        bsmvRate = 0.05;
+      }
+
+      const totalTaxRate = kkdfRate + bsmvRate;
+      const rawRate = monthlyRatePct / 100;
+      const effectiveRate = rawRate * (1 + totalTaxRate);
+
+      // Taksit Formülü: A = P * [ r_eff * (1 + r_eff)^n ] / [ (1 + r_eff)^n - 1 ]
+      const factor = Math.pow(1 + effectiveRate, months);
+      const monthlyPayment = principal * ((effectiveRate * factor) / (factor - 1));
+
+      // Amortisman Tablosu Oluşturma
+      let remainingPrincipal = principal;
+      let totalInterestPaid = 0;
+      let totalTaxPaid = 0;
+      amortizationSchedule = [];
+
+      for (let m = 1; m <= months; m++) {
+        const monthInterest = remainingPrincipal * rawRate;
+        const monthKKDF = monthInterest * kkdfRate;
+        const monthBSMV = monthInterest * bsmvRate;
+        const monthTax = monthKKDF + monthBSMV;
+        const monthPrincipal = monthlyPayment - (monthInterest + monthTax);
+
+        remainingPrincipal = Math.max(0, remainingPrincipal - monthPrincipal);
+        totalInterestPaid += monthInterest;
+        totalTaxPaid += monthTax;
+
+        amortizationSchedule.push({
+          month: m,
+          payment: monthlyPayment,
+          principalPaid: monthPrincipal,
+          interestPaid: monthInterest,
+          taxPaid: monthTax,
+          remaining: remainingPrincipal
+        });
+      }
+
+      const totalPayment = monthlyPayment * months;
+
+      // DOM Güncelle
+      document.getElementById('res-monthly-installment').textContent = formatMoney(monthlyPayment);
+      document.getElementById('res-effective-rate').textContent = `%${(effectiveRate * 100).toFixed(3)} / ay`;
+      document.getElementById('res-total-principal').textContent = formatMoney(principal);
+      document.getElementById('res-total-interest').textContent = formatMoney(totalInterestPaid);
+      document.getElementById('res-total-tax').textContent = formatMoney(totalTaxPaid);
+      document.getElementById('res-total-payment').textContent = formatMoney(totalPayment);
+
+      // Tabloyu Bas
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+      amortizationSchedule.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-slate-900">${row.month}. Taksit</td>
+          <td class="py-2.5 px-3 text-right font-bold text-brand-700">${formatMoneyExact(row.payment)}</td>
+          <td class="py-2.5 px-3 text-right text-slate-800">${formatMoneyExact(row.principalPaid)}</td>
+          <td class="py-2.5 px-3 text-right text-amber-700">${formatMoneyExact(row.interestPaid)}</td>
+          <td class="py-2.5 px-3 text-right text-rose-700">${formatMoneyExact(row.taxPaid)}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-900">${formatMoneyExact(row.remaining)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // CSV İndirme
+    function exportToCSV() {
+      if (!amortizationSchedule.length) return;
+      let csv = "Taksit No;Aylik Taksit;Anapara Payi;Faiz Payi;Vergi (KKDF+BSMV);Kalan Anapara\n";
+      amortizationSchedule.forEach(row => {
+        csv += `${row.month};${row.payment.toFixed(2)};${row.principalPaid.toFixed(2)};${row.interestPaid.toFixed(2)};${row.taxPaid.toFixed(2)};${row.remaining.toFixed(2)}\n`;
+      });
+
+      const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `asnus-kredi-itfa-plani.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    window.addEventListener('DOMContentLoaded', calcLoan);
+  </script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YKS (TYT - AYT) Puan ve Sıralama Hesaplama 2026 | Asnus</title>
+  <meta name="description" content="2026 ÖSYM güncel katsayılarına göre TYT, AYT (Sayısal, Eşit Ağırlık, Sözel, Dil) net ve puan hesaplama aracı. OBP okul başarı puanı ve kırık OBP desteği.">
+  <link rel="canonical" href="https://asnus.com/araclar/yks-tyt-ayt-puan-hesaplama/">
+  <link rel="icon" href="/images/favicon.ico">
+
+  <!-- Google Fonts & Tailwind CSS CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X775Z5FTRJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X775Z5FTRJ');
+  </script>
+
+  <!-- Yandex.Metrika -->
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(88427880, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/88427880" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1373717518987632" crossorigin="anonymous"></script>
+
+  <!-- Schema.org WebApplication & FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "YKS TYT AYT Puan Hesaplama 2026",
+        "url": "https://asnus.com/araclar/yks-tyt-ayt-puan-hesaplama/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "description": "ÖSYM güncel soru katsayıları ve OBP ile TYT, Sayısal, Eşit Ağırlık, Sözel ve YDT puan hesaplama motoru."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "YKS netleri nasıl hesaplanır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ÖSYM sınavlarında 4 yanlış 1 doğruyu götürür. Net = Doğru Sayısı - (Yanlış Sayısı / 4) formülü ile bulunur."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kırık OBP nedir ve puanı ne kadar düşürür?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bir önceki yıl merkezi yerleştirmeyle bir üniversite programına yerleşen adayın OBP katsayısı yarıya iner (0.12 yerine 0.06 ile çarpılır)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 backdrop-blur-md bg-white/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2.5">
+          <img src="/images/logo.svg" alt="Asnus" class="h-8 w-auto">
+          <span class="font-extrabold text-slate-900 text-lg tracking-tight">Asnus</span>
+          <span class="text-[11px] bg-brand-100 text-brand-800 font-bold px-2 py-0.5 rounded-full ml-0.5">Araçlar</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/araclar/" class="text-xs sm:text-sm font-bold text-brand-700 hover:text-brand-800 px-3 py-1.5 rounded-xl bg-brand-50 border border-brand-200 transition flex items-center gap-1">
+          <span>←</span> Tüm Araçlar
+        </a>
+        <a href="/blog/" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 px-2 py-1.5 hidden sm:inline-block">Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="bg-slate-100/60 border-b border-slate-200/80 py-2 px-4 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex items-center gap-1.5">
+      <a href="/" class="hover:text-slate-900">Anasayfa</a>
+      <span>/</span>
+      <a href="/araclar/" class="hover:text-slate-900">Araçlar</a>
+      <span>/</span>
+      <span class="text-slate-800 font-bold">YKS Puan Hesaplama</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-50 pt-8 pb-4 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 text-center space-y-2">
+      <span class="inline-flex items-center gap-1.5 bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+        <span>🎓</span> ÖSYM 2026 Standart Katsayıları
+      </span>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+        YKS (TYT - AYT - YDT) Puan Hesaplama
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
+        Doğru ve yanlış sayılarınızı girerek 4 yanlış 1 doğru kuralıyla netlerinizi, OBP katkılı Sayısal, Sözel, Eşit Ağırlık ve Dil yerleştirme puanlarınızı anında hesaplayın.
+      </p>
+    </div>
+  </section>
+
+  <!-- Google AdSense Top Banner -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
+      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">REKLAM ALANI</span>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1373717518987632"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- Main Calculator Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-8">
+
+    <!-- OBP (Okul Başarı Puanı) Kartı -->
+    <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-200 text-brand-700 flex items-center justify-center font-bold text-xl">
+          🏫
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm">Diploma Notu & OBP (Okul Başarı Puanı)</h3>
+          <p class="text-xs text-slate-500">Diploma notunuz (50-100) 5 ile çarpılarak OBP'ye dönüştürülür.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+        <div>
+          <label class="text-[11px] font-bold text-slate-600 block mb-1">Diploma Notu (100 üzerinden)</label>
+          <input type="number" id="input-diploma" value="85" min="50" max="100" step="0.1" oninput="calcYKS()" class="w-28 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center">
+        </div>
+        <div class="pt-4 sm:pt-0">
+          <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+            <input type="checkbox" id="input-kirik-obp" onchange="calcYKS()" class="w-4 h-4 text-brand-600 rounded">
+            <span>Kırık OBP (Önceki yıl yerleştim, %50 kesilsin)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- SOL KOLON: TYT & AYT DERS GİRDİLERİ -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- 1. TYT BÖLÜMÜ (120 SORU) -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-brand-700 flex items-center justify-center font-bold text-xs">1</span>
+              <h2 class="text-base font-extrabold text-slate-900">TYT Testleri (Temel Yeterlilik Testi)</h2>
+            </div>
+            <span class="text-xs font-mono font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">Toplam 120 Soru</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="text-slate-400 uppercase font-mono border-b border-slate-100">
+                  <th class="py-2">Ders</th>
+                  <th class="py-2 text-center w-20">Soru</th>
+                  <th class="py-2 text-center w-24">Doğru</th>
+                  <th class="py-2 text-center w-24">Yanlış</th>
+                  <th class="py-2 text-center w-24">Net</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-medium">
+                <!-- Türkçe -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Türkçe</td>
+                  <td class="text-center font-mono text-slate-500">40</td>
+                  <td class="text-center"><input type="number" id="tyt-tr-d" value="30" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="tyt-tr-y" value="6" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-brand-700" id="tyt-tr-net">28.50</td>
+                </tr>
+                <!-- Temel Mat -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Temel Matematik</td>
+                  <td class="text-center font-mono text-slate-500">40</td>
+                  <td class="text-center"><input type="number" id="tyt-mat-d" value="28" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="tyt-mat-y" value="4" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-brand-700" id="tyt-mat-net">27.00</td>
+                </tr>
+                <!-- Sosyal Bilimler -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Sosyal Bilimler <span class="text-[10px] text-slate-400 block font-normal">(Tarih, Coğrafya, Felsefe, Din)</span></td>
+                  <td class="text-center font-mono text-slate-500">20</td>
+                  <td class="text-center"><input type="number" id="tyt-sos-d" value="14" min="0" max="20" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="tyt-sos-y" value="4" min="0" max="20" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-brand-700" id="tyt-sos-net">13.00</td>
+                </tr>
+                <!-- Fen Bilimleri -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Fen Bilimleri <span class="text-[10px] text-slate-400 block font-normal">(Fizik, Kimya, Biyoloji)</span></td>
+                  <td class="text-center font-mono text-slate-500">20</td>
+                  <td class="text-center"><input type="number" id="tyt-fen-d" value="12" min="0" max="20" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="tyt-fen-y" value="5" min="0" max="20" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-brand-700" id="tyt-fen-net">10.75</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-emerald-50/50 font-bold text-slate-900 border-t border-emerald-100">
+                  <td class="py-2.5">TYT TOPLAM</td>
+                  <td class="text-center font-mono">120</td>
+                  <td class="text-center font-mono" id="tyt-total-d">84</td>
+                  <td class="text-center font-mono" id="tyt-total-y">19</td>
+                  <td class="text-center font-mono text-sm text-brand-800" id="tyt-total-net">79.25 Net</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. AYT BÖLÜMÜ (ALAN YETERLİLİK TESTİ) -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">2</span>
+              <h2 class="text-base font-extrabold text-slate-900">AYT Testleri (Alan Yeterlilik Testi)</h2>
+            </div>
+            <span class="text-xs text-slate-500">Girdiğiniz alanları doldurunuz</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="text-slate-400 uppercase font-mono border-b border-slate-100">
+                  <th class="py-2">Ders / Alan</th>
+                  <th class="py-2 text-center w-20">Soru</th>
+                  <th class="py-2 text-center w-24">Doğru</th>
+                  <th class="py-2 text-center w-24">Yanlış</th>
+                  <th class="py-2 text-center w-24">Net</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-medium">
+                <!-- AYT Mat -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">AYT Matematik (Mat + Geo)</td>
+                  <td class="text-center font-mono text-slate-500">40</td>
+                  <td class="text-center"><input type="number" id="ayt-mat-d" value="25" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-mat-y" value="5" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-mat-net">23.75</td>
+                </tr>
+                <!-- Fizik -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Fizik</td>
+                  <td class="text-center font-mono text-slate-500">14</td>
+                  <td class="text-center"><input type="number" id="ayt-fiz-d" value="9" min="0" max="14" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-fiz-y" value="2" min="0" max="14" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-fiz-net">8.50</td>
+                </tr>
+                <!-- Kimya -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Kimya</td>
+                  <td class="text-center font-mono text-slate-500">13</td>
+                  <td class="text-center"><input type="number" id="ayt-kim-d" value="8" min="0" max="13" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-kim-y" value="3" min="0" max="13" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-kim-net">7.25</td>
+                </tr>
+                <!-- Biyoloji -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Biyoloji</td>
+                  <td class="text-center font-mono text-slate-500">13</td>
+                  <td class="text-center"><input type="number" id="ayt-biy-d" value="8" min="0" max="13" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-biy-y" value="2" min="0" max="13" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-biy-net">7.50</td>
+                </tr>
+                <!-- Edebiyat -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Türk Dili ve Edebiyatı</td>
+                  <td class="text-center font-mono text-slate-500">24</td>
+                  <td class="text-center"><input type="number" id="ayt-edeb-d" value="0" min="0" max="24" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-edeb-y" value="0" min="0" max="24" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-edeb-net">0.00</td>
+                </tr>
+                <!-- Tarih-1 -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Tarih-1</td>
+                  <td class="text-center font-mono text-slate-500">10</td>
+                  <td class="text-center"><input type="number" id="ayt-tar1-d" value="0" min="0" max="10" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-tar1-y" value="0" min="0" max="10" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-tar1-net">0.00</td>
+                </tr>
+                <!-- Coğrafya-1 -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Coğrafya-1</td>
+                  <td class="text-center font-mono text-slate-500">6</td>
+                  <td class="text-center"><input type="number" id="ayt-cog1-d" value="0" min="0" max="6" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-cog1-y" value="0" min="0" max="6" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-cog1-net">0.00</td>
+                </tr>
+                <!-- Tarih-2, Coğrafya-2, Felsefe, Din (Sözel) -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Sosyal Bilimler-2 (Sözel)</td>
+                  <td class="text-center font-mono text-slate-500">40</td>
+                  <td class="text-center"><input type="number" id="ayt-sos2-d" value="0" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ayt-sos2-y" value="0" min="0" max="40" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ayt-sos2-net">0.00</td>
+                </tr>
+                <!-- Yabancı Dil Testi -->
+                <tr>
+                  <td class="py-2.5 font-bold text-slate-800">Yabancı Dil Testi (YDT)</td>
+                  <td class="text-center font-mono text-slate-500">80</td>
+                  <td class="text-center"><input type="number" id="ydt-d" value="0" min="0" max="80" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center"><input type="number" id="ydt-y" value="0" min="0" max="80" oninput="calcYKS()" class="w-16 bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-center font-bold"></td>
+                  <td class="text-center font-mono font-bold text-blue-700" id="ydt-net">0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SAĞ KOLON: PUAN KARTLARI (HAM & YERLEŞTİRME) -->
+      <div class="lg:col-span-4 space-y-5 sticky top-20">
+
+        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 rounded-3xl shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+            <h3 class="font-extrabold text-base">Hesaplanan YKS Puanları</h3>
+            <span class="text-[10px] bg-brand-500 text-slate-950 font-black px-2 py-0.5 rounded-full uppercase">ÖSYM 2026</span>
+          </div>
+
+          <!-- OBP Bilgi Satırı -->
+          <div class="bg-slate-800/80 p-3 rounded-2xl border border-slate-700 text-xs flex justify-between items-center font-mono">
+            <span class="text-slate-400">OBP Katkısı:</span>
+            <span id="res-obp-point" class="text-brand-400 font-bold">+51.00 Puan</span>
+          </div>
+
+          <!-- 1. TYT Puanı -->
+          <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-300 uppercase">TYT Puanı</span>
+              <span id="score-tyt-ham" class="text-xs font-mono text-slate-400">Ham: 341.25</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-1">
+              <span class="text-[11px] text-slate-400">Yerleştirme:</span>
+              <span id="score-tyt-yer" class="text-xl font-black font-mono text-brand-400">392.25</span>
+            </div>
+          </div>
+
+          <!-- 2. SAY Puanı -->
+          <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-blue-300 uppercase">SAY (Sayısal)</span>
+              <span id="score-say-ham" class="text-xs font-mono text-slate-400">Ham: 348.40</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-1">
+              <span class="text-[11px] text-slate-400">Yerleştirme:</span>
+              <span id="score-say-yer" class="text-xl font-black font-mono text-blue-400">399.40</span>
+            </div>
+          </div>
+
+          <!-- 3. EA Puanı -->
+          <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-amber-300 uppercase">EA (Eşit Ağırlık)</span>
+              <span id="score-ea-ham" class="text-xs font-mono text-slate-400">Ham: 236.10</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-1">
+              <span class="text-[11px] text-slate-400">Yerleştirme:</span>
+              <span id="score-ea-yer" class="text-xl font-black font-mono text-amber-400">287.10</span>
+            </div>
+          </div>
+
+          <!-- 4. SÖZ Puanı -->
+          <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-purple-300 uppercase">SÖZ (Sözel)</span>
+              <span id="score-soz-ham" class="text-xs font-mono text-slate-400">Ham: 139.80</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-1">
+              <span class="text-[11px] text-slate-400">Yerleştirme:</span>
+              <span id="score-soz-yer" class="text-xl font-black font-mono text-purple-400">190.80</span>
+            </div>
+          </div>
+
+          <!-- 5. DİL Puanı -->
+          <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-rose-300 uppercase">DİL (Yabancı Dil)</span>
+              <span id="score-dil-ham" class="text-xs font-mono text-slate-400">Ham: 139.80</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-1">
+              <span class="text-[11px] text-slate-400">Yerleştirme:</span>
+              <span id="score-dil-yer" class="text-xl font-black font-mono text-rose-400">190.80</span>
+            </div>
+          </div>
+
+          <p class="text-[10px] text-slate-400 text-center leading-relaxed">
+            * Puanlar ÖSYM taban puan (100) + standart sapmasız ders katsayılarıyla hesaplanmış resmi yaklaşık değerlerdir.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SIKÇA SORULAN SORULAR & REHBER -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <h3 class="text-xl font-extrabold text-slate-900">YKS Puan Hesaplama Hakkında Bilinmesi Gerekenler</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 leading-relaxed">
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">4 Yanlış 1 Doğruyu Nasıl Götürür?</h4>
+          <p>
+            Her testteki yanlış sayınız 4'e bölünür ve doğru sayınızdan çıkarılır. Örneğin 30 doğru 6 yanlış yaptığınızda: 30 - (6 / 4) = 28.50 net elde edersiniz. Boş bırakılan sorular netinizi etkilemez.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">OBP (Okul Başarı Puanı) Katkısı Ne Kadardır?</h4>
+          <p>
+            100 üzerinden lise mezuniyet diploma notunuz önce 5 ile çarpılarak 250 - 500 arasına getirilir. Ardından bu puan 0.12 ile çarpılarak sınav puanınıza en az 30, en çok 60 puan olarak eklenir.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">Kırık OBP Nedir?</h4>
+          <p>
+            Bir önceki yıl YKS ile bir örgün ya da açıköğretim lisans/önlisans programına yerleştiyseniz (kayıt yaptırmasanız dahi), bir sonraki yıl OBP puanınız yarı yarıya düşer (0.12 yerine 0.06 ile çarpılır).
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">Baraj Puanı Var mı?</h4>
+          <p>
+            YÖK kararıyla TYT 150 ve AYT 180 baraj puanı uygulaması kaldırılmıştır. Adayların puanının hesaplanabilmesi için ilgili testlerin en az birinden 0.5 veya üzeri net çıkarması yeterlidir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Google AdSense Bottom Banner -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
+      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">SPONSORLU BAĞLANTI</span>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1373717518987632"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-3">
+      <div class="flex justify-center items-center gap-4 text-slate-600 font-semibold">
+        <a href="/" class="hover:text-slate-900">Anasayfa</a>
+        <span>•</span>
+        <a href="/blog/" class="hover:text-slate-900">Blog</a>
+        <span>•</span>
+        <a href="/araclar/" class="hover:text-slate-900">Tüm Araçlar</a>
+        <span>•</span>
+        <a href="/araclar/brutten-nete-maas-hesaplama/" class="hover:text-slate-900">Maaş Bordrosu</a>
+        <span>•</span>
+        <a href="/araclar/kidem-ve-ihbar-tazminati-hesaplama/" class="hover:text-slate-900">Kıdem Tazminatı</a>
+      </div>
+      <p>© 2026 Asnus. Tüm hakları saklıdır. Bu araç ÖSYM standart katsayılarıyla üniversite adayları için simülasyon sunar.</p>
+    </div>
+  </footer>
+
+  <!-- YKS HESAPLAMA JAVASCRIPT KODU -->
+  <script>
+    function getNet(dId, yId, resId) {
+      const d = Math.max(0, parseFloat(document.getElementById(dId).value) || 0);
+      const y = Math.max(0, parseFloat(document.getElementById(yId).value) || 0);
+      const net = Math.max(0, d - (y / 4));
+      if (resId) {
+        document.getElementById(resId).textContent = net.toFixed(2);
+      }
+      return { d, y, net };
+    }
+
+    function calcYKS() {
+      // 1. TYT Netleri
+      const tr = getNet('tyt-tr-d', 'tyt-tr-y', 'tyt-tr-net');
+      const mat = getNet('tyt-mat-d', 'tyt-mat-y', 'tyt-mat-net');
+      const sos = getNet('tyt-sos-d', 'tyt-sos-y', 'tyt-sos-net');
+      const fen = getNet('tyt-fen-d', 'tyt-fen-y', 'tyt-fen-net');
+
+      const tytTotalD = tr.d + mat.d + sos.d + fen.d;
+      const tytTotalY = tr.y + mat.y + sos.y + fen.y;
+      const tytTotalNet = tr.net + mat.net + sos.net + fen.net;
+
+      document.getElementById('tyt-total-d').textContent = tytTotalD;
+      document.getElementById('tyt-total-y').textContent = tytTotalY;
+      document.getElementById('tyt-total-net').textContent = tytTotalNet.toFixed(2) + ' Net';
+
+      // 2. AYT Netleri
+      const aytMat = getNet('ayt-mat-d', 'ayt-mat-y', 'ayt-mat-net');
+      const aytFiz = getNet('ayt-fiz-d', 'ayt-fiz-y', 'ayt-fiz-net');
+      const aytKim = getNet('ayt-kim-d', 'ayt-kim-y', 'ayt-kim-net');
+      const aytBiy = getNet('ayt-biy-d', 'ayt-biy-y', 'ayt-biy-net');
+      const aytEdeb = getNet('ayt-edeb-d', 'ayt-edeb-y', 'ayt-edeb-net');
+      const aytTar1 = getNet('ayt-tar1-d', 'ayt-tar1-y', 'ayt-tar1-net');
+      const aytCog1 = getNet('ayt-cog1-d', 'ayt-cog1-y', 'ayt-cog1-net');
+      const aytSos2 = getNet('ayt-sos2-d', 'ayt-sos2-y', 'ayt-sos2-net');
+      const ydt = getNet('ydt-d', 'ydt-y', 'ydt-net');
+
+      // 3. OBP Hesabı
+      const diploma = Math.min(100, Math.max(50, parseFloat(document.getElementById('input-diploma').value) || 80));
+      const obp = diploma * 5;
+      const isKirik = document.getElementById('input-kirik-obp').checked;
+      const obpKatki = obp * (isKirik ? 0.06 : 0.12);
+      document.getElementById('res-obp-point').textContent = `+${obpKatki.toFixed(2)} Puan ${isKirik ? '(Kırık)' : ''}`;
+
+      // ÖSYM STANDART YAKLAŞIK KATSAYILARI (Taban: 100 Puan)
+      // TYT Katsayıları (~3.3 puan her net)
+      let tytHam = 100 + (tr.net * 3.3) + (mat.net * 3.3) + (sos.net * 3.4) + (fen.net * 3.4);
+      tytHam = Math.min(500, Math.max(100, tytHam));
+
+      // AYT SAY (%40 TYT + %60 AYT)
+      // AYT Mat: ~3.0, Fizik: ~2.85, Kimya: ~3.07, Biyoloji: ~3.07
+      const aytFenNet = aytFiz.net + aytKim.net + aytBiy.net;
+      let sayHam = 100 + (tr.net * 1.32) + (mat.net * 1.32) + (sos.net * 1.36) + (fen.net * 1.36)
+                   + (aytMat.net * 3.0) + (aytFiz.net * 2.85) + (aytKim.net * 3.07) + (aytBiy.net * 3.07);
+      sayHam = Math.min(500, Math.max(100, sayHam));
+
+      // AYT EA (%40 TYT + %60 AYT: Mat + Edebiyat + Tarih1 + Cog1)
+      let eaHam = 100 + (tr.net * 1.32) + (mat.net * 1.32) + (sos.net * 1.36) + (fen.net * 1.36)
+                  + (aytMat.net * 3.0) + (aytEdeb.net * 3.0) + (aytTar1.net * 2.8) + (aytCog1.net * 3.3);
+      eaHam = Math.min(500, Math.max(100, eaHam));
+
+      // AYT SÖZ (%40 TYT + %60 AYT: Edebiyat + Tarih1 + Cog1 + Sosyal2)
+      let sozHam = 100 + (tr.net * 1.32) + (mat.net * 1.32) + (sos.net * 1.36) + (fen.net * 1.36)
+                   + (aytEdeb.net * 3.0) + (aytTar1.net * 2.8) + (aytCog1.net * 3.3) + (aytSos2.net * 3.0);
+      sozHam = Math.min(500, Math.max(100, sozHam));
+
+      // DİL (%40 TYT + %60 YDT: 80 Soru x ~3.0)
+      let dilHam = 100 + (tr.net * 1.32) + (mat.net * 1.32) + (sos.net * 1.36) + (fen.net * 1.36)
+                   + (ydt.net * 3.0);
+      dilHam = Math.min(500, Math.max(100, dilHam));
+
+      // DOM Güncelle
+      document.getElementById('score-tyt-ham').textContent = 'Ham: ' + tytHam.toFixed(2);
+      document.getElementById('score-tyt-yer').textContent = (tytHam + obpKatki).toFixed(2);
+
+      document.getElementById('score-say-ham').textContent = 'Ham: ' + sayHam.toFixed(2);
+      document.getElementById('score-say-yer').textContent = (sayHam + obpKatki).toFixed(2);
+
+      document.getElementById('score-ea-ham').textContent = 'Ham: ' + eaHam.toFixed(2);
+      document.getElementById('score-ea-yer').textContent = (eaHam + obpKatki).toFixed(2);
+
+      document.getElementById('score-soz-ham').textContent = 'Ham: ' + sozHam.toFixed(2);
+      document.getElementById('score-soz-yer').textContent = (sozHam + obpKatki).toFixed(2);
+
+      document.getElementById('score-dil-ham').textContent = 'Ham: ' + dilHam.toFixed(2);
+      document.getElementById('score-dil-yer').textContent = (dilHam + obpKatki).toFixed(2);
+    }
+
+    window.addEventListener('DOMContentLoaded', calcYKS);
+  </script>
+</body>
+</html>
