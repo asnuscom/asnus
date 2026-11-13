@@ -21,6 +21,11 @@
                 "style": "link"
             },
             {
+                "label": "Araçlar",
+                "url": "/araclar/",
+                "style": "link"
+            },
+            {
                 "label": "Hakkımızda",
                 "url": "/about/",
                 "style": "link"
