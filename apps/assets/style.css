@@ -1,0 +1,106 @@
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --border: #e3e7ef;
+  --text: #141822;
+  --muted: #5d6779;
+  --accent: #4a6ff0;
+  --accent-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(20, 24, 34, .04), 0 8px 24px rgba(20, 24, 34, .06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0e14;
+    --surface: #141922;
+    --surface-2: #1c2330;
+    --border: #263042;
+    --text: #e8ecf3;
+    --muted: #8a94a7;
+    --accent: #6b95ff;
+    --accent-ink: #0b0e14;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+/* Üst ve alt bilgi */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.header-row { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 19px; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 32px; height: 32px; }
+nav { display: flex; gap: 20px; font-size: 15px; }
+nav a { color: var(--muted); }
+.site-footer { border-top: 1px solid var(--border); margin-top: 64px; padding: 24px 0; color: var(--muted); font-size: 14px; }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* Ana sayfa */
+.hero { padding: 56px 0 24px; }
+.hero h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.02em; max-width: 720px; }
+.hero p { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 20px; }
+.section-title { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 40px 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+}
+.card-top { display: flex; gap: 14px; align-items: center; color: var(--text); }
+.card-top:hover { text-decoration: none; }
+.card h3 { margin: 0 0 6px; font-size: 19px; }
+.card p { color: var(--muted); margin: 14px 0 18px; flex: 1; }
+.app-icon { border-radius: 22%; flex-shrink: 0; background: var(--surface-2); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 12px; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.links.big { margin: 28px 0 12px; }
+.btn {
+  display: inline-block; padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 600;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.contact p { color: var(--muted); max-width: 600px; }
+
+/* Uygulama ve politika sayfaları */
+.app-head { display: flex; gap: 18px; align-items: center; padding: 40px 0 8px; }
+.app-head h1 { margin: 0; font-size: clamp(26px, 4.5vw, 36px); line-height: 1.2; letter-spacing: -.01em; }
+.eyebrow { margin: 0 0 2px; font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.app-head .muted { margin: 4px 0 0; font-size: 14px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 680px; }
+
+.prose { max-width: 720px; }
+.prose h2 { font-size: 21px; margin: 36px 0 10px; }
+.prose h3 { font-size: 17px; margin: 24px 0 6px; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin: 4px 0; }
+.prose .summary {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px 20px; margin: 24px 0; box-shadow: var(--shadow);
+}
+.prose .summary p { margin: 6px 0; }
+.prose .en { margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--border); }
+.prose table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.prose th, .prose td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+@media (max-width: 560px) {
+  nav { gap: 14px; font-size: 14px; }
+  .app-head { align-items: flex-start; }
+  .app-head .app-icon { width: 56px; height: 56px; }
+}

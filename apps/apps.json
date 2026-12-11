@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "altyazi-cevirmen",
+    "name": "Altyazı Çevirmen",
+    "tagline": "İngilizce oyun altyazılarını anında Türkçeye çevirip TV'de oyunun üstünde gösterir.",
+    "icon": "assets/icons/altyazi-cevirmen.png",
+    "package": "com.asnus.translate",
+    "platforms": [
+      "Android",
+      "Android TV"
+    ],
+    "account": false,
+    "updated": "12 Kasım 2026"
+  },
+  {
+    "slug": "asnova",
+    "name": "Asnova",
+    "tagline": "Kendi IPTV listelerinizi izlemek için hızlı, kumanda dostu medya oynatıcı.",
+    "icon": "assets/icons/asnova.svg",
+    "package": "com.asnus.iptv",
+    "platforms": [
+      "Android",
+      "Android TV",
+      "Google TV"
+    ],
+    "account": true,
+    "updated": "11 Kasım 2026"
+  },
+  {
+    "slug": "motonav",
+    "name": "MotoNav",
+    "tagline": "Motosikletçiler için navigasyon, sürüş günlüğü ve garaj.",
+    "icon": "assets/icons/motonav.png",
+    "package": "com.asnus.motonav",
+    "platforms": [
+      "Android",
+      "Android Auto"
+    ],
+    "account": true,
+    "updated": "11 Aralık 2026"
+  },
+  {
+    "slug": "minik-yapboz",
+    "name": "Minik Yapboz",
+    "tagline": "Okul öncesi çocuklar için 144 bölümlük, reklamsız ve çevrimdışı yapboz oyunu.",
+    "icon": "assets/icons/minik-yapboz.png",
+    "package": "com.asnus.puzzle",
+    "platforms": [
+      "Android"
+    ],
+    "account": false,
+    "updated": "17 Kasım 2026"
+  }
+]

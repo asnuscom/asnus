@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asnova: Gizlilik Politikası</title>
+<meta name="description" content="Asnova gizlilik politikası">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B8CFF"/><stop offset="1" stop-color="#7B4DFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M9.5 23 15 9h2l5.5 14h-2.7l-1.3-3.6h-5L12.2 23zm4.3-5.9h3.4L15.5 12z" fill="#fff"/></svg><span>Asnus</span></a>
+    <nav><a href="../../#uygulamalar">Uygulamalar</a><a href="../../#iletisim">İletişim</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="app-head">
+  <img class="app-icon" src="../../assets/icons/asnova.svg" alt="" width="72" height="72">
+  <div>
+    <p class="eyebrow"><a href="../../asnova/">Asnova</a></p>
+    <h1>Gizlilik Politikası</h1>
+    <p class="muted">Son güncelleme: 11 Kasım 2026 · Geliştirici: Asnus</p>
+  </div>
+</div>
+<div class="prose"><div class="summary">
+  <p><strong>Özet:</strong> Asnova'yı hesap açmadan kullanabilirsiniz; bu durumda verileriniz yalnızca cihazınızda kalır. Hesap açarsanız (e-posta veya Google ile), yedeğiniz Google Firebase üzerinde yalnızca sizin erişebileceğiniz şekilde saklanır. Xtream şifreleriniz buluta yalnızca uçtan uca şifrelenmiş olarak gider. Reklam ve analiz yoktur.</p>
+</div>
+
+<h2>İçerik ve bağlandığınız sunucular</h2>
+<p>Asnova içerik sağlamaz. Eklediğiniz liste, yayın, EPG (yayın akışı) ve logo adreslerine uygulama doğrudan bağlanır; bu sunucular IP adresiniz gibi bağlantı bilgilerini görebilir ve kendi politikalarına tabidir. Asnova bu sunuculara sizin girdiğiniz bilgiler dışında veri göndermez.</p>
+
+<h2>Cihazınızda saklanan veriler</h2>
+<ul>
+  <li>Liste kaynaklarınız, kanal listeleri, favoriler, izleme geçmişi ve kaldığınız yerler, gizlediğiniz kategoriler ve ayarlar.</li>
+  <li>Xtream Codes kullanıcı adı ve şifreleri, Android Keystore ile şifrelenerek saklanır.</li>
+</ul>
+
+<h2>İsteğe bağlı hesap (Firebase Authentication)</h2>
+<p>Yedekleme ve eşitleme için hesap açarsanız, Google'ın Firebase Authentication hizmeti kullanılır. E-posta ve şifreyle ya da Google hesabınızla giriş yapabilirsiniz. Bu sırada e-posta adresiniz, görünen adınız (Google ile girişte) ve hesabınıza ait kimlik bilgisi işlenir.</p>
+
+<h2>Bulut yedeği (Cloud Firestore)</h2>
+<p>Giriş yaptığınızda şu veriler, yalnızca sizin hesabınızın okuyup yazabileceği şekilde Google Cloud Firestore'da saklanır:</p>
+<ul>
+  <li>Liste kaynaklarınız (adres ve adlar), favoriler, izleme geçmişi ve kaldığınız yerler, gizli kategoriler.</li>
+  <li>Xtream şifreleri <strong>yalnızca sizin belirlediğiniz bir anahtarla uçtan uca şifrelenmiş</strong> olarak; anahtar belirlemezseniz şifreler buluta hiç yüklenmez.</li>
+  <li>"Şu an izleniyor" bilgisi: cihaza özel rastgele bir anahtar, cihaz adı, izlenen yayının adı ve zaman. Diğer cihazlarınızda ne izlendiğini göstermek için kullanılır.</li>
+</ul>
+
+<h2>Paylaşım, güvenlik ve saklama</h2>
+<ul>
+  <li>Verileriniz satılmaz ve reklam amacıyla paylaşılmaz. Google (Firebase), yalnızca hizmeti sağlamak için veri işleyen olarak kullanılır.</li>
+  <li>Tüm bağlantılar HTTPS ile şifrelidir.</li>
+  <li>Bulut verileriniz, hesabınızı silene kadar saklanır. Hesap silindiğinde buluttaki tüm Asnova verileriniz kalıcı olarak silinir.</li>
+</ul>
+
+<h2>Çocuklar</h2>
+<p>Asnova 13 yaş altındaki çocuklara yönelik değildir.</p>
+
+<h2>Haklarınız ve iletişim</h2>
+<p>KVKK kapsamında verilerinize erişme, düzeltme ve silme hakkına sahipsiniz. Hesabınızı uygulamadan silebilir ya da <a href="../hesap-silme/">hesap silme sayfasındaki</a> adımları izleyebilirsiniz. Sorularınız için: <a href="mailto:destek@asnus.com">destek@asnus.com</a>.</p>
+
+<div class="en">
+<h2>Privacy Policy (English)</h2>
+<p>Asnova provides no content; it connects directly to the playlist, stream, EPG and logo addresses you add, and those servers may see connection data such as your IP address. Without an account, all data (playlists, favorites, watch history, resume points, hidden categories, settings) stays on your device; Xtream credentials are encrypted with Android Keystore. With an optional account (email/password or Google via Firebase Authentication), your backup is stored in Google Cloud Firestore and is readable only by your account: playlist sources, favorites, watch history and resume points, hidden categories, and "now watching" presence (random device key, device name, title, time). Xtream passwords are uploaded only end-to-end encrypted with a key you set, otherwise not at all. No ads or analytics; data is not sold. Deleting your account permanently removes all cloud data. Contact: destek@asnus.com.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Asnus</span>
+    <a href="mailto:destek@asnus.com">destek@asnus.com</a>
+  </div>
+</footer>
+</body>
+</html>

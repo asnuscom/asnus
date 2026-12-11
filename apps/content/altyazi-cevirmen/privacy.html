@@ -1,0 +1,58 @@
+<div class="summary">
+  <p><strong>Özet:</strong> Altyazı Çevirmen hesap oluşturmaz ve geliştirici hiçbir kullanıcı verisi almaz. Ekran, kamera ve Xbox yayını görüntüsü yalnızca cihazınızda işlenir. Uygulamadaki Google ML Kit kitaplığı, teşhis amacıyla sınırlı teknik bilgileri Google'a gönderir. İsteğe bağlı Xbox bağlantısı için Microsoft hesabınızla Microsoft'un kendi sayfasında giriş yaparsınız; şifreniz uygulamaya gelmez.</p>
+</div>
+
+<h2>Toplanan kişisel veriler</h2>
+<p>Uygulama hesap oluşturmaz; adınızı, e-posta adresinizi, konumunuzu veya rehberinizi toplamaz. Geliştiricinin çalıştırdığı bir sunucu yoktur ve uygulama reklam içermez.</p>
+
+<h2>Ekran görüntüsü</h2>
+<p>Altyazıları okumak için telefon ekranı yalnızca siz "Başlat"a bastığınızda ve Android'in ekran paylaşım onayını verdiğinizde yakalanır. Görüntüler yalnızca cihazın belleğinde işlenir; kaydedilmez, saklanmaz ve hiçbir sunucuya gönderilmez. Paylaşımı istediğiniz an bildirimden veya uygulamadan durdurabilirsiniz.</p>
+
+<h2>Kamera (isteğe bağlı)</h2>
+<p>"Kamera" kaynağını seçerseniz telefonun kamerası TV ekranındaki altyazıyı okumak için kullanılır. Kamera yalnızca kamera ekranı açıkken çalışır; görüntüler cihazın belleğinde işlenir, kaydedilmez ve hiçbir sunucuya gönderilmez.</p>
+
+<h2>Xbox'a doğrudan bağlanma (isteğe bağlı)</h2>
+<p>Bu özelliği kullanırsanız Microsoft hesabınızla <strong>Microsoft'un kendi giriş sayfasında</strong> (microsoft.com/link) cihaz koduyla giriş yaparsınız. Şifreniz uygulamaya gelmez ve geliştiriciye iletilmez.</p>
+<ul>
+  <li>Microsoft'un verdiği oturum anahtarı (yenileme jetonu) ve seçtiğiniz konsolun kimliği yalnızca cihazınızda, uygulamanın kendi ayarlarında saklanır.</li>
+  <li>Uygulama bu anahtarla doğrudan Microsoft'un Xbox sunucularına (login.live.com, xboxlive.com) bağlanarak konsol listenizi alır ve konsolunuzla bir uzaktan oynatma oturumu açar. Bu iletişim sizinle Microsoft arasındadır; geliştiricinin bir sunucusu araya girmez.</li>
+  <li>Oyun görüntüsü konsolunuzdan cihazınıza gelir; yalnızca altyazıyı okumak için bellekte işlenir, gösterilmez, kaydedilmez ve hiçbir yere gönderilmez. Ses çalınmaz.</li>
+  <li>Microsoft'un bu verileri nasıl işlediği <a href="https://privacy.microsoft.com/tr-tr/privacystatement">Microsoft Gizlilik Bildirimi</a>'ne tabidir.</li>
+  <li>Uygulamadaki "Microsoft hesabından çıkış yap" düğmesi anahtarı cihazdan siler. Uygulamanın erişimini Microsoft hesabınızdan da kaldırabilirsiniz: <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>.</li>
+</ul>
+
+<h2>Hazır Türkçe yamalar (isteğe bağlı)</h2>
+<p>Bir oyunun hazır çeviri yamasını indirmeyi seçerseniz dosya, topluluğun herkese açık deposundan (gitlab.com/sefflex/yamalar) indirilir ve cihazınızda saklanır. Bu indirme sırasında GitLab, her web sitesinde olduğu gibi IP adresinizi ve isteğin teknik bilgilerini görebilir; uygulama bu isteğe kişisel bilgi eklemez. Yamalar ekrandaki satırları cihazda eşleştirmek için kullanılır; okunan metin hiçbir yere gönderilmez.</p>
+
+<h2>Metin tanıma ve çeviri (Google ML Kit)</h2>
+<p>Metin tanıma ve çeviri, Google ML Kit ile cihazın üzerinde yapılır. Türkçe çeviri paketi ilk kullanımda Google sunucularından bir kez indirilir. Altyazı metinleri ve ekran görüntüleri Google'a gönderilmez.</p>
+<p>ML Kit, teşhis ve kullanım analizi amacıyla şu teknik bilgileri HTTPS ile şifreli olarak Google'a gönderir:</p>
+<ul>
+  <li>Cihaz üreticisi, modeli ve işletim sistemi sürümü</li>
+  <li>Uygulama paket adı ve sürümü</li>
+  <li>Kişiyi veya cihazı tanımlamaya yönelik olmayan, kuruluma özel bir kimlik</li>
+  <li>Performans ölçümleri, özellik ayarları (ör. görüntü çözünürlüğü, seçilen diller), olay türleri ve hata kodları</li>
+</ul>
+<p>Google bu verileri üçüncü taraflara aktarmaz. Ayrıntılar: <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit veri açıklaması</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</p>
+
+<p><strong>Gelişmiş çeviri (isteğe bağlı):</strong> Destekleyen telefonlarda Gemini Nano seçilirse çeviri, Google'ın Android sistem bileşeni AICore üzerinden yine tamamen cihazda yapılır; altyazı metni cihazdan çıkmaz. Model, Android tarafından Google sunucularından indirilir.</p>
+
+<h2>Türkçe seslendirme (isteğe bağlı)</h2>
+<p>TV'de seslendirmeyi açarsanız çeviri, TV'nin kendi metin okuma (TTS) motoruyla sesli okunur. Metin uygulama tarafından hiçbir yere gönderilmez; kullanılan TTS motorunun davranışı TV üreticisinin veya motor sağlayıcısının politikasına tabidir.</p>
+
+<h2>Yerel ağ</h2>
+<p>Çevrilen metin yalnızca aynı Wi-Fi ağındaki ve sizin seçtiğiniz Android TV'ye doğrudan iletilir. Bu iletişim internete çıkmaz.</p>
+
+<h2>Cihazda saklanan ayarlar</h2>
+<p>Seçtiğiniz TV'nin IP adresi, konsol ve oyun profili tercihi, okuma alanları, kamera ayarları, indirilen yamalar ve (Xbox bağlantısını kullandıysanız) Microsoft oturum anahtarı yalnızca cihazınızda saklanır ve uygulamayı kaldırdığınızda silinir.</p>
+
+<h2>Çocuklar</h2>
+<p>Uygulama 13 yaş altındaki çocuklara yönelik değildir.</p>
+
+<h2>Haklarınız ve iletişim</h2>
+<p>KVKK kapsamındaki talepleriniz ve sorularınız için <a href="mailto:destek@asnus.com">destek@asnus.com</a> adresine yazabilirsiniz. Bu politika değişirse güncel sürüm bu sayfada yayımlanır.</p>
+
+<div class="en">
+<h2>Privacy Policy (English)</h2>
+<p>Altyazı Çevirmen has no accounts and the developer receives no user data. Screen capture starts only after you tap Start and approve Android's screen-sharing prompt; frames are processed in memory on your phone, never stored or uploaded. The optional camera source works the same way: camera frames are processed in memory only while the camera screen is open. The optional direct Xbox connection uses Microsoft's device-code sign-in on Microsoft's own page (your password never reaches the app); the resulting refresh token and your chosen console ID are stored only on your device, and the app talks directly to Microsoft's Xbox services to start a remote-play session whose video is processed in memory for subtitle reading only (not displayed, stored or sent anywhere; audio muted). Sign out in the app to delete the token, or revoke access at account.live.com/consent/Manage. Optional game translation patches are downloaded from a public community repository (gitlab.com/sefflex/yamalar) and stored on your device. Optional Turkish voice-over uses the TV's own text-to-speech engine. Text recognition and translation run on-device with Google ML Kit (or, optionally, on-device Gemini Nano via Android AICore on supported phones); the Turkish language pack is downloaded once from Google. ML Kit sends limited diagnostic data to Google over HTTPS (device model and OS, app package and version, a per-installation identifier, performance metrics, configured languages and error codes); it is not shared with third parties. Translated text is sent only to the Android TV you select on your local Wi-Fi. Settings stay on your device and are removed when you uninstall. No ads. Contact: destek@asnus.com.</p>
+</div>
