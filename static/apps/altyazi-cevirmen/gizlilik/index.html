@@ -26,7 +26,7 @@
   </div>
 </div>
 <div class="prose"><div class="summary">
-  <p><strong>Özet:</strong> Altyazı Çevirmen hesap oluşturmaz ve geliştirici hiçbir kullanıcı verisi almaz. Ekran, kamera ve Xbox yayını görüntüsü yalnızca cihazınızda işlenir. Uygulamadaki Google ML Kit kitaplığı, teşhis amacıyla sınırlı teknik bilgileri Google'a gönderir. İsteğe bağlı Xbox bağlantısı için Microsoft hesabınızla Microsoft'un kendi sayfasında giriş yaparsınız; şifreniz uygulamaya gelmez.</p>
+  <p><strong>Özet:</strong> Altyazı Çevirmen hesap oluşturmaz ve geliştirici hiçbir kullanıcı verisi almaz. Ekran, kamera ve Xbox yayını görüntüsü yalnızca cihazınızda işlenir. Uygulamadaki Google ML Kit kitaplığı, teşhis amacıyla sınırlı teknik bilgileri Google'a gönderir. İsteğe bağlı Xbox bağlantısı için Microsoft hesabınızla Microsoft'un kendi sayfasında giriş yaparsınız; şifreniz uygulamaya gelmez. İsteğe bağlı "En iyi" çeviriyi açarsanız okunan altyazı metni, kendi API anahtarınızla Google Gemini'ye gönderilir.</p>
 </div>
 
 <h2>Toplanan kişisel veriler</h2>
@@ -49,10 +49,10 @@
 </ul>
 
 <h2>Hazır Türkçe yamalar (isteğe bağlı)</h2>
-<p>Bir oyunun hazır çeviri yamasını indirmeyi seçerseniz dosya, topluluğun herkese açık deposundan (gitlab.com/sefflex/yamalar) indirilir ve cihazınızda saklanır. Bu indirme sırasında GitLab, her web sitesinde olduğu gibi IP adresinizi ve isteğin teknik bilgilerini görebilir; uygulama bu isteğe kişisel bilgi eklemez. Yamalar ekrandaki satırları cihazda eşleştirmek için kullanılır; okunan metin hiçbir yere gönderilmez.</p>
+<p>Bir oyunun hazır çeviri yamasını indirmeyi seçerseniz dosya, topluluğun herkese açık deposundan (gitlab.com/sefflex/yamalar) indirilir ve cihazınızda saklanır. Bu indirme sırasında GitLab, her web sitesinde olduğu gibi IP adresinizi ve isteğin teknik bilgilerini görebilir; uygulama bu isteğe kişisel bilgi eklemez. Yamalar ekrandaki satırları cihazda eşleştirmek için kullanılır; bu eşleştirme için okunan metin hiçbir yere gönderilmez.</p>
 
 <h2>Metin tanıma ve çeviri (Google ML Kit)</h2>
-<p>Metin tanıma ve çeviri, Google ML Kit ile cihazın üzerinde yapılır. Türkçe çeviri paketi ilk kullanımda Google sunucularından bir kez indirilir. Altyazı metinleri ve ekran görüntüleri Google'a gönderilmez.</p>
+<p>Metin tanıma ve çeviri, Google ML Kit ile cihazın üzerinde yapılır. Türkçe çeviri paketi ilk kullanımda Google sunucularından bir kez indirilir. Bu yöntemde altyazı metinleri ve ekran görüntüleri Google'a gönderilmez.</p>
 <p>ML Kit, teşhis ve kullanım analizi amacıyla şu teknik bilgileri HTTPS ile şifreli olarak Google'a gönderir:</p>
 <ul>
   <li>Cihaz üreticisi, modeli ve işletim sistemi sürümü</li>
@@ -64,6 +64,16 @@
 
 <p><strong>Gelişmiş çeviri (isteğe bağlı):</strong> Destekleyen telefonlarda Gemini Nano seçilirse çeviri, Google'ın Android sistem bileşeni AICore üzerinden yine tamamen cihazda yapılır; altyazı metni cihazdan çıkmaz. Model, Android tarafından Google sunucularından indirilir.</p>
 
+<h2>En iyi çeviri: Gemini bulut (isteğe bağlı)</h2>
+<p>Bu seçenek kapalı gelir. Yalnızca kendi Google Gemini API anahtarınızı girip açarsanız çalışır.</p>
+<ul>
+  <li><strong>Google'a gönderilenler:</strong> ekrandan okunan altyazı ve oyun içi mesaj metinleri, bağlam için önceki birkaç satır, metinde geçen ve çevrilmemesi istenen adlar, seçtiğiniz oyun profilinin adı ve API anahtarınız. Bağlantı HTTPS ile şifrelidir.</li>
+  <li><strong>Gönderilmeyenler:</strong> ekran, kamera veya yayın görüntüsü, ses ve Microsoft hesap bilgileriniz.</li>
+  <li>Gemini API'nin ücretsiz kullanımında Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir. Ayrıntılar: <a href="https://ai.google.dev/gemini-api/terms">Gemini API koşulları</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
+  <li>API anahtarınız yalnızca cihazınızda saklanır; geliştiriciye gönderilmez. "TV'ye de gönder" düğmesine basarsanız anahtar, ev ağınız üzerinden seçtiğiniz TV'ye (şifrelenmeden) iletilir ve orada saklanır. Bunu yalnızca güvendiğiniz bir ağda yapın.</li>
+  <li>Telefonda "Sil" düğmesiyle anahtarı kaldırabilirsiniz. TV'deki kopya, TV'de uygulamanın verileri temizlenince veya uygulama kaldırılınca silinir. Anahtarı Google AI Studio'dan da iptal edebilirsiniz.</li>
+</ul>
+
 <h2>Türkçe seslendirme (isteğe bağlı)</h2>
 <p>TV'de seslendirmeyi açarsanız çeviri, TV'nin kendi metin okuma (TTS) motoruyla sesli okunur. Metin uygulama tarafından hiçbir yere gönderilmez; kullanılan TTS motorunun davranışı TV üreticisinin veya motor sağlayıcısının politikasına tabidir.</p>
 
@@ -71,7 +81,7 @@
 <p>Çevrilen metin yalnızca aynı Wi-Fi ağındaki ve sizin seçtiğiniz Android TV'ye doğrudan iletilir. Bu iletişim internete çıkmaz.</p>
 
 <h2>Cihazda saklanan ayarlar</h2>
-<p>Seçtiğiniz TV'nin IP adresi, konsol ve oyun profili tercihi, okuma alanları, kamera ayarları, indirilen yamalar ve (Xbox bağlantısını kullandıysanız) Microsoft oturum anahtarı yalnızca cihazınızda saklanır ve uygulamayı kaldırdığınızda silinir.</p>
+<p>Seçtiğiniz TV'nin IP adresi, konsol ve oyun profili tercihi, okuma alanları, kamera ayarları, indirilen yamalar ve (kullandıysanız) Microsoft oturum anahtarı ile Gemini API anahtarı yalnızca cihazınızda saklanır ve uygulamayı kaldırdığınızda silinir.</p>
 
 <h2>Çocuklar</h2>
 <p>Uygulama 13 yaş altındaki çocuklara yönelik değildir.</p>
@@ -81,7 +91,7 @@
 
 <div class="en">
 <h2>Privacy Policy (English)</h2>
-<p>Altyazı Çevirmen has no accounts and the developer receives no user data. Screen capture starts only after you tap Start and approve Android's screen-sharing prompt; frames are processed in memory on your phone, never stored or uploaded. The optional camera source works the same way: camera frames are processed in memory only while the camera screen is open. The optional direct Xbox connection uses Microsoft's device-code sign-in on Microsoft's own page (your password never reaches the app); the resulting refresh token and your chosen console ID are stored only on your device, and the app talks directly to Microsoft's Xbox services to start a remote-play session whose video is processed in memory for subtitle reading only (not displayed, stored or sent anywhere; audio muted). Sign out in the app to delete the token, or revoke access at account.live.com/consent/Manage. Optional game translation patches are downloaded from a public community repository (gitlab.com/sefflex/yamalar) and stored on your device. Optional Turkish voice-over uses the TV's own text-to-speech engine. Text recognition and translation run on-device with Google ML Kit (or, optionally, on-device Gemini Nano via Android AICore on supported phones); the Turkish language pack is downloaded once from Google. ML Kit sends limited diagnostic data to Google over HTTPS (device model and OS, app package and version, a per-installation identifier, performance metrics, configured languages and error codes); it is not shared with third parties. Translated text is sent only to the Android TV you select on your local Wi-Fi. Settings stay on your device and are removed when you uninstall. No ads. Contact: destek@asnus.com.</p>
+<p>Altyazı Çevirmen has no accounts and the developer receives no user data. Screen capture starts only after you tap Start and approve Android's screen-sharing prompt; frames are processed in memory on your phone, never stored or uploaded. The optional camera source works the same way: camera frames are processed in memory only while the camera screen is open. The optional direct Xbox connection uses Microsoft's device-code sign-in on Microsoft's own page (your password never reaches the app); the resulting refresh token and your chosen console ID are stored only on your device, and the app talks directly to Microsoft's Xbox services to start a remote-play session whose video is processed in memory for subtitle reading only (not displayed, stored or sent anywhere; audio muted). Sign out in the app to delete the token, or revoke access at account.live.com/consent/Manage. Optional game translation patches are downloaded from a public community repository (gitlab.com/sefflex/yamalar) and stored on your device. The optional "Best" translation is off by default and works only with your own Google Gemini API key: the subtitle and in-game message text read from the screen, a few previous lines for context, names to keep, the selected game profile name and your key are sent to Google over HTTPS; no images, audio or Microsoft account data are sent. On the free tier Google may use this content to improve its products (see ai.google.dev/gemini-api/terms). The key is stored only on your device; if you tap "Send to TV" it is sent unencrypted over your home network to the TV you selected and stored there. Optional Turkish voice-over uses the TV's own text-to-speech engine. Text recognition and translation run on-device with Google ML Kit (or, optionally, on-device Gemini Nano via Android AICore on supported phones); the Turkish language pack is downloaded once from Google. ML Kit sends limited diagnostic data to Google over HTTPS (device model and OS, app package and version, a per-installation identifier, performance metrics, configured languages and error codes); it is not shared with third parties. Translated text is sent only to the Android TV you select on your local Wi-Fi. Settings stay on your device and are removed when you uninstall. No ads. Contact: destek@asnus.com.</p>
 </div>
 </div>
 </main>
