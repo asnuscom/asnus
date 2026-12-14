@@ -119,7 +119,7 @@ def build():
 </article>""")
     home = f"""
 <section class="hero">
-  <h1>Basit, reklamsız ve gizliliğinize saygılı uygulamalar.</h1>
+  <h1>Basit, kullanışlı ve gizliliğinize saygılı uygulamalar.</h1>
   <p>{SITE_NAME}, günlük hayatı kolaylaştıran Android ve Android TV uygulamaları geliştirir.
   Her uygulamanın gizlilik politikasına ve hesap/veri silme adımlarına bu sayfadan ulaşabilirsiniz.</p>
 </section>

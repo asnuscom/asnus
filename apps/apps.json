@@ -50,5 +50,17 @@
     ],
     "account": false,
     "updated": "17 Kasım 2026"
+  },
+  {
+    "slug": "hubbleplay",
+    "name": "HubblePlay",
+    "tagline": "Arkadaşlarla ve sevgiliyle oynanan 22 parti oyunu, tek telefonda ya da herkes kendi telefonunda.",
+    "icon": "assets/icons/hubbleplay.png",
+    "package": "com.asnus.hubbleplay",
+    "platforms": [
+      "Android"
+    ],
+    "account": false,
+    "updated": "14 Aralık 2026"
   }
 ]
