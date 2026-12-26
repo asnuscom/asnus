@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/fonts/outfit.css" />
     <!-- Sitede seçilen tema burada da geçerli olsun -->
-    <script>try { var t = localStorage.getItem('tema'); if (t) localStorage.setItem('vueuse-color-scheme', t === 'koyu' ? 'dark' : 'light'); } catch (e) {}</script>
+    <script>try { var t = localStorage.getItem('tema'), v = localStorage.getItem('vueuse-color-scheme'); if (t || !v || v === 'auto') localStorage.setItem('vueuse-color-scheme', t === 'koyu' ? 'dark' : 'light'); } catch (e) {}</script>
     <meta property="og:image" content="https://asnus.com/images/paylasim.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>asnus Geliştirici & Web Araçları (100+ Ücretsiz Online Araç) | asnus</title>
