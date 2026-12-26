@@ -1,30 +1,23 @@
 ---
 title: Hakkımızda
-subtitle: Asnus Blog Teknoloji Konusunda Makaleleri Paylaştığımız Bir Web Sitesidir.
-img_path: images/kind-giraffe.png
-img_alt: ASNUS-LOGO
+subtitle: Mobil ve TV uygulamaları geliştiriyor, ücretsiz web araçları, videolar ve teknoloji yazıları yayınlıyoruz.
+excerpt: asnus; mobil ve TV uygulamaları, ücretsiz web araçları, videolar ve teknoloji yazıları yayınlar.
 template: page
 ---
-Merhaba arkadaşlar,
+## Uygulamalar
 
+Android ve iOS telefonlar, Android TV, Google TV ve Android Auto için uygulama geliştiriyoruz. Her uygulama kendi adı ve kimliğiyle yayınlanır. Tanıtım, gizlilik politikası ve hesap silme sayfalarının tümü [uygulamalar](/apps/) bölümündedir.
 
+## Web araçları
 
-Öncelikle hepiniz blogumuza hoşgeldiniz. Uzun zamandır aklımızda olan ‘acaba bu işin altından kalkabilir miyim?’ sorusunu da düşünerek blogumuzu an itibariyle açtım. Blogumuz daha çok alanında bilgi sahibi olduğumuz için bilgisayar alanına hitap eden Bilişim ve Teknoloji, Yazılım ve Donanım, Ağ Teknolojisi, Web Programları, İpuçları ve Bilgi makalelerini siz okurlar ile paylaşacağız.
+Maaş, tazminat, kredi ve sınav puanı hesaplamaları ile geliştiriciler için hazırlanan 100'den fazla araç [ücretsiz olarak](/araclar/) kullanılabilir.
 
+## Yayınlar
 
+[Yazılar](/blog/) bölümünde yazılım, donanım ve ağ teknolojileri üzerine rehberler ve çözümler paylaşıyoruz. Video tarafında, eski çağın karakterlerini yapay zekâyla canlandıran içerikler üretiyoruz.
 
-Blogumuzun ziyaretçi kitlesine göre ilerleyen zamanlarda kategorileri de artacaktır. Yazacağımız ders makalelerinde mümkün olduğunca özgün olmaya ve anlatılabilir, uygulanabilir şekilde belirtmeye çalışacağız. Elbette ki bazı kaynaklara başvuracağız ancak yine de özgün olmak ana hususumuz olacaktır.
+## İletişim
 
+Destek, öneri ve iş birliği için [iletişim formunu](/contact/) kullanabilir ya da [destek@asnus.com](mailto:destek@asnus.com) adresine yazabilirsiniz.
 
-
-Umarız blogumuz uzun yıllar internet serüveninde sizlerin sayesinde ayakta olur ve şimdiden takipleriniz için teşekkür eder ‘favori bloğunuz’ olmamızı da dileriz 🙂
-
-
-
-Samet & İhsan
-
-> Her zaman bir şeyleri nasıl daha iyi yapabileceğinizi düşününün ve kendinizi sorgulayın. <cite>Elon Musk</cite>
-
-*Okuduğunuz için teşekür ederiz!*
-
-[Gizlilik Sözleşmesi](https://asnus.com/asnus-data-protection-and-privacy-policy)
+[Gizlilik politikası](/gizlilik-politikasi/)

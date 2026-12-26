@@ -1,28 +1,24 @@
 {
-    "description": "Asnus Blog Teknoloji Konusunda Makaleleri Paylaştığımız Bir Web Sitesidir.",
-    "layout_style": "overflow",
-    "palette": "blue",
+    "description": "Telefon, televizyon ve Android Auto için uygulamalar, ücretsiz web araçları ve teknoloji yazıları.",
     "header": {
-        "title": "Asnus",
-        "tagline": "Teknolojiye dair ipuçları..",
+        "title": "asnus",
         "profile_img": "images/logo.svg",
-        "profile_img_alt": "Asnus WEB",
-        "background": "dark",
+        "profile_img_alt": "asnus",
         "has_nav": true,
         "nav_links": [
             {
-                "label": "ANASAYFA",
-                "url": "/",
-                "style": "link"
-            },
-            {
-                "label": "Tüm Yazılar",
-                "url": "/blog/",
+                "label": "Uygulamalar",
+                "url": "/apps/",
                 "style": "link"
             },
             {
                 "label": "Araçlar",
                 "url": "/araclar/",
+                "style": "link"
+            },
+            {
+                "label": "Yazılar",
+                "url": "/blog/",
                 "style": "link"
             },
             {
@@ -39,39 +35,39 @@
         "has_social": true,
         "social_links": [
             {
-                "label": "GitHub",
-                "url": "https://github.com/asnuscom",
-                "style": "icon",
-                "icon_class": "fa-github",
-                "new_window": true
-            },
-            {
-                "label": "Twitter",
-                "url": "https://twitter.com/asnusweb",
-                "style": "icon",
-                "icon_class": "fa-twitter",
-                "new_window": true
-            },
-            {
                 "label": "Instagram",
                 "url": "https://www.instagram.com/asnusweb",
-                "style": "icon",
-                "icon_class": "fa-instagram",
+                "style": "link",
                 "new_window": true
             },
             {
-                "label": "LinkedIn",
-                "url": "https://www.linkedin.com/",
-                "style": "icon",
-                "icon_class": "fa-linkedin",
+                "label": "GitHub",
+                "url": "https://github.com/asnuscom",
+                "style": "link",
+                "new_window": true
+            },
+            {
+                "label": "YouTube",
+                "url": "https://www.youtube.com/@asnus",
+                "style": "link",
                 "new_window": true
             }
         ]
     },
     "footer": {
-        "content": "©2021 ASNUS. ALL RIGHT ARE RESERVED",
-        "links": []
+        "content": "Mobil ve TV uygulamaları, web araçları, video ve teknoloji yayınları.",
+        "logo": "images/logo-koyu.svg",
+        "email": "destek@asnus.com",
+        "links": [
+            {
+                "label": "Gizlilik politikası",
+                "url": "/gizlilik-politikasi/",
+                "style": "link"
+            }
+        ],
+        "telif": "asnus. Tüm hakları saklıdır."
     },
-    "title": "ASNUS",
-    "favicon": "images/favicon.ico"
+    "title": "asnus",
+    "favicon": "images/favicon.ico",
+    "url": "https://asnus.com"
 }

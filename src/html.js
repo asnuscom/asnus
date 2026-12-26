@@ -5,6 +5,7 @@ export default function HTML(props) {
   return (
     <html {...props.htmlAttributes}>
       <head>
+        <script src="/assets/js/tema.js"></script>
         {props.headComponents}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-X775Z5FTRJ"></script>
         <script

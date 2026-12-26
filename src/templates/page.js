@@ -17,25 +17,16 @@ export const query = graphql`
 
 export default class Page extends React.Component {
     render() {
+        const f = _.get(this.props, 'pageContext.frontmatter', {});
         return (
             <Layout {...this.props}>
-              <article className="post page post-full">
-                <header className="post-header inner-sm">
-                  <h2 className="post-title underline">{_.get(this.props, 'pageContext.frontmatter.title', null)}</h2>
-                  {_.get(this.props, 'pageContext.frontmatter.subtitle', null) && (
-                  <div className="post-subtitle inner-sm">
-                    {htmlToReact(_.get(this.props, 'pageContext.frontmatter.subtitle', null))}
-                  </div>
-                  )}
+              <article className="kap kap--dar">
+                <header className="sayfa-bas">
+                  <h1>{f.title}</h1>
+                  {f.subtitle && <div className="giris">{htmlToReact(f.subtitle)}</div>}
                 </header>
-                {_.get(this.props, 'pageContext.frontmatter.img_path', null) && (
-                <div className="post-image">
-                  <img src={withPrefix(_.get(this.props, 'pageContext.frontmatter.img_path', null))} alt={_.get(this.props, 'pageContext.frontmatter.img_alt', null)} />
-                </div>
-                )}
-                <div className="post-content inner-sm">
-                  {htmlToReact(_.get(this.props, 'pageContext.html', null))}
-                </div>
+                {f.img_path && <img className="kapak" src={withPrefix(f.img_path)} alt={f.img_alt || ''} />}
+                <div className="metin sayfa-govde">{htmlToReact(_.get(this.props, 'pageContext.html', null))}</div>
               </article>
             </Layout>
         );

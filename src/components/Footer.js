@@ -1,25 +1,32 @@
 import React from 'react';
 import _ from 'lodash';
 
-import {htmlToReact, Link, withPrefix, classNames} from '../utils';
+import {Link, withPrefix} from '../utils';
 
 export default class Footer extends React.Component {
     render() {
+        const site = _.get(this.props, 'pageContext.site.siteMetadata', {});
+        const footer = site.footer || {};
         return (
-            <footer id="colophon" className="site-footer inner-sm">
-              <p className="site-info">
-                {_.get(this.props, 'pageContext.site.siteMetadata.footer.content', null) && (
-                <span className="copyright">{htmlToReact(_.get(this.props, 'pageContext.site.siteMetadata.footer.content', null))}</span>
-                )}
-                {_.map(_.get(this.props, 'pageContext.site.siteMetadata.footer.links', null), (action, action_idx) => (
-                <Link key={action_idx} to={withPrefix(_.get(action, 'url', null))}
-                  {...(_.get(action, 'new_window', null) ? ({target: '_blank'}) : null)}
-                  {...((_.get(action, 'new_window', null) || _.get(action, 'no_follow', null)) ? ({rel: (_.get(action, 'new_window', null) ? ('noopener ') : '') + (_.get(action, 'no_follow', null) ? ('nofollow') : '')}) : null)}
-                  className={classNames({'button': _.get(action, 'style', null) === 'button'})}>{_.get(action, 'label', null)}</Link>
-                ))}
-              </p>
-              <Link id="to-top" className="to-top" to="#page"><span className="icon-arrow-up" aria-hidden="true" /><span
-                  className="screen-reader-text">Back to top</span></Link>
+            <footer className="alt">
+              <div className="kap alt-ic">
+                <div className="alt-marka">
+                  <Link to={withPrefix('/')}><img src={withPrefix(footer.logo)} alt="asnus" width="496" height="100" /></Link>
+                  <p>{footer.content}</p>
+                </div>
+                <nav className="alt-liste" aria-label="Site bağlantıları">
+                  {_.map(_.concat(_.get(site, 'header.nav_links', []), footer.links || []), (l, i) => (
+                    <Link key={i} to={withPrefix(l.url)}>{l.label}</Link>
+                  ))}
+                </nav>
+                <div className="alt-liste">
+                  {footer.email && <a href={'mailto:' + footer.email}>{footer.email}</a>}
+                  {_.map(_.get(site, 'header.social_links', []), (l, i) => (
+                    <a key={i} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                  ))}
+                </div>
+              </div>
+              <div className="kap alt-son">© {new Date().getFullYear()} {footer.telif}</div>
             </footer>
         );
     }

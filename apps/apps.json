@@ -1,5 +1,93 @@
 [
   {
+    "slug": "petguru",
+    "name": "PetGuru",
+    "tagline": "Evcil hayvanlar için sahiplendirme, kayıp ilanı, aşı takibi ve yapay zekâ asistanı.",
+    "icon": "assets/icons/petguru.png",
+    "package": "com.asnus.petguru",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "url": "https://www.petguru.app/",
+    "oncelikli": true,
+    "apple": "https://apps.apple.com/tr/app/petguru/id6757072467",
+    "play": "https://play.google.com/store/apps/details?id=com.asnus.petguru"
+  },
+  {
+    "slug": "lazca-sozluk",
+    "name": "Lazca Sözlük",
+    "tagline": "9000'den fazla kelimeyle çevrimdışı çalışan Türkçe-Lazca sözlük ve gramer örnekleri.",
+    "icon": "assets/icons/lazca-sozluk.png",
+    "package": "com.asnus.lazcasozluk",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "url": "/apps/#lazca-sozluk",
+    "oncelikli": true,
+    "apple": "https://apps.apple.com/tr/app/id6757477689",
+    "play": "https://play.google.com/store/apps/details?id=com.asnus.lazcasozluk"
+  },
+  {
+    "slug": "motonav",
+    "name": "MotoNav",
+    "tagline": "Motosikletçiler için navigasyon, sürüş günlüğü ve garaj.",
+    "icon": "assets/icons/motonav.png",
+    "package": "com.asnus.motonav",
+    "platforms": [
+      "Android",
+      "iOS",
+      "Android Auto"
+    ],
+    "account": true,
+    "updated": "18 Aralık 2026",
+    "vitrin": {
+      "zemin": "#17191D",
+      "duzen": "genis",
+      "gorsel": "assets/ekran/motonav-auto.webp",
+      "telefon": "assets/ekran/motonav.webp"
+    },
+    "oncelikli": true,
+    "apple": "https://apps.apple.com/tr/app/id6849237752",
+    "play": "https://play.google.com/store/apps/details?id=com.asnus.motonav"
+  },
+  {
+    "slug": "hubbleplay",
+    "name": "HubblePlay",
+    "tagline": "Arkadaşlarla ve sevgiliyle oynanan 22 parti oyunu, tek telefonda ya da herkes kendi telefonunda.",
+    "icon": "assets/icons/hubbleplay.png",
+    "package": "com.asnus.hubbleplay",
+    "platforms": [
+      "Android"
+    ],
+    "account": false,
+    "updated": "14 Aralık 2026",
+    "vitrin": {
+      "zemin": "#15112B",
+      "duzen": "telefon",
+      "gorsel": "assets/ekran/hubbleplay-oyun.webp"
+    }
+  },
+  {
+    "slug": "minik-yapboz",
+    "name": "Minik Yapboz",
+    "tagline": "Okul öncesi çocuklar için 144 bölümlük, reklamsız ve çevrimdışı yapboz oyunu.",
+    "icon": "assets/icons/minik-yapboz.png",
+    "package": "com.asnus.puzzle",
+    "platforms": [
+      "Android"
+    ],
+    "account": false,
+    "updated": "17 Kasım 2026",
+    "vitrin": {
+      "zemin": "#1B9BE0",
+      "duzen": "telefon",
+      "gorsel": "assets/ekran/minik-yapboz.webp"
+    },
+    "play": "https://play.google.com/store/apps/details?id=com.asnus.puzzle"
+  },
+  {
     "slug": "altyazi-cevirmen",
     "name": "Altyazı Çevirmen",
     "tagline": "İngilizce oyun altyazılarını anında Türkçeye çevirip TV'de oyunun üstünde gösterir.",
@@ -10,7 +98,13 @@
       "Android TV"
     ],
     "account": false,
-    "updated": "12 Kasım 2026"
+    "updated": "12 Kasım 2026",
+    "vitrin": {
+      "zemin": "#4A45B8",
+      "duzen": "ekran",
+      "gorsel": "assets/ekran/altyazi-cevirmen.webp"
+    },
+    "play": "https://play.google.com/store/apps/details?id=com.asnus.translate"
   },
   {
     "slug": "asnova",
@@ -24,43 +118,10 @@
       "Google TV"
     ],
     "account": true,
-    "updated": "11 Kasım 2026"
-  },
-  {
-    "slug": "motonav",
-    "name": "MotoNav",
-    "tagline": "Motosikletçiler için navigasyon, sürüş günlüğü ve garaj.",
-    "icon": "assets/icons/motonav.png",
-    "package": "com.asnus.motonav",
-    "platforms": [
-      "Android",
-      "Android Auto"
-    ],
-    "account": true,
-    "updated": "18 Aralık 2026"
-  },
-  {
-    "slug": "minik-yapboz",
-    "name": "Minik Yapboz",
-    "tagline": "Okul öncesi çocuklar için 144 bölümlük, reklamsız ve çevrimdışı yapboz oyunu.",
-    "icon": "assets/icons/minik-yapboz.png",
-    "package": "com.asnus.puzzle",
-    "platforms": [
-      "Android"
-    ],
-    "account": false,
-    "updated": "17 Kasım 2026"
-  },
-  {
-    "slug": "hubbleplay",
-    "name": "HubblePlay",
-    "tagline": "Arkadaşlarla ve sevgiliyle oynanan 22 parti oyunu, tek telefonda ya da herkes kendi telefonunda.",
-    "icon": "assets/icons/hubbleplay.png",
-    "package": "com.asnus.hubbleplay",
-    "platforms": [
-      "Android"
-    ],
-    "account": false,
-    "updated": "14 Aralık 2026"
+    "updated": "11 Kasım 2026",
+    "vitrin": {
+      "zemin": "#0B101E",
+      "duzen": "simge"
+    }
   }
 ]

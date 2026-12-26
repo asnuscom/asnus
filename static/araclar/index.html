@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Çevrimiçi Araçlar & Hesaplama Merkezi | Asnus</title>
+  <title>Çevrimiçi Araçlar & Hesaplama Merkezi | asnus</title>
   <meta name="description" content="Ücretsiz, hızlı ve pratik online araçlar: Taşıt ve konut faizsiz finansman hesaplama, kira artış oranı (TÜFE), KDV hesaplayıcı, güçlü şifre üretici ve daha fazlası.">
   <link rel="canonical" href="https://asnus.com/araclar/">
-  <link rel="icon" href="/images/favicon.ico">
+  <link rel="icon" href="/images/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://asnus.com/images/paylasim.png">
 
   <!-- Google Fonts & Tailwind CSS CDN -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <script src="/assets/js/tema.js"></script>
+  <link rel="stylesheet" href="/assets/fonts/outfit.css">
+  <link rel="stylesheet" href="/assets/css/ortak.css">
+  <link rel="stylesheet" href="/assets/css/arac.css">
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Tag (gtag.js) -->
@@ -35,179 +40,50 @@
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1373717518987632" crossorigin="anonymous"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-              900: '#14532d',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    .tool-card {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .tool-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
-    }
-  </style>
+  <script src="/assets/js/arac-tema.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+<body class="antialiased">
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 backdrop-blur-md bg-white/95">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5">
-          <img src="/images/logo.svg" alt="Asnus Logo" class="h-8 w-auto">
-          <span class="font-extrabold text-slate-900 text-lg tracking-tight">Asnus</span>
-          <span class="text-[11px] bg-brand-100 text-brand-800 font-bold px-2 py-0.5 rounded-full ml-0.5">Araçlar</span>
-        </a>
-      </div>
-      <nav class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
-        <a href="/" class="text-slate-600 hover:text-slate-900 transition hidden sm:inline-block">Anasayfa</a>
-        <a href="/blog/" class="text-slate-600 hover:text-slate-900 transition hidden sm:inline-block">Tüm Yazılar</a>
-        <a href="/about/" class="text-slate-600 hover:text-slate-900 transition hidden md:inline-block">Hakkımızda</a>
-        <a href="/contact/" class="text-slate-600 hover:text-slate-900 transition hidden md:inline-block">İletişim</a>
-        <a href="/araclar/" class="text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1.5 rounded-xl font-bold">Araçlar</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Breadcrumb -->
-  <div class="bg-slate-100/60 border-b border-slate-200/80 py-2 px-4 text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto flex items-center gap-1.5">
-      <a href="/" class="hover:text-slate-900">Anasayfa</a>
-      <span>/</span>
-      <span class="text-slate-800 font-bold">Çevrimiçi Araçlar</span>
-    </div>
+  <header class="ust">
+  <div class="kap ust-ic">
+    <a class="ust-logo" href="/"><img class="logo-acik" src="/images/logo.svg" alt="asnus" width="496" height="100"><img class="logo-koyu" src="/images/logo-koyu.svg" alt="asnus" width="496" height="100"></a>
+    <nav id="menu" class="ust-menu" aria-label="Ana menü"><a href="/apps/">Uygulamalar</a><a href="/araclar/" aria-current="page">Araçlar</a><a href="/blog/">Yazılar</a><a href="/about/">Hakkımızda</a><a href="/contact/">İletişim</a></nav>
+    <button type="button" class="tema-dugme" data-tema-dugme aria-label="Açık ya da koyu tema"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+    <button type="button" class="ust-dugme" data-menu-dugme aria-expanded="false" aria-controls="menu">Menü</button>
   </div>
+</header>
 
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-50 pt-10 pb-8 border-b border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 text-center space-y-3">
-      <span class="inline-flex items-center gap-1.5 bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-        <span>⚡</span> Hızlı, Güvenli ve Ücretsiz
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-        Asnus Çevrimiçi Araçlar & Hesaplayıcılar
-      </h1>
-      <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-        Finansal kararlarınızı kolaylaştıracak simülatörler, günlük hesaplama araçları ve pratik web yardımcıları tek bir yerde.
-      </p>
-
-      <!-- Canlı Arama Çubuğu -->
-      <div class="pt-4 max-w-lg mx-auto">
-        <div class="relative">
-          <input type="text" id="tool-search" oninput="filterTools()" placeholder="Araç ara... (Örn: konut finansmanı, kira zammı, KDV, şifre)" class="w-full bg-white border border-slate-300 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
-          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        </div>
-      </div>
-
-      <!-- Kategori Filtre Butonları -->
-      <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
-        <button onclick="setCategory('all')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition" data-cat="all">Tümü</button>
-        <button onclick="setCategory('finans')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="finans">Finans & Kredi</button>
-        <button onclick="setCategory('vergi')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="vergi">Maaş & Vergi</button>
-        <button onclick="setCategory('egitim')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="egitim">Eğitim & Sınav</button>
-        <button onclick="setCategory('saglik')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="saglik">Sağlık & Anne</button>
-        <button onclick="setCategory('metin')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="metin">Metin & SEO</button>
-        <button onclick="setCategory('web')" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition" data-cat="web">Web & Güvenlik</button>
-      </div>
-
-    </div>
+  <section class="kap arac-bas">
+    <span class="arac-rozet">Hızlı, güvenli ve ücretsiz</span>
+    <h1>Çevrimiçi araçlar ve hesaplayıcılar</h1>
+    <p>Finansal kararlarınızı kolaylaştıracak simülatörler, günlük hesaplama araçları ve pratik web yardımcıları tek bir yerde.</p>
+    <div class="arac-ara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><input type="search" id="tool-search" oninput="filterTools()" placeholder="Araç ara: konut finansmanı, kira zammı, KDV, şifre" aria-label="Araç ara"></div>
+    <div class="arac-tur" role="group" aria-label="Tür"><button type="button" class="cat-filter-btn" onclick="setCategory('all')" data-cat="all" aria-pressed="true">Tümü</button><button type="button" class="cat-filter-btn" onclick="setCategory('finans')" data-cat="finans" aria-pressed="false">Finans ve kredi</button><button type="button" class="cat-filter-btn" onclick="setCategory('vergi')" data-cat="vergi" aria-pressed="false">Maaş ve vergi</button><button type="button" class="cat-filter-btn" onclick="setCategory('egitim')" data-cat="egitim" aria-pressed="false">Eğitim ve sınav</button><button type="button" class="cat-filter-btn" onclick="setCategory('saglik')" data-cat="saglik" aria-pressed="false">Sağlık</button><button type="button" class="cat-filter-btn" onclick="setCategory('metin')" data-cat="metin" aria-pressed="false">Metin ve SEO</button><button type="button" class="cat-filter-btn" onclick="setCategory('web')" data-cat="web" aria-pressed="false">Web ve güvenlik</button></div>
   </section>
 
-  <!-- Main Tools Grid -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 space-y-10">
-
-    <!-- FEATURED HERO TOOL: TAŞIT VE KONUT FİNANSMAN HESAPLAMA -->
-    <div id="featured-tool-card" class="bg-gradient-to-br from-emerald-900 via-slate-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-800/40 relative overflow-hidden group" data-categories="finans">
-      <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      
-      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-        <div class="space-y-3 max-w-2xl">
-          <div class="flex items-center gap-2">
-            <span class="bg-brand-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
-              ★ ÖNE ÇIKAN SİMÜLATÖR
-            </span>
-            <span class="text-xs text-brand-300 font-semibold">BDDK & 6361 Kanun Uyumlu</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-            Taşıt ve Konut Finansman Hesaplama & Karar Simülatörü
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Eminevim, Fuzul, Birevim gibi faizsiz tasarruf finansman modelleri ile Banka Konut/Taşıt Kredilerini tarafsızca kıyaslayın. <strong>Kira artışlarını</strong>, <strong>teslimata kadar yaşanacak enflasyonu</strong> ve <strong>maaş zammıyla borcun erimesini</strong> hesaba katarak en karlı seçeneği bulun.
-          </p>
-          <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-slate-400 font-mono">
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ %45 Birikim Kuralı</span>
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ Min 6 Ay Kuralı</span>
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ Org. Ücreti Max 4 Taksit</span>
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ Kira & Enflasyon Analizi</span>
-          </div>
-        </div>
-
-        <div class="flex-shrink-0 w-full sm:w-auto">
-          <a href="/araclar/tasit-ve-konut-finansman-hesaplama/" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-brand-500 hover:bg-brand-400 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-lg shadow-brand-500/25 transition text-sm">
-            <span>Simülatörü Başlat</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-          </a>
-        </div>
+  <main class="kap">
+    <article id="featured-tool-card" class="tool-card arac-one" data-categories="finans" data-name="tasit ve konut finansman hesaplama simulatoru bddk eminevim fuzul birevim faizsiz kredi">
+      <div>
+        <p class="arac-one-ust"><span class="arac-rozet">Öne çıkan simülatör</span>BDDK ve 6361 sayılı Kanun ile uyumlu</p>
+        <h2>Taşıt ve Konut Finansman Hesaplama ve Karar Simülatörü</h2>
+        <p>Eminevim, Fuzul, Birevim gibi faizsiz tasarruf finansman modelleri ile banka konut ve taşıt kredilerini tarafsızca kıyaslayın. <strong>Kira artışlarını</strong>, <strong>teslimata kadar yaşanacak enflasyonu</strong> ve <strong>maaş zammıyla borcun erimesini</strong> hesaba katarak en karlı seçeneği bulun.</p>
+        <ul><li>%45 birikim kuralı</li><li>En az 6 ay kuralı</li><li>Organizasyon ücreti en çok 4 taksit</li><li>Kira ve enflasyon analizi</li></ul>
       </div>
-    </div>
-
-    <!-- 2ND HERO: 100+ IT TOOLS MEGA CARD -->
-    <div id="it-tools-mega-card" class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-blue-800/40 relative overflow-hidden" data-categories="web">
-      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-        <div class="space-y-3 max-w-2xl">
-          <div class="flex items-center gap-2">
-            <span class="bg-blue-500 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
-              ⚡ 100+ HAZIR ARAÇ
-            </span>
-            <span class="text-xs text-blue-300 font-semibold">Geliştirici & Web Araçları Paketi (Açık Kaynak)</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-            Asnus 100+ Geliştirici & Web Araçları Paketi
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            GitHub'ın en popüler açık kaynak geliştirici araç seti Asnus'ta! Token üretici, Hash/Bcrypt şifreleme, JSON/YAML/XML dönüştürücü, Regex test edici, QR Code, Crontab, Subnet hesaplayıcı, Chmod, Base64 ve <strong>100'den fazla araç tek bir çatı altında.</strong>
-          </p>
-          <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-slate-400 font-mono">
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ 100+ Online Araç</span>
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ Token & Hash & UUID</span>
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ JSON & YAML & XML</span>
-            <span class="bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">✓ Ağ & Güvenlik Araçları</span>
-          </div>
-        </div>
-
-        <div class="flex-shrink-0 w-full sm:w-auto">
-          <a href="/araclar/gelistirici/" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-blue-500 hover:bg-blue-400 text-white font-extrabold px-6 py-4 rounded-2xl shadow-lg shadow-blue-500/25 transition text-sm">
-            <span>100+ Aracı Keşfet</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-          </a>
-        </div>
+      <a href="/araclar/tasit-ve-konut-finansman-hesaplama/" class="dugme">Simülatörü başlat</a>
+    </article>
+    <article id="it-tools-mega-card" class="tool-card arac-one" data-categories="web" data-name="gelistirici araclari token hash bcrypt uuid json yaml xml regex qr kod crontab subnet base64 chmod it tools">
+      <div>
+        <p class="arac-one-ust"><span class="arac-rozet">100+ hazır araç</span>Açık kaynak geliştirici ve web araçları</p>
+        <h2>Geliştirici ve Web Araçları Paketi</h2>
+        <p>Token üretici, Hash/Bcrypt şifreleme, JSON/YAML/XML dönüştürücü, Regex test edici, QR kod, Crontab, Subnet hesaplayıcı, Chmod, Base64 ve <strong>100'den fazla araç tek bir çatı altında.</strong></p>
+        <ul><li>Token, Hash, UUID</li><li>JSON, YAML, XML</li><li>Ağ ve güvenlik araçları</li></ul>
       </div>
-    </div>
-
+      <a href="/araclar/gelistirici/" class="dugme">100+ aracı keşfet</a>
+    </article>
     <!-- Google AdSense Responsive Banner -->
-    <div class="w-full bg-white rounded-2xl border border-slate-200 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center shadow-sm">
-      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">REKLAM ALANI</span>
+    <div class="reklam w-full bg-white rounded-2xl border border-slate-200 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center shadow-sm">
+      <span class="text-xs  font-mono  text-slate-400 block mb-1">Reklam</span>
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="ca-pub-1373717518987632"
@@ -216,487 +92,162 @@
            data-full-width-responsive="true"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
-
-    <!-- GRID OF FAST ONLINE TOOLS -->
-    <div>
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h3 class="text-lg font-bold text-slate-900">Tüm Çevrimiçi Araçlar</h3>
-          <p class="text-xs text-slate-500">İhtiyacınız olan aracı seçin veya doğrudan sayfa içinde kullanın</p>
-        </div>
-        <span id="tool-count-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">21 Araç</span>
+    <section class="arac-grup">
+      <div class="arac-grup-bas">
+        <div><h2>Tüm çevrimiçi araçlar</h2><p>İhtiyacınız olan aracı seçin veya doğrudan sayfa içinde kullanın.</p></div>
+        <span id="tool-count-badge" role="status">26 araç</span>
       </div>
-
-      <div id="tools-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- 1. Brütten Nete / Netten Brüte Maaş Hesaplama (Vodafone Tarzı) -->
-        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-emerald-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="finans vergi" data-name="brutten nete maas hesaplama netten brute bordro 12 aylik vergi dilimi gelir vergisi kesintisi">
-          <div class="absolute top-0 right-0 bg-brand-500 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">ÇOK POPÜLER</div>
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg mb-3">
-              💼
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Brütten Nete Maaş Hesaplama</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Ocak'tan Aralık'a 12 aylık bordro dökümü, kümülatif vergi dilimleri (%15, %20, %27, %35), SGK kesintileri ve asgari ücret istisnası hesabı.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <a href="/araclar/brutten-nete-maas-hesaplama/" class="w-full text-xs font-bold text-slate-950 bg-brand-500 hover:bg-brand-400 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
-              <span>Bordroyu Hesapla</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 2. Kıdem ve İhbar Tazminatı Hesaplama -->
-        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-indigo-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="finans vergi" data-name="kidem tazminati ihbar tazminati hesaplama is kanunu isten ayrilma kidem tavani 1475 4857 giydirilmis brut damga vergisi">
-          <div class="absolute top-0 right-0 bg-indigo-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">YENİ & YASAL</div>
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-lg mb-3">
-              ⚖️
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Kıdem ve İhbar Tazminatı</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              İşe giriş ve çıkış tarihlerine göre tam gün/ay/yıl hesabı, güncel kıdem tavanı kontrolü, giydirilmiş brüt ücret ve yasal damga vergisi kesintisi.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <a href="/araclar/kidem-ve-ihbar-tazminati-hesaplama/" class="w-full text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
-              <span>Tazminatı Hesapla</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 3. YKS (TYT - AYT) Puan Hesaplama -->
-        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-amber-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="egitim" data-name="yks tyt ayt ydt puan hesaplama net hesaplama osym obp diploma notu sayisal esit agirlik sozel">
-          <div class="absolute top-0 right-0 bg-amber-500 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">ÖĞRENCİ FAVORİSİ</div>
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg mb-3">
-              🎓
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">YKS (TYT - AYT) Puan Hesaplama</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              4 yanlış 1 doğru kuralı ile net hesabı, OBP okul puanı katkısı ve SAY, EA, SÖZ, DİL yerleştirme puanı hesaplama motoru.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <a href="/araclar/yks-tyt-ayt-puan-hesaplama/" class="w-full text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
-              <span>Puanını Hesapla</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 4. Hafta Hafta Gebelik & Doğum Takvimi -->
-        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-rose-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="saglik" data-name="gebelik hesaplama kac haftalik hamileyim dogum tarihi takvimi sat ultrason bebek kilosu boyu">
-          <div class="absolute top-0 right-0 bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">YÜKSEK GELİR</div>
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-lg mb-3">
-              👶
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Gebelik & Doğum Takvimi</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Son adet tarihine göre kaç haftalık hamilelik, tahmini doğum günü, trimester dönemi ve bebeğin anlık meyve boyutu takibi.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <a href="/araclar/gebelik-hesaplama/" class="w-full text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
-              <span>Haftanı Hesapla</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 5. Kredi Hesaplama & Amortisman Tablosu -->
-        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-blue-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="finans" data-name="kredi hesaplama banka kredisi ihtiyac konut tasit aylik taksit faiz kkdf bsmv itfa plani amortisman tablosu">
-          <div class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">POPÜLER FİNANS</div>
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-lg mb-3">
-              🏦
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Banka Kredi & Taksit Hesaplama</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              İhtiyaç, taşıt ve konut kredisi taksit tutarı, KKDF/BSMV vergileri ve ay ay anapara-faiz dökümlü amortisman (itfa) planı.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <a href="/araclar/kredi-hesaplama/" class="w-full text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
-              <span>Krediyi Hesapla</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 6. İşsizlik Maaşı Hesaplama -->
-        <div class="tool-card bg-white p-5 rounded-2xl border-2 border-emerald-500/50 shadow-sm flex flex-col justify-between relative overflow-hidden" data-categories="finans vergi" data-name="issizlik maasi hesaplama iskur odenegi kac ay ne kadar tavan 4447 damga vergisi prim gunu">
-          <div class="absolute top-0 right-0 bg-brand-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-lg uppercase">GÜNCEL MEVZUAT</div>
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg mb-3">
-              💼
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">İşsizlik Maaşı Hesaplama</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Son 4 aylık brüt kazanç ve prim gününe göre kaç ay (6, 8, 10 ay) boyunca ne kadar işsizlik ödeneği alacağınızı hesaplayın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <a href="/araclar/issizlik-maasi-hesaplama/" class="w-full text-xs font-bold text-slate-950 bg-brand-500 hover:bg-brand-400 py-2.5 rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
-              <span>Maaşını Hesapla</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 1. Kira Artış Oranı (TÜFE) Hesaplama -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="vergi finans" data-name="kira artis orani tufe hesaplama ev kirasi zammi">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3">
-              🏠
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Kira Artış Oranı (TÜFE) Hesaplama</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Resmi 12 aylık TÜFE ortalamasına göre konut ve iş yeri kiranıza yapılabilecek yasal tavan zam oranını ve yeni kiranızı hesaplar.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('rent')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Hemen Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. KDV Hesaplayıcı (Dahil / Hariç) -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="vergi finans" data-name="kdv hesaplama kdv dahil haric yuzde 1 10 20 fatura vergi">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg mb-3">
-              %
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">KDV Hesaplama (%1, %10, %20)</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              KDV dahil tutardan KDV hariç tutarı bulun veya anaparanıza güncel oranları (%1, %10, %20) ekleyerek fatura tutarını hesaplayın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('kdv')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Hemen Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 3. Güçlü Şifre Üretici -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="guclu sifre uretici password generator rastgele sifre guvenlik">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">
-              🔐
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Güçlü Şifre Üretici (Password)</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Büyük harf, küçük harf, rakam ve sembollerden oluşan, tahmin edilmesi imkansız yüksek güvenlikli şifreler oluşturun ve tek tıkla kopyalayın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('password')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Şifre Oluştur</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4. Kelime & Karakter Sayacı (SEO Uyumlu) -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="metin" data-name="kelime sayaci karakter sayaci seo baslik aciklama uzunlugu okuma suresi">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg mb-3">
-              📝
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Kelime & Karakter Sayacı (SEO)</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Metninizin kelime, karakter (boşluklu/boşluksuz), paragraf sayısını ve Google SEO başlık (60 karakter) & meta açıklama limitlerini canlı denetleyin.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('wordcount')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Metni Say</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 5. Mevduat Getirisi & Net Kazanç Hesaplayıcı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="mevduat faizi hesaplama banka faizi net kazanc stopaj">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg mb-3">
-              💰
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Mevduat Faizi & Net Getiri</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Yatırılan tutar, vade günü ve yıllık faiz oranına göre stopaj kesintisi sonrası elinize geçecek net kârı kuruşu kuruşuna hesaplayın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('interest')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Hemen Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 6. İnternet Hızı & İndirme Süresi Hesaplayıcı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="internet hizi indirme suresi download time hesaplama mbps gb">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg mb-3">
-              ⚡
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">İndirme Süresi Hesaplayıcı</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              İndirmek istediğiniz dosya boyutuna (GB/MB) ve internet hızınıza (Mbps) göre dosyanın tam olarak kaç dakikada ineceğini hesaplayın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('download')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Hemen Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 7. Vücut Kitle Endeksi (BMI) -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="vucut kitle endeksi bmi ideal kilo saglik boy kilo hesaplama">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-lg mb-3">
-              ⚖️
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Vücut Kitle Endeksi (BMI)</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Boy ve kilo değerinizi girerek Dünya Sağlık Örgütü (WHO) standartlarına göre kitle indeksinizi ve ideal kilo aralığınızı anında öğrenin.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('bmi')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>BMI Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 8. Yaş & Kaç Gün Yaşadım Hesaplayıcı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="yas hesaplama kac gun yasadim burc hesaplama dogum tarihi">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3">
-              🎂
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Yaş & Kaç Gün Yaşadım?</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Doğum tarihinizi girerek tam yaşınızı (yıl, ay, gün), hayatta kaldığınız toplam gün sayısını ve burcunuzu detaylıca görün.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('age')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Yaş Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 9. Yüzde & İndirim Hesaplayıcı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="yuzde hesaplama indirim hesaplayici zam fiyati kar orani">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg mb-3">
-              🎯
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Yüzde & İndirim Hesaplayıcı</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Bir sayının yüzdesini bulma, iki sayı arasındaki yüzde değişim ve alışverişte indirimli fiyatı bulma işlemlerini tek tıkla yapın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('percentage')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Yüzde Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 10. Yakıt Masrafı & Tüketim Hesaplayıcı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="yakit masrafi tuketim hesaplama benzin mazot lpg km basina yol masrafi">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-lg mb-3">
-              ⛽
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Yakıt Tüketimi & Masraf</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Gidilecek mesafe (km), 100 km'deki ortalama tüketim ve güncel litre fiyatına göre toplam yakıt masrafını hesaplayın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('fuel')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Masraf Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 11. IBAN Doğrulama & Banka Bulucu -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="iban dogrulama banka bulucu tr iban check ziraat garanti is bankasi bilesenleri">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center font-bold text-lg mb-3">
-              💳
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">IBAN Doğrulama & Banka Bulucu</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              26 haneli TR IBAN'ının geçerliliğini MOD-97 kuralıyla denetleyin ve hangi bankaya ait olduğunu anında öğrenin.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('iban')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>IBAN Kontrol Et</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 12. Hesap Bölüştürme & Bahşiş Hesaplayıcı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="hesap bolusturme bahsis hesaplama bill splitter adisyon kisi basi odecek restoran cafe">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">
-              🍽️
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Hesap Bölüştürme & Bahşiş</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Restoran veya kafede gelen adisyonu bahşiş oranı ekleyerek arkadaşlarınız arasında kişi başı eşit olarak paylaştırın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('billsplit')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Hesabı Paylaştır</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 13. İki Tarih Arası Gün Sayısı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="tarih hesaplama iki tarih arasi kac gun hafta ay is gunu takvim">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-lg mb-3">
-              📅
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">İki Tarih Arası Gün Sayısı</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              İki tarih arasındaki toplam gün, hafta, ay ve hafta sonu tatilleri hariç net iş günü farkını anında hesaplayın.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('datediff')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Gün Say</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 14. Büyük / Küçük Harf Çevirici -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="metin" data-name="buyuk harf kucuk harf cevirici turkce karakter baslik duzeni case converter">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center font-bold text-lg mb-3">
-              Aa
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Büyük / Küçük Harf Çevirici</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Yazılarınızı tek tıkla TÜMÜ BÜYÜK (İ/I uyumlu), tümü küçük, Baş Harfleri Büyük veya Başlık Formatına dönüştürün.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('case')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Metni Dönüştür</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 15. Altın & Döviz Kâr-Zarar Hesaplayıcı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="finans" data-name="altin doviz kar zarar hesaplama gram altin ceyrek dolar euro getiri yuzdesi">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-yellow-100 text-yellow-700 flex items-center justify-center font-bold text-lg mb-3">
-              🪙
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Altın & Döviz Kâr / Zarar</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Aldığınız fiyat, güncel satış fiyatı ve miktarı girerek net kâr/zarar tutarınızı ve yüzde getirinizi görün.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('goldcalc')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Kârı Hesapla</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 16. Pratik Birim Çevirici -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="web" data-name="birim cevirici uzunluk agirlik sicaklik metre km mil inc pound celsius fahrenheit">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg mb-3">
-              📐
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Pratik Birim Çevirici</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Metre/Kilometre/Mil/İnç, Kilogram/Pound(lbs) ve °C/°F sıcaklık birimlerini anlık olarak birbirine dönüştürün.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('unit')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Birim Çevir</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 17. Pomodoro & Odaklanma Sayacı -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="egitim" data-name="pomodoro sayaci odaklanma zamanlayici kronometre 25 dakika calisma ders calisma verimlilik">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-bold text-lg mb-3">
-              🍅
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Pomodoro Odaklanma Sayacı</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              25 dakika çalışma ve 5 dakika mola döngüleriyle çalışma ve ders motivasyonunuzu zirvede tutan geri sayım aracı.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('timer')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Sayacı Başlat</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 18. Roma Rakamı Çevirici -->
-        <div class="tool-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between" data-categories="egitim" data-name="roma rakami cevirici roman numerals sayi rakam mmxxvi i v x l c d m">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center font-bold text-lg mb-3">
-              🏛️
-            </div>
-            <h4 class="font-bold text-slate-900 text-base">Roma Rakamı Çevirici</h4>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Normal sayıları (Örn: 2026) Roma rakamına (MMXXVI) veya Roma rakamlarını normal sayılara anında çevirin.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <button onclick="openQuickModal('roman')" class="w-full text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 py-2 rounded-xl transition flex items-center justify-center gap-1">
-              <span>Rakam Çevir</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
+      <div id="tools-container" class="arac-kartlar">
+        <article class="tool-card arac-kart" data-categories="finans vergi" data-name="brutten nete maas hesaplama netten brute bordro 12 aylik vergi dilimi gelir vergisi kesintisi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" /><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><path d="M22 13a18.15 18.15 0 0 1-20 0" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span class="arac-rozet">Çok popüler</span></div>
+          <h3>Brütten Nete Maaş Hesaplama</h3>
+          <p>Ocak'tan Aralık'a 12 aylık bordro dökümü, kümülatif vergi dilimleri (%15, %20, %27, %35), SGK kesintileri ve asgari ücret istisnası hesabı.</p>
+          <a href="/araclar/brutten-nete-maas-hesaplama/" class="arac-git arac-git--dolu">Bordroyu Hesapla</a>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans vergi" data-name="kidem tazminati ihbar tazminati hesaplama is kanunu isten ayrilma kidem tavani 1475 4857 giydirilmis brut damga vergisi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg></span><span class="arac-rozet">Yeni</span></div>
+          <h3>Kıdem ve İhbar Tazminatı</h3>
+          <p>İşe giriş ve çıkış tarihlerine göre tam gün/ay/yıl hesabı, güncel kıdem tavanı kontrolü, giydirilmiş brüt ücret ve yasal damga vergisi kesintisi.</p>
+          <a href="/araclar/kidem-ve-ihbar-tazminati-hesaplama/" class="arac-git arac-git--dolu">Tazminatı Hesapla</a>
+        </article>
+        <article class="tool-card arac-kart" data-categories="egitim" data-name="yks tyt ayt ydt puan hesaplama net hesaplama osym obp diploma notu sayisal esit agirlik sozel">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="arac-rozet">Öğrenci favorisi</span></div>
+          <h3>YKS (TYT - AYT) Puan Hesaplama</h3>
+          <p>4 yanlış 1 doğru kuralı ile net hesabı, OBP okul puanı katkısı ve SAY, EA, SÖZ, DİL yerleştirme puanı hesaplama motoru.</p>
+          <a href="/araclar/yks-tyt-ayt-puan-hesaplama/" class="arac-git arac-git--dolu">Puanını Hesapla</a>
+        </article>
+        <article class="tool-card arac-kart" data-categories="saglik" data-name="gebelik hesaplama kac haftalik hamileyim dogum tarihi takvimi sat ultrason bebek kilosu boyu">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /><path d="M15 12h.01" /><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /><path d="M9 12h.01" /></svg></span><span class="arac-rozet">Hafta hafta</span></div>
+          <h3>Gebelik & Doğum Takvimi</h3>
+          <p>Son adet tarihine göre kaç haftalık hamilelik, tahmini doğum günü, trimester dönemi ve bebeğin anlık meyve boyutu takibi.</p>
+          <a href="/araclar/gebelik-hesaplama/" class="arac-git arac-git--dolu">Haftanı Hesapla</a>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans" data-name="kredi hesaplama banka kredisi ihtiyac konut tasit aylik taksit faiz kkdf bsmv itfa plani amortisman tablosu">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg></span><span class="arac-rozet">Popüler</span></div>
+          <h3>Banka Kredi & Taksit Hesaplama</h3>
+          <p>İhtiyaç, taşıt ve konut kredisi taksit tutarı, KKDF/BSMV vergileri ve ay ay anapara-faiz dökümlü amortisman (itfa) planı.</p>
+          <a href="/araclar/kredi-hesaplama/" class="arac-git arac-git--dolu">Krediyi Hesapla</a>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans vergi" data-name="issizlik maasi hesaplama iskur odenegi kac ay ne kadar tavan 4447 damga vergisi prim gunu">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></span><span class="arac-rozet">Güncel mevzuat</span></div>
+          <h3>İşsizlik Maaşı Hesaplama</h3>
+          <p>Son 4 aylık brüt kazanç ve prim gününe göre kaç ay (6, 8, 10 ay) boyunca ne kadar işsizlik ödeneği alacağınızı hesaplayın.</p>
+          <a href="/araclar/issizlik-maasi-hesaplama/" class="arac-git arac-git--dolu">Maaşını Hesapla</a>
+        </article>
+        <article class="tool-card arac-kart" data-categories="vergi finans" data-name="kira artis orani tufe hesaplama ev kirasi zammi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span></div>
+          <h3>Kira Artış Oranı (TÜFE) Hesaplama</h3>
+          <p>Resmi 12 aylık TÜFE ortalamasına göre konut ve iş yeri kiranıza yapılabilecek yasal tavan zam oranını ve yeni kiranızı hesaplar.</p>
+          <button onclick="openQuickModal('rent')" type="button" class="arac-git">Hemen Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="vergi finans" data-name="kdv hesaplama kdv dahil haric yuzde 1 10 20 fatura vergi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg></span></div>
+          <h3>KDV Hesaplama (%1, %10, %20)</h3>
+          <p>KDV dahil tutardan KDV hariç tutarı bulun veya anaparanıza güncel oranları (%1, %10, %20) ekleyerek fatura tutarını hesaplayın.</p>
+          <button onclick="openQuickModal('kdv')" type="button" class="arac-git">Hemen Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="web" data-name="guclu sifre uretici password generator rastgele sifre guvenlik">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg></span></div>
+          <h3>Güçlü Şifre Üretici (Password)</h3>
+          <p>Büyük harf, küçük harf, rakam ve sembollerden oluşan, tahmin edilmesi imkansız yüksek güvenlikli şifreler oluşturun ve tek tıkla kopyalayın.</p>
+          <button onclick="openQuickModal('password')" type="button" class="arac-git">Şifre Oluştur</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="metin" data-name="kelime sayaci karakter sayaci seo baslik aciklama uzunlugu okuma suresi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span></div>
+          <h3>Kelime & Karakter Sayacı (SEO)</h3>
+          <p>Metninizin kelime, karakter (boşluklu/boşluksuz), paragraf sayısını ve Google SEO başlık (60 karakter) & meta açıklama limitlerini canlı denetleyin.</p>
+          <button onclick="openQuickModal('wordcount')" type="button" class="arac-git">Metni Say</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans" data-name="mevduat faizi hesaplama banka faizi net kazanc stopaj">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /><path d="M16 10h.01" /><path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg></span></div>
+          <h3>Mevduat Faizi & Net Getiri</h3>
+          <p>Yatırılan tutar, vade günü ve yıllık faiz oranına göre stopaj kesintisi sonrası elinize geçecek net kârı kuruşu kuruşuna hesaplayın.</p>
+          <button onclick="openQuickModal('interest')" type="button" class="arac-git">Hemen Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="web" data-name="internet hizi indirme suresi download time hesaplama mbps gb">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></span></div>
+          <h3>İndirme Süresi Hesaplayıcı</h3>
+          <p>İndirmek istediğiniz dosya boyutuna (GB/MB) ve internet hızınıza (Mbps) göre dosyanın tam olarak kaç dakikada ineceğini hesaplayın.</p>
+          <button onclick="openQuickModal('download')" type="button" class="arac-git">Hemen Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="web" data-name="vucut kitle endeksi bmi ideal kilo saglik boy kilo hesaplama">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span></div>
+          <h3>Vücut Kitle Endeksi (BMI)</h3>
+          <p>Boy ve kilo değerinizi girerek Dünya Sağlık Örgütü (WHO) standartlarına göre kitle indeksinizi ve ideal kilo aralığınızı anında öğrenin.</p>
+          <button onclick="openQuickModal('bmi')" type="button" class="arac-git">BMI Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="web" data-name="yas hesaplama kac gun yasadim burc hesaplama dogum tarihi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" /><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" /><path d="M2 21h20" /><path d="M7 8v3" /><path d="M12 8v3" /><path d="M17 8v3" /><path d="M7 4h.01" /><path d="M12 4h.01" /><path d="M17 4h.01" /></svg></span></div>
+          <h3>Yaş & Kaç Gün Yaşadım?</h3>
+          <p>Doğum tarihinizi girerek tam yaşınızı (yıl, ay, gün), hayatta kaldığınız toplam gün sayısını ve burcunuzu detaylıca görün.</p>
+          <button onclick="openQuickModal('age')" type="button" class="arac-git">Yaş Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans" data-name="yuzde hesaplama indirim hesaplayici zam fiyati kar orani">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg></span></div>
+          <h3>Yüzde & İndirim Hesaplayıcı</h3>
+          <p>Bir sayının yüzdesini bulma, iki sayı arasındaki yüzde değişim ve alışverişte indirimli fiyatı bulma işlemlerini tek tıkla yapın.</p>
+          <button onclick="openQuickModal('percentage')" type="button" class="arac-git">Yüzde Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans" data-name="yakit masrafi tuketim hesaplama benzin mazot lpg km basina yol masrafi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" /><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" /><path d="M2 21h13" /><path d="M3 9h11" /></svg></span></div>
+          <h3>Yakıt Tüketimi & Masraf</h3>
+          <p>Gidilecek mesafe (km), 100 km'deki ortalama tüketim ve güncel litre fiyatına göre toplam yakıt masrafını hesaplayın.</p>
+          <button onclick="openQuickModal('fuel')" type="button" class="arac-git">Masraf Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans" data-name="iban dogrulama banka bulucu tr iban check ziraat garanti is bankasi bilesenleri">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></svg></span></div>
+          <h3>IBAN Doğrulama & Banka Bulucu</h3>
+          <p>26 haneli TR IBAN'ının geçerliliğini MOD-97 kuralıyla denetleyin ve hangi bankaya ait olduğunu anında öğrenin.</p>
+          <button onclick="openQuickModal('iban')" type="button" class="arac-git">IBAN Kontrol Et</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans" data-name="hesap bolusturme bahsis hesaplama bill splitter adisyon kisi basi odecek restoran cafe">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span></div>
+          <h3>Hesap Bölüştürme & Bahşiş</h3>
+          <p>Restoran veya kafede gelen adisyonu bahşiş oranı ekleyerek arkadaşlarınız arasında kişi başı eşit olarak paylaştırın.</p>
+          <button onclick="openQuickModal('billsplit')" type="button" class="arac-git">Hesabı Paylaştır</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="web" data-name="tarih hesaplama iki tarih arasi kac gun hafta ay is gunu takvim">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></span></div>
+          <h3>İki Tarih Arası Gün Sayısı</h3>
+          <p>İki tarih arasındaki toplam gün, hafta, ay ve hafta sonu tatilleri hariç net iş günü farkını anında hesaplayın.</p>
+          <button onclick="openQuickModal('datediff')" type="button" class="arac-git">Gün Say</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="metin" data-name="buyuk harf kucuk harf cevirici turkce karakter baslik duzeni case converter">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" /><path d="M22 9v7" /><path d="M3.304 13h6.392" /><circle cx="18.5" cy="12.5" r="3.5" /></svg></span></div>
+          <h3>Büyük / Küçük Harf Çevirici</h3>
+          <p>Yazılarınızı tek tıkla TÜMÜ BÜYÜK (İ/I uyumlu), tümü küçük, Baş Harfleri Büyük veya Başlık Formatına dönüştürün.</p>
+          <button onclick="openQuickModal('case')" type="button" class="arac-git">Metni Dönüştür</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="finans" data-name="altin doviz kar zarar hesaplama gram altin ceyrek dolar euro getiri yuzdesi">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></svg></span></div>
+          <h3>Altın & Döviz Kâr / Zarar</h3>
+          <p>Aldığınız fiyat, güncel satış fiyatı ve miktarı girerek net kâr/zarar tutarınızı ve yüzde getirinizi görün.</p>
+          <button onclick="openQuickModal('goldcalc')" type="button" class="arac-git">Kârı Hesapla</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="web" data-name="birim cevirici uzunluk agirlik sicaklik metre km mil inc pound celsius fahrenheit">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></svg></span></div>
+          <h3>Pratik Birim Çevirici</h3>
+          <p>Metre/Kilometre/Mil/İnç, Kilogram/Pound(lbs) ve °C/°F sıcaklık birimlerini anlık olarak birbirine dönüştürün.</p>
+          <button onclick="openQuickModal('unit')" type="button" class="arac-git">Birim Çevir</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="egitim" data-name="pomodoro sayaci odaklanma zamanlayici kronometre 25 dakika calisma ders calisma verimlilik">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg></span></div>
+          <h3>Pomodoro Odaklanma Sayacı</h3>
+          <p>25 dakika çalışma ve 5 dakika mola döngüleriyle çalışma ve ders motivasyonunuzu zirvede tutan geri sayım aracı.</p>
+          <button onclick="openQuickModal('timer')" type="button" class="arac-git">Sayacı Başlat</button>
+        </article>
+        <article class="tool-card arac-kart" data-categories="egitim" data-name="roma rakami cevirici roman numerals sayi rakam mmxxvi i v x l c d m">
+          <div class="arac-kart-ust"><span class="arac-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="M15 3v18" /></svg></span></div>
+          <h3>Roma Rakamı Çevirici</h3>
+          <p>Normal sayıları (Örn: 2026) Roma rakamına (MMXXVI) veya Roma rakamlarını normal sayılara anında çevirin.</p>
+          <button onclick="openQuickModal('roman')" type="button" class="arac-git">Rakam Çevir</button>
+        </article>
       </div>
-    </div>
-
+    </section>
+    <p class="arac-yok">Aramanıza uyan araç yok. Başka bir kelime deneyin.</p>
     <!-- Google AdSense Bottom Banner -->
-    <div class="w-full bg-white rounded-2xl border border-slate-200 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center shadow-sm">
-      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">SPONSORLU BAĞLANTI</span>
+    <div class="reklam w-full bg-white rounded-2xl border border-slate-200 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center shadow-sm">
+      <span class="text-xs  font-mono  text-slate-400 block mb-1">Reklam</span>
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="ca-pub-1373717518987632"
@@ -705,7 +256,6 @@
            data-full-width-responsive="true"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
-
   </main>
 
   <!-- QUICK CALCULATION MODALS (HER ŞEY SAYFA İÇİNDE ANINDA ÇALIŞIR) -->
@@ -713,46 +263,46 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
       
       <!-- Modal Close Button -->
-      <button onclick="closeQuickModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition">
+      <button onclick="closeQuickModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-semibold transition">
         ✕
       </button>
 
       <!-- Dynamic Modal Content Containers -->
       <div id="modal-content-rent" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>🏠</span> Kira Artış Oranı (TÜFE) Hesaplama
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Kira Artış Oranı (TÜFE) Hesaplama
         </h3>
         <p class="text-xs text-slate-500">Mevcut kiranızı ve TÜFE 12 aylık ortalamasını girerek yeni kiranızı hesaplayın.</p>
         
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Mevcut Aylık Kira (TL)</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Mevcut Aylık Kira (TL)</label>
           <input type="number" id="modal-rent-curr" value="15000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">TÜFE 12 Aylık Ortalama Zam Oranı (%)</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">TÜFE 12 Aylık Ortalama Zam Oranı (%)</label>
           <input type="number" id="modal-rent-pct" value="43.50" step="0.1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
-        <button onclick="calcModalRent()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalRent()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div id="modal-rent-result" class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-amber-950">
+        <div id="modal-rent-result" class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
           <div class="flex justify-between"><span>Zam Tutarı:</span><strong id="m-rent-zam" class="text-brand-700">6.525 TL</strong></div>
-          <div class="flex justify-between text-sm font-bold border-t border-amber-200 pt-1"><span>Yeni Kira:</span><strong id="m-rent-yeni" class="text-slate-900">21.525 TL</strong></div>
+          <div class="flex justify-between text-sm font-semibold border-t border-brand-200 pt-1"><span>Yeni Kira:</span><strong id="m-rent-yeni" class="text-slate-900">21.525 TL</strong></div>
         </div>
       </div>
 
       <!-- KDV Modal -->
       <div id="modal-content-kdv" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
           <span>%</span> KDV Hesaplama
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Tutar (TL)</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Tutar (TL)</label>
           <input type="number" id="modal-kdv-amount" value="10000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">KDV Oranı</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">KDV Oranı</label>
             <select id="modal-kdv-rate" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
               <option value="20" selected>%20 (Genel Oran)</option>
               <option value="10">%10 (Gıda / Temel İhtiyaç)</option>
@@ -760,36 +310,36 @@
             </select>
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">İşlem Türü</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">İşlem Türü</label>
             <select id="modal-kdv-type" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
               <option value="add" selected>KDV Hariç -> Dahil Yap</option>
               <option value="extract">KDV Dahil -> Hariç Bul</option>
             </select>
           </div>
         </div>
-        <button onclick="calcModalKDV()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalKDV()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div id="modal-kdv-result" class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-blue-950">
+        <div id="modal-kdv-result" class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
           <div class="flex justify-between"><span>KDV Hariç Tutar:</span><strong id="m-kdv-base">10.000 TL</strong></div>
-          <div class="flex justify-between"><span>KDV Tutarı:</span><strong id="m-kdv-tax" class="text-blue-700">2.000 TL</strong></div>
-          <div class="flex justify-between text-sm font-bold border-t border-blue-200 pt-1"><span>KDV Dahil Toplam:</span><strong id="m-kdv-total" class="text-slate-900">12.000 TL</strong></div>
+          <div class="flex justify-between"><span>KDV Tutarı:</span><strong id="m-kdv-tax" class="text-brand-700">2.000 TL</strong></div>
+          <div class="flex justify-between text-sm font-semibold border-t border-brand-200 pt-1"><span>KDV Dahil Toplam:</span><strong id="m-kdv-total" class="text-slate-900">12.000 TL</strong></div>
         </div>
       </div>
 
       <!-- Password Generator Modal -->
       <div id="modal-content-password" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>🔐</span> Güçlü Şifre Üretici
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Güçlü Şifre Üretici
         </h3>
         <div class="relative">
-          <input type="text" id="modal-pwd-output" readonly class="w-full bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-mono font-bold text-slate-900 text-center tracking-wider select-all">
-          <button onclick="copyPassword()" class="absolute right-2 top-2 px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-bold transition">
+          <input type="text" id="modal-pwd-output" readonly class="w-full bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-mono font-semibold text-slate-900 text-center  select-all">
+          <button onclick="copyPassword()" class="absolute right-2 top-2 px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold transition">
             Kopyala
           </button>
         </div>
         <div>
-          <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+          <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
             <span>Şifre Uzunluğu</span>
             <span id="pwd-len-val">16 Karakter</span>
           </div>
@@ -801,206 +351,206 @@
           <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="pwd-opt-num" checked class="rounded text-brand-600"> Rakamlar (0-9)</label>
           <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="pwd-opt-sym" checked class="rounded text-brand-600"> Semboller (!@#$)</label>
         </div>
-        <button onclick="generatePassword()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="generatePassword()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Yeni Şifre Üret
         </button>
       </div>
 
       <!-- Word Count Modal -->
       <div id="modal-content-wordcount" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>📝</span> Kelime ve Karakter Sayacı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Kelime ve Karakter Sayacı
         </h3>
-        <textarea id="modal-wc-text" oninput="calcWordCount()" rows="5" placeholder="Metninizi buraya yapıştırın veya yazın..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+        <textarea id="modal-wc-text" oninput="calcWordCount()" rows="5" placeholder="Metninizi buraya yapıştırın veya yazın..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
         <div class="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-          <div class="bg-slate-100 p-2.5 rounded-xl"><span class="text-[10px] text-slate-500 block">Kelime</span><strong id="wc-words" class="text-sm text-slate-900">0</strong></div>
-          <div class="bg-slate-100 p-2.5 rounded-xl"><span class="text-[10px] text-slate-500 block">Karakter (Boşluksuz)</span><strong id="wc-chars-nospace" class="text-sm text-slate-900">0</strong></div>
-          <div class="bg-slate-100 p-2.5 rounded-xl"><span class="text-[10px] text-slate-500 block">Karakter (Boşluklu)</span><strong id="wc-chars-space" class="text-sm text-slate-900">0</strong></div>
+          <div class="bg-slate-100 p-2.5 rounded-xl"><span class="text-xs text-slate-500 block">Kelime</span><strong id="wc-words" class="text-sm text-slate-900">0</strong></div>
+          <div class="bg-slate-100 p-2.5 rounded-xl"><span class="text-xs text-slate-500 block">Karakter (Boşluksuz)</span><strong id="wc-chars-nospace" class="text-sm text-slate-900">0</strong></div>
+          <div class="bg-slate-100 p-2.5 rounded-xl"><span class="text-xs text-slate-500 block">Karakter (Boşluklu)</span><strong id="wc-chars-space" class="text-sm text-slate-900">0</strong></div>
         </div>
-        <div class="text-[11px] text-slate-600 space-y-1 bg-purple-50 p-3 rounded-xl border border-purple-200">
-          <div class="flex justify-between"><span>Google SEO Başlık Limiti (Max 60):</span><span id="wc-seo-title" class="font-bold">0 / 60</span></div>
-          <div class="flex justify-between"><span>Google SEO Açıklama (Max 160):</span><span id="wc-seo-desc" class="font-bold">0 / 160</span></div>
-          <div class="flex justify-between"><span>Tahmini Okuma Süresi:</span><span id="wc-reading-time" class="font-bold">0 dk</span></div>
+        <div class="text-xs text-slate-600 space-y-1 bg-brand-50 p-3 rounded-xl border border-brand-200">
+          <div class="flex justify-between"><span>Google SEO Başlık Limiti (Max 60):</span><span id="wc-seo-title" class="font-semibold">0 / 60</span></div>
+          <div class="flex justify-between"><span>Google SEO Açıklama (Max 160):</span><span id="wc-seo-desc" class="font-semibold">0 / 160</span></div>
+          <div class="flex justify-between"><span>Tahmini Okuma Süresi:</span><span id="wc-reading-time" class="font-semibold">0 dk</span></div>
         </div>
       </div>
 
       <!-- Interest Modal -->
       <div id="modal-content-interest" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>💰</span> Mevduat Faizi & Net Getiri Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Mevduat Faizi & Net Getiri Hesaplayıcı
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Anapara (TL)</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Anapara (TL)</label>
           <input type="number" id="m-int-amount" value="100000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Yıllık Faiz Oranı (%)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Yıllık Faiz Oranı (%)</label>
             <input type="number" id="m-int-rate" value="48.0" step="0.5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Vade (Gün)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Vade (Gün)</label>
             <input type="number" id="m-int-days" value="32" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
         </div>
-        <button onclick="calcModalInterest()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalInterest()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-teal-950">
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
           <div class="flex justify-between"><span>Brüt Faiz:</span><strong id="m-int-brut">4.207 TL</strong></div>
           <div class="flex justify-between"><span>Stopaj Kesintisi (%10):</span><strong id="m-int-tax" class="text-red-700">-421 TL</strong></div>
-          <div class="flex justify-between text-sm font-bold border-t border-teal-200 pt-1"><span>Net Kazanç:</span><strong id="m-int-net" class="text-teal-900">3.786 TL</strong></div>
+          <div class="flex justify-between text-sm font-semibold border-t border-brand-200 pt-1"><span>Net Kazanç:</span><strong id="m-int-net" class="text-brand-900">3.786 TL</strong></div>
         </div>
       </div>
 
       <!-- Download Time Modal -->
       <div id="modal-content-download" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>⚡</span> İndirme Süresi Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          İndirme Süresi Hesaplayıcı
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Dosya Boyutu (GB)</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Dosya Boyutu (GB)</label>
           <input type="number" id="m-dl-size" value="15" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">İnternet İndirme Hızı (Mbps)</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">İnternet İndirme Hızı (Mbps)</label>
           <input type="number" id="m-dl-speed" value="50" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
-        <button onclick="calcModalDownload()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalDownload()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-sky-950">
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
           <div class="flex justify-between"><span>Dosya Boyutu:</span><strong id="m-dl-disp-size">15 GB (15.360 MB)</strong></div>
-          <div class="flex justify-between text-sm font-bold border-t border-sky-200 pt-1"><span>Tahmini İndirme Süresi:</span><strong id="m-dl-time" class="text-sky-900">41 Dakika</strong></div>
+          <div class="flex justify-between text-sm font-semibold border-t border-brand-200 pt-1"><span>Tahmini İndirme Süresi:</span><strong id="m-dl-time" class="text-brand-900">41 Dakika</strong></div>
         </div>
       </div>
 
       <!-- BMI Modal -->
       <div id="modal-content-bmi" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>⚖️</span> Vücut Kitle Endeksi (BMI) Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Vücut Kitle Endeksi (BMI) Hesaplayıcı
         </h3>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Boy (cm)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Boy (cm)</label>
             <input type="number" id="m-bmi-height" value="175" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Kilo (kg)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Kilo (kg)</label>
             <input type="number" id="m-bmi-weight" value="72" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
         </div>
-        <button onclick="calcModalBMI()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalBMI()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-rose-950">
-          <div class="flex justify-between"><span>Vücut Kitle Endeksiniz:</span><strong id="m-bmi-score" class="text-base text-rose-700">23.5 kg/m²</strong></div>
-          <div class="flex justify-between"><span>Durum:</span><strong id="m-bmi-status" class="text-emerald-700 font-bold">Normal Kilolu</strong></div>
-          <div class="flex justify-between text-xs border-t border-rose-200 pt-1"><span>İdeal Kilo Aralığınız:</span><strong id="m-bmi-ideal">57 - 76 kg</strong></div>
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
+          <div class="flex justify-between"><span>Vücut Kitle Endeksiniz:</span><strong id="m-bmi-score" class="text-base text-brand-700">23.5 kg/m²</strong></div>
+          <div class="flex justify-between"><span>Durum:</span><strong id="m-bmi-status" class="text-brand-700 font-semibold">Normal Kilolu</strong></div>
+          <div class="flex justify-between text-xs border-t border-brand-200 pt-1"><span>İdeal Kilo Aralığınız:</span><strong id="m-bmi-ideal">57 - 76 kg</strong></div>
         </div>
       </div>
 
       <!-- Age Modal -->
       <div id="modal-content-age" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>🎂</span> Yaş & Kaç Gün Yaşadım Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Yaş & Kaç Gün Yaşadım Hesaplayıcı
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Doğum Tarihiniz</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Doğum Tarihiniz</label>
           <input type="date" id="m-age-date" value="1995-05-15" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
-        <button onclick="calcModalAge()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalAge()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-amber-950">
-          <div class="flex justify-between"><span>Tam Yaşınız:</span><strong id="m-age-full" class="text-sm font-bold text-slate-900">30 Yaşında</strong></div>
-          <div class="flex justify-between"><span>Yaşadığınız Toplam Gün:</span><strong id="m-age-days" class="text-amber-800">11.320 Gün</strong></div>
-          <div class="flex justify-between border-t border-amber-200 pt-1"><span>Burcunuz:</span><strong id="m-age-zodiac" class="text-purple-700 font-bold">Boğa Burcu</strong></div>
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
+          <div class="flex justify-between"><span>Tam Yaşınız:</span><strong id="m-age-full" class="text-sm font-semibold text-slate-900">30 Yaşında</strong></div>
+          <div class="flex justify-between"><span>Yaşadığınız Toplam Gün:</span><strong id="m-age-days" class="text-brand-800">11.320 Gün</strong></div>
+          <div class="flex justify-between border-t border-brand-200 pt-1"><span>Burcunuz:</span><strong id="m-age-zodiac" class="text-brand-700 font-semibold">Boğa Burcu</strong></div>
         </div>
       </div>
 
       <!-- Percentage Modal -->
       <div id="modal-content-percentage" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>🎯</span> Yüzde & İndirim Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Yüzde & İndirim Hesaplayıcı
         </h3>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Fiyat / Sayı</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Fiyat / Sayı</label>
             <input type="number" id="m-pct-val" value="1500" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Yüzde (%)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Yüzde (%)</label>
             <input type="number" id="m-pct-rate" value="25" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
         </div>
-        <button onclick="calcModalPercentage()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalPercentage()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-indigo-950">
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
           <div class="flex justify-between"><span>%25 Tutarı:</span><strong id="m-pct-part">375 TL</strong></div>
-          <div class="flex justify-between text-emerald-800 font-bold"><span>%25 İndirimli Fiyat:</span><strong id="m-pct-discounted">1.125 TL</strong></div>
-          <div class="flex justify-between text-blue-800 font-bold border-t border-indigo-200 pt-1"><span>%25 Zamlı Fiyat:</span><strong id="m-pct-increased">1.875 TL</strong></div>
+          <div class="flex justify-between text-brand-800 font-semibold"><span>%25 İndirimli Fiyat:</span><strong id="m-pct-discounted">1.125 TL</strong></div>
+          <div class="flex justify-between text-brand-800 font-semibold border-t border-brand-200 pt-1"><span>%25 Zamlı Fiyat:</span><strong id="m-pct-increased">1.875 TL</strong></div>
         </div>
       </div>
 
       <!-- Fuel Modal -->
       <div id="modal-content-fuel" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>⛽</span> Yakıt Masrafı Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Yakıt Masrafı Hesaplayıcı
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Gidilecek Yol (km)</label>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Gidilecek Yol (km)</label>
           <input type="number" id="m-fuel-distance" value="450" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">100 km Tüketim (Litre)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">100 km Tüketim (Litre)</label>
             <input type="number" id="m-fuel-consumption" value="6.5" step="0.1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Litre Fiyatı (TL)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Litre Fiyatı (TL)</label>
             <input type="number" id="m-fuel-price" value="45.50" step="0.5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
           </div>
         </div>
-        <button onclick="calcModalFuel()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 rounded-xl transition text-sm">
+        <button onclick="calcModalFuel()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl transition text-sm">
           Hesapla
         </button>
-        <div class="bg-orange-50 border border-orange-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-orange-950">
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
           <div class="flex justify-between"><span>Harcanacak Yakıt:</span><strong id="m-fuel-liters">29.25 Litre</strong></div>
           <div class="flex justify-between"><span>Kilometre Başına Maliyet:</span><strong id="m-fuel-perkm">2.96 TL / km</strong></div>
-          <div class="flex justify-between text-sm font-bold border-t border-orange-200 pt-1"><span>Toplam Yol Masrafı:</span><strong id="m-fuel-total" class="text-slate-900">1.330 TL</strong></div>
+          <div class="flex justify-between text-sm font-semibold border-t border-brand-200 pt-1"><span>Toplam Yol Masrafı:</span><strong id="m-fuel-total" class="text-slate-900">1.330 TL</strong></div>
         </div>
       </div>
 
       <!-- 11. IBAN Modal -->
       <div id="modal-content-iban" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>💳</span> IBAN Doğrulama & Banka Bulucu
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          IBAN Doğrulama & Banka Bulucu
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">TR ile Başlayan 26 Haneli IBAN</label>
-          <input type="text" id="m-iban-val" value="TR33 0006 1005 1978 6451 2309 01" oninput="checkModalIBAN()" placeholder="TR..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-slate-900">
+          <label class="text-xs font-semibold text-slate-700 block mb-1">TR ile Başlayan 26 Haneli IBAN</label>
+          <input type="text" id="m-iban-val" value="TR33 0006 1005 1978 6451 2309 01" oninput="checkModalIBAN()" placeholder="TR..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono font-semibold text-slate-900">
         </div>
-        <div id="m-iban-result-box" class="bg-violet-50 border border-violet-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-violet-950">
-          <div class="flex justify-between"><span>Durum:</span><strong id="m-iban-status" class="text-emerald-700 font-bold">✓ Geçerli IBAN</strong></div>
-          <div class="flex justify-between"><span>Banka:</span><strong id="m-iban-bank" class="text-violet-900 font-bold">Garanti BBVA</strong></div>
-          <div class="flex justify-between border-t border-violet-200 pt-1 text-[11px]"><span>Formatlı:</span><strong id="m-iban-formatted" class="text-slate-800">TR33 0006 1005 1978 6451 2309 01</strong></div>
+        <div id="m-iban-result-box" class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
+          <div class="flex justify-between"><span>Durum:</span><strong id="m-iban-status" class="text-brand-700 font-semibold">Geçerli IBAN</strong></div>
+          <div class="flex justify-between"><span>Banka:</span><strong id="m-iban-bank" class="text-brand-900 font-semibold">Garanti BBVA</strong></div>
+          <div class="flex justify-between border-t border-brand-200 pt-1 text-xs"><span>Formatlı:</span><strong id="m-iban-formatted" class="text-slate-800">TR33 0006 1005 1978 6451 2309 01</strong></div>
         </div>
       </div>
 
       <!-- 12. Bill Split Modal -->
       <div id="modal-content-billsplit" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>🍽️</span> Hesap Bölüştürme & Bahşiş Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Hesap Bölüştürme & Bahşiş Hesaplayıcı
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Toplam Hesap Tutarı (TL)</label>
-          <input type="number" id="m-split-total" value="1850" oninput="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold">
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Toplam Hesap Tutarı (TL)</label>
+          <input type="number" id="m-split-total" value="1850" oninput="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Bahşiş Oranı (%)</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Bahşiş Oranı (%)</label>
             <select id="m-split-tip" onchange="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
               <option value="0">%0 (Bahşiş Yok)</option>
               <option value="5">%5</option>
@@ -1010,49 +560,49 @@
             </select>
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Kişi Sayısı</label>
-            <input type="number" id="m-split-people" value="4" min="1" max="50" oninput="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Kişi Sayısı</label>
+            <input type="number" id="m-split-people" value="4" min="1" max="50" oninput="calcModalSplit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
           </div>
         </div>
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-emerald-950">
-          <div class="flex justify-between"><span>Bahşiş Tutarı:</span><strong id="m-split-tip-total" class="text-emerald-700">185 TL</strong></div>
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
+          <div class="flex justify-between"><span>Bahşiş Tutarı:</span><strong id="m-split-tip-total" class="text-brand-700">185 TL</strong></div>
           <div class="flex justify-between"><span>Genel Toplam:</span><strong id="m-split-grand-total">2.035 TL</strong></div>
-          <div class="flex justify-between text-sm font-bold border-t border-emerald-200 pt-1"><span>Kişi Başı Ödenecek:</span><strong id="m-split-per-person" class="text-brand-800 text-base">508,75 TL</strong></div>
+          <div class="flex justify-between text-sm font-semibold border-t border-brand-200 pt-1"><span>Kişi Başı Ödenecek:</span><strong id="m-split-per-person" class="text-brand-800 text-base">508,75 TL</strong></div>
         </div>
       </div>
 
       <!-- 13. Date Diff Modal -->
       <div id="modal-content-datediff" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>📅</span> İki Tarih Arası Gün Sayısı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          İki Tarih Arası Gün Sayısı
         </h3>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Başlangıç Tarihi</label>
-            <input type="date" id="m-date-start" onchange="calcModalDateDiff()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Başlangıç Tarihi</label>
+            <input type="date" id="m-date-start" onchange="calcModalDateDiff()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Bitiş Tarihi</label>
-            <input type="date" id="m-date-end" onchange="calcModalDateDiff()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Bitiş Tarihi</label>
+            <input type="date" id="m-date-end" onchange="calcModalDateDiff()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
           </div>
         </div>
-        <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-cyan-950">
-          <div class="flex justify-between"><span>Toplam Gün Farkı:</span><strong id="m-date-days" class="text-base text-cyan-800 font-bold">45 Gün</strong></div>
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950">
+          <div class="flex justify-between"><span>Toplam Gün Farkı:</span><strong id="m-date-days" class="text-base text-brand-800 font-semibold">45 Gün</strong></div>
           <div class="flex justify-between"><span>Hafta & Artık Gün:</span><strong id="m-date-weeks">6 Hafta 3 Gün</strong></div>
-          <div class="flex justify-between border-t border-cyan-200 pt-1"><span>Hafta Sonu Hariç (İş Günü):</span><strong id="m-date-workdays" class="text-slate-900 font-bold">32 İş Günü</strong></div>
+          <div class="flex justify-between border-t border-brand-200 pt-1"><span>Hafta Sonu Hariç (İş Günü):</span><strong id="m-date-workdays" class="text-slate-900 font-semibold">32 İş Günü</strong></div>
         </div>
       </div>
 
       <!-- 14. Case Converter Modal -->
       <div id="modal-content-case" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
           <span>Aa</span> Büyük / Küçük Harf Çevirici
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Dönüştürülecek Metin</label>
-          <textarea id="m-case-input" rows="3" placeholder="Metninizi buraya yapıştırın..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-500">İstanbul Boğazı ve Türkiye'nin Eşsiz Güzellikleri</textarea>
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Dönüştürülecek Metin</label>
+          <textarea id="m-case-input" rows="3" placeholder="Metninizi buraya yapıştırın..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">İstanbul Boğazı ve Türkiye'nin Eşsiz Güzellikleri</textarea>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
           <button onclick="convertCase('upper')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800">TÜMÜ BÜYÜK</button>
           <button onclick="convertCase('lower')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800">tümü küçük</button>
           <button onclick="convertCase('capitalize')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800">Baş Harfler Büyük</button>
@@ -1060,107 +610,107 @@
         </div>
         <div>
           <div class="flex justify-between items-center mb-1">
-            <span class="text-xs font-bold text-slate-700">Dönüştürülen Metin</span>
-            <button onclick="copyCaseResult()" id="btn-copy-case" class="text-[11px] font-bold text-pink-700 hover:underline">Kopyala</button>
+            <span class="text-xs font-semibold text-slate-700">Dönüştürülen Metin</span>
+            <button onclick="copyCaseResult()" id="btn-copy-case" class="text-xs font-semibold text-brand-700 hover:underline">Kopyala</button>
           </div>
-          <textarea id="m-case-output" rows="3" readonly class="w-full bg-pink-50 border border-pink-200 rounded-xl p-3 text-xs text-pink-950 font-medium"></textarea>
+          <textarea id="m-case-output" rows="3" readonly class="w-full bg-brand-50 border border-brand-200 rounded-xl p-3 text-xs text-brand-950 font-medium"></textarea>
         </div>
       </div>
 
       <!-- 15. Gold & Currency Calc Modal -->
       <div id="modal-content-goldcalc" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>🪙</span> Altın & Döviz Kâr-Zarar Hesaplayıcı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Altın & Döviz Kâr-Zarar Hesaplayıcı
         </h3>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Alış Fiyatı (Birim TL)</label>
-            <input type="number" id="m-gold-buy" value="2850" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Alış Fiyatı (Birim TL)</label>
+            <input type="number" id="m-gold-buy" value="2850" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Güncel Satış (Birim TL)</label>
-            <input type="number" id="m-gold-sell" value="3120" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Güncel Satış (Birim TL)</label>
+            <input type="number" id="m-gold-sell" value="3120" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
           </div>
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Miktar (Gram / Adet)</label>
-          <input type="number" id="m-gold-amount" value="50" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Miktar (Gram / Adet)</label>
+          <input type="number" id="m-gold-amount" value="50" oninput="calcModalGold()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
         </div>
         <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-yellow-950">
           <div class="flex justify-between"><span>Toplam Maliyet:</span><strong id="m-gold-cost">142.500 TL</strong></div>
           <div class="flex justify-between"><span>Güncel Değer:</span><strong id="m-gold-val">156.000 TL</strong></div>
-          <div class="flex justify-between text-sm font-bold border-t border-yellow-200 pt-1"><span>Net Kâr / Zarar:</span><strong id="m-gold-profit" class="text-emerald-700">+13.500 TL (%9.47)</strong></div>
+          <div class="flex justify-between text-sm font-semibold border-t border-yellow-200 pt-1"><span>Net Kâr / Zarar:</span><strong id="m-gold-profit" class="text-brand-700">+13.500 TL (%9.47)</strong></div>
         </div>
       </div>
 
       <!-- 16. Unit Converter Modal -->
       <div id="modal-content-unit" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>📐</span> Pratik Birim Çevirici
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Pratik Birim Çevirici
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Kategori</label>
-          <select id="m-unit-cat" onchange="updateUnitOptions(); calcModalUnit();" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Kategori</label>
+          <select id="m-unit-cat" onchange="updateUnitOptions(); calcModalUnit();" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
             <option value="length">Uzunluk (Metre, Km, Mil, İnç, Feet)</option>
             <option value="weight">Ağırlık (Kg, Gram, Pound/lbs, Ons)</option>
             <option value="temp">Sıcaklık (°C, °F, Kelvin)</option>
           </select>
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Dönüştürülecek Değer</label>
-          <input type="number" id="m-unit-val" value="10" oninput="calcModalUnit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Dönüştürülecek Değer</label>
+          <input type="number" id="m-unit-val" value="10" oninput="calcModalUnit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-[11px] font-bold text-slate-600 block mb-1">Giriş Birimi</label>
+            <label class="text-xs font-semibold text-slate-600 block mb-1">Giriş Birimi</label>
             <select id="m-unit-from" onchange="calcModalUnit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold"></select>
           </div>
           <div>
-            <label class="text-[11px] font-bold text-slate-600 block mb-1">Çıkış Birimi</label>
+            <label class="text-xs font-semibold text-slate-600 block mb-1">Çıkış Birimi</label>
             <select id="m-unit-to" onchange="calcModalUnit()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold"></select>
           </div>
         </div>
-        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-xs font-mono text-center text-indigo-950">
-          <span class="text-slate-500 text-[11px] block">Sonuç:</span>
-          <strong id="m-unit-result" class="text-lg font-black text-indigo-900 mt-0.5 block">10 Kilometre = 6.21 Mil</strong>
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs font-mono text-center text-brand-950">
+          <span class="text-slate-500 text-xs block">Sonuç:</span>
+          <strong id="m-unit-result" class="text-lg font-semibold text-brand-900 mt-0.5 block">10 Kilometre = 6.21 Mil</strong>
         </div>
       </div>
 
       <!-- 17. Pomodoro Timer Modal -->
       <div id="modal-content-timer" class="hidden space-y-4 text-center">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center justify-center gap-2">
-          <span>🍅</span> Pomodoro Odaklanma Sayacı
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center justify-center gap-2">
+          Pomodoro Odaklanma Sayacı
         </h3>
-        <div class="inline-flex p-1 bg-slate-100 rounded-xl text-xs font-bold">
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl text-xs font-semibold">
           <button id="btn-pomo-work" onclick="setPomoMode('work')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-slate-900">25 dk Çalışma</button>
           <button id="btn-pomo-break" onclick="setPomoMode('break')" class="px-3 py-1.5 rounded-lg text-slate-600">5 dk Mola</button>
         </div>
         <div class="py-4">
-          <span id="pomo-display" class="text-5xl font-black font-mono text-slate-900 tracking-wider">25:00</span>
+          <span id="pomo-display" class="text-5xl font-semibold font-mono text-slate-900 ">25:00</span>
         </div>
         <div class="flex justify-center gap-3">
-          <button id="btn-pomo-start" onclick="togglePomodoro()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl text-sm shadow transition">Başlat</button>
-          <button onclick="resetPomodoro()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition">Sıfırla</button>
+          <button id="btn-pomo-start" onclick="togglePomodoro()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl text-sm shadow transition">Başlat</button>
+          <button onclick="resetPomodoro()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-sm transition">Sıfırla</button>
         </div>
       </div>
 
       <!-- 18. Roman Numerals Modal -->
       <div id="modal-content-roman" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>🏛️</span> Roma Rakamı Çevirici
+        <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          Roma Rakamı Çevirici
         </h3>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Normal Sayı (Arap Rakamı: 1 - 3999)</label>
-          <input type="number" id="m-roman-num" value="2026" min="1" max="3999" oninput="convertNumToRoman()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold">
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Normal Sayı (Arap Rakamı: 1 - 3999)</label>
+          <input type="number" id="m-roman-num" value="2026" min="1" max="3999" oninput="convertNumToRoman()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-semibold">
         </div>
-        <div class="text-center font-bold text-slate-400 text-xs">⇅ VEYA ⇅</div>
+        <div class="text-center font-semibold text-slate-400 text-xs">⇅ VEYA ⇅</div>
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">Roma Rakamı (Örn: MMXXVI, XIV)</label>
-          <input type="text" id="m-roman-str" value="MMXXVI" oninput="convertRomanToNum()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono font-bold uppercase">
+          <label class="text-xs font-semibold text-slate-700 block mb-1">Roma Rakamı (Örn: MMXXVI, XIV)</label>
+          <input type="text" id="m-roman-str" value="MMXXVI" oninput="convertRomanToNum()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono font-semibold ">
         </div>
         <div class="bg-stone-100 border border-stone-200 rounded-2xl p-4 text-xs font-mono text-center text-stone-900">
-          <span class="text-slate-500 text-[11px] block">Dönüşüm:</span>
-          <strong id="m-roman-result" class="text-base font-black text-stone-800 mt-0.5 block">2026 = MMXXVI</strong>
+          <span class="text-slate-500 text-xs block">Dönüşüm:</span>
+          <strong id="m-roman-result" class="text-base font-semibold text-stone-800 mt-0.5 block">2026 = MMXXVI</strong>
         </div>
       </div>
 
@@ -1168,22 +718,14 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 space-y-3">
-      <div class="flex justify-center items-center gap-4 text-slate-600 font-semibold">
-        <a href="/" class="hover:text-slate-900">Anasayfa</a>
-        <span>•</span>
-        <a href="/blog/" class="hover:text-slate-900">Blog</a>
-        <span>•</span>
-        <a href="/araclar/" class="hover:text-slate-900">Araçlar</a>
-        <span>•</span>
-        <a href="/about/" class="hover:text-slate-900">Hakkımızda</a>
-        <span>•</span>
-        <a href="/contact/" class="hover:text-slate-900">İletişim</a>
-      </div>
-      <p>© 2026 Asnus. Tüm hakları saklıdır. Çevrimiçi araçlar bilgi ve simülasyon amaçlıdır.</p>
-    </div>
-  </footer>
+  <footer class="alt">
+  <div class="kap alt-ic">
+    <div class="alt-marka"><a href="/"><img src="/images/logo-koyu.svg" alt="asnus" width="496" height="100"></a><p>Mobil ve TV uygulamaları, web araçları, video ve teknoloji yayınları.</p></div>
+    <nav class="alt-liste" aria-label="Site bağlantıları"><a href="/apps/">Uygulamalar</a><a href="/araclar/">Araçlar</a><a href="/blog/">Yazılar</a><a href="/about/">Hakkımızda</a><a href="/contact/">İletişim</a><a href="/gizlilik-politikasi/">Gizlilik politikası</a></nav>
+    <div class="alt-liste"><a href="mailto:destek@asnus.com">destek@asnus.com</a><a href="https://www.instagram.com/asnusweb" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://github.com/asnuscom" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.youtube.com/@asnus" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+  </div>
+  <div class="kap alt-son"><p style="margin: 0 0 10px; max-width: 60em;">Çevrimiçi araçlar bilgi ve simülasyon amaçlıdır.</p>© 2026 asnus. Tüm hakları saklıdır.</div>
+</footer>
 
   <!-- SCRIPT -->
   <script>
@@ -1191,48 +733,23 @@
 
     function setCategory(cat) {
       currentCategory = cat;
-      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
-        if (btn.getAttribute('data-cat') === cat) {
-          btn.className = "cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition";
-        } else {
-          btn.className = "cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition";
-        }
-      });
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => btn.setAttribute('aria-pressed', btn.getAttribute('data-cat') === cat));
       filterTools();
     }
 
+    // Türkçe harfler sadeleşir: "şifre" de "sifre" de bulur.
+    const sade = s => s.toLocaleLowerCase('tr').replace(/[çğışöüâî]/g, h => 'cgisouai'['çğışöüâî'.indexOf(h)]);
+
     function filterTools() {
-      const query = (document.getElementById('tool-search').value || '').toLowerCase().trim();
-      const cards = document.querySelectorAll('.tool-card');
-      const featuredCard = document.getElementById('featured-tool-card');
-      let visibleCount = 0;
-
-      // Filter featured tool
-      if (featuredCard) {
-        const featMatchCat = (currentCategory === 'all' || currentCategory === 'finans');
-        const featMatchQuery = 'tasit ve konut finansman hesaplama simulatörü bddk eminevim fuzul faizsiz kredi'.includes(query);
-        if (featMatchCat && (query === '' || featMatchQuery)) {
-          featuredCard.classList.remove('hidden');
-        } else {
-          featuredCard.classList.add('hidden');
-        }
-      }
-
-      cards.forEach(card => {
-        const cats = card.getAttribute('data-categories') || '';
-        const name = card.getAttribute('data-name') || '';
-        const matchCat = (currentCategory === 'all' || cats.includes(currentCategory));
-        const matchQuery = (query === '' || name.includes(query));
-
-        if (matchCat && matchQuery) {
-          card.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          card.classList.add('hidden');
-        }
+      const query = sade(document.getElementById('tool-search').value || '').trim();
+      let gorunen = 0;
+      document.querySelectorAll('.tool-card').forEach(card => {
+        const metin = sade((card.dataset.name || '') + ' ' + card.textContent);
+        const uygun = (currentCategory === 'all' || card.dataset.categories.split(' ').includes(currentCategory)) && metin.includes(query);
+        card.classList.toggle('hidden', !uygun);
+        if (uygun) gorunen++;
       });
-
-      document.getElementById('tool-count-badge').textContent = `${visibleCount + (featuredCard && !featuredCard.classList.contains('hidden') ? 1 : 0)} Araç`;
+      document.getElementById('tool-count-badge').textContent = `${gorunen} araç`;
     }
 
     // Modal Manager
@@ -1275,6 +792,8 @@
     function closeQuickModal() {
       modalBackdrop.classList.add('hidden');
     }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQuickModal(); });
 
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) closeQuickModal();
@@ -1398,15 +917,15 @@
       const maxIdeal = Math.round(24.9 * h * h);
 
       let status = 'Normal Kilolu';
-      let statusColor = 'text-emerald-700';
-      if (bmi < 18.5) { status = 'Zayıf'; statusColor = 'text-amber-700'; }
-      else if (bmi >= 25 && bmi < 30) { status = 'Fazla Kilolu'; statusColor = 'text-orange-700'; }
-      else if (bmi >= 30) { status = 'Obez'; statusColor = 'text-rose-700'; }
+      let statusColor = 'text-brand-700';
+      if (bmi < 18.5) { status = 'Zayıf'; statusColor = 'text-brand-700'; }
+      else if (bmi >= 25 && bmi < 30) { status = 'Fazla Kilolu'; statusColor = 'text-brand-700'; }
+      else if (bmi >= 30) { status = 'Obez'; statusColor = 'text-brand-700'; }
 
       document.getElementById('m-bmi-score').textContent = bmi.toFixed(1) + ' kg/m²';
       const statusEl = document.getElementById('m-bmi-status');
       statusEl.textContent = status;
-      statusEl.className = `${statusColor} font-bold`;
+      statusEl.className = `${statusColor} font-semibold`;
       document.getElementById('m-bmi-ideal').textContent = `${minIdeal} - ${maxIdeal} kg`;
     }
 
@@ -1521,7 +1040,7 @@
 
       if (raw.length !== 26) {
         statusEl.textContent = `Eksik Hane (${raw.length}/26)`;
-        statusEl.className = "text-amber-700 font-bold";
+        statusEl.className = "text-brand-700 font-semibold";
         bankEl.textContent = "-";
         return;
       }
@@ -1540,12 +1059,12 @@
 
       if (remainder === 1) {
         statusEl.textContent = "✓ Geçerli TR IBAN";
-        statusEl.className = "text-emerald-700 font-bold";
-        box.className = "bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-emerald-950";
+        statusEl.className = "text-brand-700 font-semibold";
+        box.className = "bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950";
       } else {
         statusEl.textContent = "✕ Geçersiz Kontrol Kodu (IBAN Hatalı)";
-        statusEl.className = "text-rose-700 font-bold";
-        box.className = "bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-rose-950";
+        statusEl.className = "text-brand-700 font-semibold";
+        box.className = "bg-brand-50 border border-brand-200 rounded-2xl p-4 text-xs space-y-1.5 font-mono text-brand-950";
       }
     }
 
@@ -1651,10 +1170,10 @@
       document.getElementById('m-gold-val').textContent = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(totalVal)) + ' TL';
 
       const sign = profit >= 0 ? '+' : '';
-      const color = profit >= 0 ? 'text-emerald-700' : 'text-rose-700';
+      const color = profit >= 0 ? 'text-brand-700' : 'text-brand-700';
       const profitEl = document.getElementById('m-gold-profit');
       profitEl.textContent = `${sign}${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(profit))} TL (%${pct.toFixed(2)})`;
-      profitEl.className = `${color} font-bold`;
+      profitEl.className = `${color} font-semibold`;
     }
 
     // 16. Unit Converter

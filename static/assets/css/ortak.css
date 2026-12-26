@@ -1,0 +1,69 @@
+/* Bütün asnus sayfalarının ortak temeli: renkler, koyu tema, üst ve alt bölüm.
+   Ana site (Gatsby), /apps/ ve /araclar/ aynı dosyayı kullanır. */
+:root {
+  --gece: #0E1A4A; --kobalt: #2342E8; --kobalt-uzeri: #162EA8; --acik: #4A6DFF;
+  --zemin: #FFFFFF; --yuzey: #FFFFFF; --buz: #EEF0F6; --cizgi: #D9DDEC; --cizgi-koyu: #C6CCE2;
+  --baslik: #0E1A4A; --metin: #333D66; --soluk: #5B6488; --bag: #2342E8;
+  --alan-cizgi: #8C95B8; --kod: #0E1A4A; --alt-zemin: #0E1A4A; --cerceve: #0E1A4A; --isaret: #DDE3FE;
+  --kap: 1200px; --yan: clamp(20px, 5vw, 64px);
+}
+[data-tema="koyu"] {
+  --kobalt: #3558F5; --kobalt-uzeri: #4A6DFF;
+  --zemin: #0A1230; --yuzey: #111B42; --buz: #0F183B; --cizgi: #25305C; --cizgi-koyu: #303C6D;
+  --baslik: #F3F5FF; --metin: #C5CCE8; --soluk: #98A2C8; --bag: #93A7FF;
+  --alan-cizgi: #5A669A; --kod: #060C22; --alt-zemin: #060C22; --cerceve: #2A3567; --isaret: #28387F;
+}
+.kap { width: 100%; max-width: calc(var(--kap) + 2 * var(--yan)); margin-inline: auto; padding-inline: var(--yan); }
+
+.logo-koyu { display: none !important; }
+[data-tema="koyu"] .logo-acik { display: none !important; }
+[data-tema="koyu"] .logo-koyu { display: inline-block !important; }
+
+/* Üst */
+.ust { position: relative; z-index: 5; font: 500 17px/1.65 'Outfit', system-ui, sans-serif; }
+.ust-ic { display: flex; align-items: center; gap: 0 28px; min-height: 96px; }
+.ust-logo { flex: none; line-height: 0; margin-right: auto; }
+.ust-logo img { width: 154px; height: auto; }
+.ust-menu { display: flex; gap: 34px; }
+.ust-menu a { color: var(--baslik); padding: 8px 0; text-decoration: none; }
+.ust-menu a:hover, .ust-menu a[aria-current] { color: var(--bag); }
+.ust-menu a[aria-current] { box-shadow: 0 2px 0 var(--bag); }
+.ust-dugme { display: none; }
+.tema-dugme { flex: none; margin-right: -9px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--baslik); display: grid; place-items: center; cursor: pointer; }
+.tema-dugme:hover { background: var(--buz); }
+.tema-dugme svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tema-dugme .gunes, [data-tema="koyu"] .tema-dugme .ay { display: none; }
+[data-tema="koyu"] .tema-dugme .gunes { display: block; }
+@media (max-width: 820px) {
+  .ust-ic { min-height: 76px; flex-wrap: wrap; gap: 0 6px; }
+  .ust-logo img { width: 124px; }
+  .ust-dugme { display: block; border: 0; background: none; color: var(--baslik); cursor: pointer; font: 500 17px/1 'Outfit', system-ui, sans-serif; padding: 14px 0 14px 12px; }
+  .ust-menu { display: none; order: 4; flex-basis: 100%; flex-direction: column; gap: 0; font-size: 22px; padding-bottom: 20px; }
+  .ust-menu a { border-top: 1px solid var(--cizgi); padding: 13px 0; }
+  .ust-menu a[aria-current] { box-shadow: none; }
+  .ust--acik { background: var(--zemin); box-shadow: 0 24px 40px -24px rgba(6, 12, 34, .45); }
+  .ust--acik .ust-menu { display: flex; }
+}
+
+/* Alt */
+.alt { background: var(--alt-zemin); color: #C3CBEA; margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(48px, 6vw, 80px); font: 400 18px/1.65 'Outfit', system-ui, sans-serif; }
+.alt a { color: #fff; text-decoration: none; }
+.alt a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.alt-ic { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.alt-marka img { width: 200px; height: auto; display: block; }
+.alt-marka p { max-width: 22em; margin: 24px 0 0; }
+.alt-liste { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.alt-son { margin-top: clamp(40px, 5vw, 64px); padding-bottom: 32px; font-size: 15px; }
+@media (max-width: 720px) {
+  .alt-ic { grid-template-columns: 1fr 1fr; gap: 40px 24px; font-size: 17px; }
+  .alt-marka { grid-column: 1 / -1; }
+}
+
+/* Araç listesi (ana sayfa ve /araclar/) */
+.araclar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr)); gap: 0 32px; }
+.araclar li { border-top: 1px solid var(--cizgi-koyu); }
+.araclar a, .araclar button { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; padding: 20px 0 28px; color: var(--metin); background: none; border: 0; text-align: left; font: 400 17px/1.45 'Outfit', system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+.araclar strong { display: block; font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--baslik); margin-bottom: 6px; }
+.araclar a:hover strong, .araclar button:hover strong { color: var(--bag); }
+.araclar span { display: block; }
+@media (max-width: 600px) { .araclar a, .araclar button { padding: 16px 0 18px; } }

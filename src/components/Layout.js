@@ -9,38 +9,46 @@ import Footer from './Footer';
 
 export default class Body extends React.Component {
   render() {
+    const site = _.get(this.props, 'pageContext.site.siteMetadata', {});
+    const sayfa = _.get(this.props, 'pageContext.frontmatter', {});
+    const url = _.get(this.props, 'pageContext.url', '/');
+    const yazi = sayfa.template === 'post';
+    const baslik = url === '/' ? 'asnus | Mobil ve TV uygulamaları' : `${sayfa.title} | ${site.title}`;
+    const aciklama = sayfa.excerpt && !/^\S+\.asnus\.com$/.test(sayfa.excerpt) ? sayfa.excerpt : site.description;
+    const gorsel = site.url + encodeURI(withPrefix((yazi && sayfa.content_img_path) || 'images/paylasim.png'));
     return (
       <React.Fragment>
-        <Helmet>
-          <title>{_.get(this.props, 'pageContext.frontmatter.title', null) && (_.get(this.props, 'pageContext.frontmatter.title', null) + ' - ')}{_.get(this.props, 'pageContext.site.siteMetadata.title', null)}</title>
-
-          {/* Global site tag (gtag.js) - Google Analytics */}
-          <script async src="https://www.googletagmanager.com/gtag/js?id=G-X775Z5FTRJ"></script>
-
+        <Helmet htmlAttributes={{ lang: 'tr' }}>
+          <title>{baslik}</title>
           <meta charSet="utf-8" />
-          <meta name="viewport" content="width=device-width, initialScale=1.0" />
-          <meta name="description" content={_.get(this.props, 'pageContext.frontmatter.excerpt', null) || _.get(this.props, 'pageContext.site.siteMetadata.description', null)} />
-          <link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,700,700i&display=swap" rel="stylesheet" />
-          {(_.get(this.props, 'pageContext.frontmatter.template', null) === 'post') && (
-            _.get(this.props, 'pageContext.frontmatter.canonical_url', null) && (
-              <link rel="canonical" href={_.get(this.props, 'pageContext.frontmatter.canonical_url', null)} />
-            )
-          )}
-          {_.get(this.props, 'pageContext.site.siteMetadata.favicon', null) && (
-            <link rel="icon" href={withPrefix(_.get(this.props, 'pageContext.site.siteMetadata.favicon', null))} />
-          )}
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="description" content={aciklama} />
+          <meta name="theme-color" content="#ffffff" />
+          <meta property="og:site_name" content="asnus" />
+          <meta property="og:locale" content="tr_TR" />
+          <meta property="og:type" content={yazi ? 'article' : 'website'} />
+          <meta property="og:title" content={yazi ? sayfa.title : baslik} />
+          <meta property="og:description" content={aciklama} />
+          <meta property="og:url" content={site.url + url} />
+          <meta property="og:image" content={gorsel} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <link rel="preload" href={withPrefix('assets/fonts/outfit-latin-600.woff2')} as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="stylesheet" href={withPrefix('assets/fonts/outfit.css')} />
+          <link rel="stylesheet" href={withPrefix('assets/css/ortak.css')} />
+          {yazi && sayfa.canonical_url && <link rel="canonical" href={sayfa.canonical_url} />}
+          <link rel="icon" href={withPrefix(site.favicon)} sizes="48x48" />
+          <link rel="icon" href={withPrefix('images/favicon.svg')} type="image/svg+xml" />
+          <link rel="apple-touch-icon" href={withPrefix('images/apple-touch-icon.png')} />
+          <link rel="manifest" href={withPrefix('site.webmanifest')} />
         </Helmet>
 
-        <div id="page" className={'site style-' + _.get(this.props, 'pageContext.site.siteMetadata.layout_style', null) + ' palette-' + _.get(this.props, 'pageContext.site.siteMetadata.palette', null)}>
+        <div id="page" className="site">
+          <a className="atla" href="#main">İçeriğe geç</a>
           <Header {...this.props} />
-          <div id="content" className="site-content">
-            <div className="inner">
-              <main id="main" className="site-main">
-                {this.props.children}
-              </main>
-              <Footer {...this.props} />
-            </div>
-          </div>
+          <main id="main">
+            {this.props.children}
+          </main>
+          <Footer {...this.props} />
         </div>
       </React.Fragment>
     );

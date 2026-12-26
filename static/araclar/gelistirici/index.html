@@ -3,10 +3,16 @@
   <head>
     <base href="/araclar/gelistirici/">
     <meta charset="UTF-8" />
-    <link rel="icon" href="/images/favicon.ico" />
+    <link rel="icon" href="/images/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/assets/fonts/outfit.css" />
+    <!-- Sitede seçilen tema burada da geçerli olsun -->
+    <script>try { var t = localStorage.getItem('tema'); if (t) localStorage.setItem('vueuse-color-scheme', t === 'koyu' ? 'dark' : 'light'); } catch (e) {}</script>
+    <meta property="og:image" content="https://asnus.com/images/paylasim.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Asnus Geliştirici & Web Araçları (100+ Ücretsiz Online Araç) | Asnus</title>
-    <meta itemprop="name" content="Asnus Geliştirici & Web Araçları" />
+    <title>asnus Geliştirici & Web Araçları (100+ Ücretsiz Online Araç) | asnus</title>
+    <meta itemprop="name" content="asnus Geliştirici & Web Araçları" />
     <meta
       name="description"
       content="Yazılımcılar, tasarımcılar ve web geliştiricileri için 100'den fazla ücretsiz çevrimiçi araç: Token üretici, Hash, Bcrypt, JSON/YAML/XML dönüştürücü, Regex test, QR Kod, Subnet, Crontab ve daha fazlası."
@@ -40,7 +46,7 @@
 
     <meta property="og:url" content="https://asnus.com/araclar/gelistirici/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Asnus Geliştirici & Web Araçları (100+ Ücretsiz Online Araç)" />
+    <meta property="og:title" content="asnus Geliştirici & Web Araçları (100+ Ücretsiz Online Araç)" />
     <meta
       property="og:description"
       content="Yazılımcılar, tasarımcılar ve web geliştiricileri için 100'den fazla ücretsiz çevrimiçi araç."
@@ -51,19 +57,10 @@
     <link rel="manifest" href="/araclar/gelistirici/manifest.webmanifest">
   </head>
   <body>
-    <!-- Asnus Top Navigation Bar -->
-    <div style="background-color: #0f172a; color: #f8fafc; padding: 10px 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 99999;">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <a href="/araclar/" style="color: #22c55e; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-          <span>←</span> Asnus Çevrimiçi Araçlar Merkezi'ne Dön
-        </a>
-      </div>
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="background: rgba(34, 197, 94, 0.15); color: #4ade80; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 700; border: 1px solid rgba(34, 197, 94, 0.3);">
-          ⚡ 100+ Araç Aktif
-        </span>
-        <a href="/" style="color: #94a3b8; text-decoration: none; font-size: 12px; font-weight: 600;">asnus.com</a>
-      </div>
+    <!-- asnus üst çubuğu -->
+    <div style="background-color: #0E1A4A; padding: 0 20px; min-height: 56px; font: 500 15px/1.3 'Outfit', system-ui, sans-serif; display: flex; gap: 24px; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99999;">
+      <a href="/" style="line-height: 0;"><img src="/images/logo-koyu.svg" alt="asnus" width="114" height="23" /></a>
+      <a href="/araclar/" style="color: #ffffff; text-decoration: none;">← Tüm araçlar</a>
     </div>
 
     <div id="app"></div>

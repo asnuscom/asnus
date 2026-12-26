@@ -1,0 +1,11 @@
+.form-ic > p { max-width: 34em; }
+.form-group { margin-bottom: 22px; }
+.form-group > label { display: block; font-weight: 500; color: var(--baslik); margin-bottom: 6px; }
+.form-group input:not([type="checkbox"]), .form-group select, .form-group textarea {
+  width: 100%; border: 1px solid var(--alan-cizgi); border-radius: 8px; background: var(--yuzey); color: var(--baslik);
+  font: 400 18px/1.4 'Outfit', system-ui, sans-serif; padding: 12px 14px;
+  &:focus { outline: 3px solid rgba(74, 109, 255, .35); outline-offset: 0; border-color: var(--kobalt); }
+  &::placeholder { color: var(--soluk); }
+}
+.form-checkbox { display: flex; align-items: flex-start; gap: 12px; input { flex: none; width: 20px; height: 20px; margin: 5px 0 0; accent-color: var(--kobalt); } > label { font-weight: 400; color: var(--metin); font-size: 17px; line-height: 1.5; margin: 0; } }
+.form-submit { margin-top: 28px; }

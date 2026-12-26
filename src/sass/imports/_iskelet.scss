@@ -1,0 +1,14 @@
+.site { overflow-x: clip; }
+
+/* İç sayfa */
+.sayfa-bas { padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(28px, 4vw, 48px); }
+.kap--dar > .sayfa-bas { padding-inline: 0; }
+.giris { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; color: var(--soluk); margin: 18px 0 0; max-width: 36em; p { margin: 0; } }
+.kapak { display: block; margin: 0 auto clamp(32px, 4vw, 48px); max-height: 460px; width: auto; border-radius: 8px; }
+.yazar-bas {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 24px;
+  img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: top; }
+  .giris { margin-top: 6px; }
+  .dugme { margin-left: auto; }
+  @media (max-width: 720px) { .dugme { margin-left: 0; } img { width: 80px; height: 80px; } }
+}

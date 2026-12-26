@@ -4,72 +4,53 @@ import _ from 'lodash';
 import {Link, withPrefix, classNames} from '../utils';
 
 export default class Header extends React.Component {
+    state = {acik: false};
+
+    componentDidMount() {
+        window.addEventListener('keydown', this.tus);
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('keydown', this.tus);
+    }
+
+    componentDidUpdate(onceki) {
+        if (_.get(onceki, 'pageContext.url') !== _.get(this.props, 'pageContext.url') && this.state.acik) {
+            this.setState({acik: false});
+        }
+    }
+
+    tus = (e) => {
+        if (e.key === 'Escape' && this.state.acik) {
+            this.setState({acik: false});
+        }
+    };
+
     render() {
+        const header = _.get(this.props, 'pageContext.site.siteMetadata.header', {});
+        const sayfa = _.trim(_.get(this.props, 'pageContext.url', ''), '/');
+        const {acik} = this.state;
         return (
-            <header id="masthead" className={'site-header ' + _.get(this.props, 'pageContext.site.siteMetadata.header.background', null)}>
-              <div className="site-header-wrap">
-                <div className="site-header-inside">
-                  <div className="site-branding">
-                    {_.get(this.props, 'pageContext.site.siteMetadata.header.profile_img', null) && (
-                    <p className="profile">
-                      <Link to={withPrefix('/')}><img src={withPrefix(_.get(this.props, 'pageContext.site.siteMetadata.header.profile_img', null))}
-                          className="avatar" alt={_.get(this.props, 'pageContext.site.siteMetadata.header.profile_img_alt', null)} /></Link>
-                    </p>
-                    )}
-                    <div className="site-identity">
-                      <p className="site-title"><Link to={withPrefix('/')}>{_.get(this.props, 'pageContext.site.siteMetadata.header.title', null)}</Link></p>
-                      {_.get(this.props, 'pageContext.site.siteMetadata.header.tagline', null) && (
-                      <p className="site-description">{_.get(this.props, 'pageContext.site.siteMetadata.header.tagline', null)}</p>
-                      )}
-                    </div>
-                    {(_.get(this.props, 'pageContext.site.siteMetadata.header.has_nav', null) || _.get(this.props, 'pageContext.site.siteMetadata.header.has_social', null)) && (
-                    <button id="menu-toggle" className="menu-toggle"><span className="screen-reader-text">Menu</span><span className="icon-menu"
-                        aria-hidden="true" /></button>
-                    )}
-                  </div>
-                  {(_.get(this.props, 'pageContext.site.siteMetadata.header.has_nav', null) || _.get(this.props, 'pageContext.site.siteMetadata.header.has_social', null)) && (
-                  <nav id="main-navigation" className="site-navigation" aria-label="Main Navigation">
-                    <div className="site-nav-wrap">
-                      <div className="site-nav-inside">
-                        {_.get(this.props, 'pageContext.site.siteMetadata.header.has_nav', null) && (
-                        <ul className="menu">
-                          {_.map(_.get(this.props, 'pageContext.site.siteMetadata.header.nav_links', null), (action, action_idx) => {
-                              let pageUrl = _.trim(_.get(this.props, 'pageContext.url', null), '/');
-                              let actionUrl = _.trim(_.get(action, 'url', null), '/');
-                              return (
-                                <li key={action_idx} className={classNames('menu-item', {'current-menu-item': pageUrl === actionUrl, 'menu-button': _.get(action, 'style', null) === 'button'})}>
-                                  <Link to={withPrefix(_.get(action, 'url', null))}
-                                    {...(_.get(action, 'new_window', null) ? ({target: '_blank'}) : null)}
-                                    {...((_.get(action, 'new_window', null) || _.get(action, 'no_follow', null)) ? ({rel: (_.get(action, 'new_window', null) ? ('noopener ') : '') + (_.get(action, 'no_follow', null) ? ('nofollow') : '')}) : null)}
-                                    className={classNames({'button': _.get(action, 'style', null) === 'button'})}>{_.get(action, 'label', null)}</Link>
-                                </li>
-                              )
-                          })}
-                        </ul>
-                        )}
-                        {_.get(this.props, 'pageContext.site.siteMetadata.header.has_social', null) && (
-                        <div className="social-links">
-                          {_.map(_.get(this.props, 'pageContext.site.siteMetadata.header.social_links', null), (action, action_idx) => (
-                          action && (
-                          <Link key={action_idx} to={withPrefix(_.get(action, 'url', null))}
-                            {...(_.get(action, 'new_window', null) ? ({target: '_blank'}) : null)}
-                            {...((_.get(action, 'new_window', null) || _.get(action, 'no_follow', null)) ? ({rel: (_.get(action, 'new_window', null) ? ('noopener ') : '') + (_.get(action, 'no_follow', null) ? ('nofollow') : '')}) : null)}
-                            className={classNames({'button button-icon': _.get(action, 'style', null) === 'icon'})}>
-                            {((_.get(action, 'style', null) === 'icon') && _.get(action, 'icon_class', null)) ? (<React.Fragment>
-                            <span className={'fab ' + _.get(action, 'icon_class', null)} aria-hidden="true"/><span className="screen-reader-text">{_.get(action, 'label', null)}</span>
-                            </React.Fragment>) : 
-                            _.get(action, 'label', null)
-                            }
-                          </Link>
-                          )
-                          ))}
-                        </div>
-                        )}
-                      </div>
-                    </div>
-                  </nav>
-                  )}
-                </div>
+            <header className={classNames('ust', {'ust--acik': acik})}>
+              <div className="kap ust-ic">
+                <Link className="ust-logo" to={withPrefix('/')}>
+                  <img className="logo-acik" src={withPrefix(header.profile_img)} alt={header.profile_img_alt} width="496" height="100" />
+                  <img className="logo-koyu" src={withPrefix('images/logo-koyu.svg')} alt={header.profile_img_alt} width="496" height="100" />
+                </Link>
+                <nav id="menu" className="ust-menu" aria-label="Ana menü">
+                  {_.map(header.nav_links, (link, i) => {
+                      const hedef = _.trim(link.url, '/');
+                      const etkin = sayfa === hedef || (hedef === 'blog' && _.startsWith(sayfa, 'posts/'));
+                      return <Link key={i} to={withPrefix(link.url)} {...(etkin ? {'aria-current': 'page'} : null)}>{link.label}</Link>;
+                  })}
+                </nav>
+                {/* Tıklamayı static/assets/js/tema.js karşılar. */}
+                <button type="button" className="tema-dugme" data-tema-dugme="" aria-label="Açık ya da koyu tema">
+                  <svg className="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+                  <svg className="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+                </button>
+                <button type="button" className="ust-dugme" aria-expanded={acik} aria-controls="menu"
+                    onClick={() => this.setState({acik: !acik})}>{acik ? 'Kapat' : 'Menü'}</button>
               </div>
             </header>
         );

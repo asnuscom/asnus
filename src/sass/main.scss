@@ -1,37 +1,7 @@
-
-// Font.
-$font: (
-  primary: ("Roboto",Helvetica,sans-serif),
-  monospace: (Consolas,Monaco,"Andale Mono","Ubuntu Mono",monospace)
-);
-
-// Palette.
-$palette: (
-  primary:       #555e69,
-  secondary:     #353535,
-  meta:          lighten(#555e69, 25%),
-  border:        #474747,
-  bg:            lighten(#555e69, 60%),
-  accent:        #1de2bc,
-  accent-blue:   #10bcf9,
-  accent-violet: #9371e6,
-  accent-orange: #fc6e51
-);
-
-@import "imports/functions";
-
-@import "../../static/assets/css/fontawesome.min.css";
-@import "../../static/assets/css/brands.min.css";
-
-@import "imports/reset";
-@import "imports/general";
-@import "imports/icons";
-@import "imports/animations";
-@import "imports/structure";
-@import "imports/header";
-@import "imports/posts-pages";
-//@import "imports/post-navigation";
-@import "imports/sections";
-@import "imports/footer";
-@import "imports/palettes";
-@import "imports/banner";
+// asnus kurumsal kimliği: tek yazı tipi (Outfit), tek renk ailesi (gece lacivertinden kobalta).
+// Yazı tipi dosyaları static/assets/fonts/outfit.css içinde.
+@import "imports/temel";
+@import "imports/iskelet";
+@import "imports/anasayfa";
+@import "imports/yazilar";
+@import "imports/form";

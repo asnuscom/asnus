@@ -9,8 +9,8 @@ excerpt: ''
 canonical_url: ''
 author: sametsunman
 template: post
-thumb_img_path: images/copyToClipBoard.jpg
-content_img_path: images/copyToClipBoard.jpg
+thumb_img_path: images/copyToClipboard.jpg
+content_img_path: images/copyToClipboard.jpg
 ---
 
 React projemde aşağıdaki gibi farklı componentlerden oluşan bir yapım vardı. Buradaki tüm yazılanları müşteri bir buton yardımı ile kopyalamak istiyordu. 

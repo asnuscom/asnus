@@ -19,21 +19,27 @@ ROOT = Path(__file__).parent
 OUT = ROOT.parent / "static" / "apps"
 SUPPORT = "destek@asnus.com"
 DOMAIN = ""  # asnus.com ana sitesinin alt yolu; CNAME gerekmez.
-SITE_NAME = "Asnus"
+SITE_NAME = "asnus"
 YEAR = "2026"
 
-LOGO_SVG = (
-    '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0" stop-color="#5B8CFF"/><stop offset="1" stop-color="#7B4DFF"/></linearGradient></defs>'
-    '<rect width="32" height="32" rx="9" fill="url(#lg)"/>'
-    '<path d="M9.5 23 15 9h2l5.5 14h-2.7l-1.3-3.6h-5L12.2 23zm4.3-5.9h3.4L15.5 12z" fill="#fff"/></svg>'
-)
+# Logo, simge ve yazı tipi ana siteden gelir (static/images, static/assets/fonts).
+LOGO = ('<img class="logo-acik" src="/images/logo.svg" alt="asnus" width="496" height="100">'
+        '<img class="logo-koyu" src="/images/logo-koyu.svg" alt="asnus" width="496" height="100">')
+
+
+def parca(ad: str) -> str:
+    """Üst ve alt bölüm /araclar/ sayfalarıyla aynı dosyadan gelir."""
+    return (ROOT / "ortak" / f"{ad}.html").read_text(encoding="utf-8").strip()
+
+
+UST = parca("ust").replace('<a href="/apps/">', '<a href="/apps/" aria-current="page">')
+ALT = parca("alt")
 
 
 def page(title: str, body: str, depth: int, description: str = "") -> str:
     """Ortak sayfa iskeleti. depth: kök dizine göre derinlik (göreli bağlantılar için)."""
     up = "../" * depth
-    desc = html.escape(description or "Asnus uygulamaları: gizlilik politikaları ve hesap silme.")
+    desc = html.escape(description or "asnus uygulamaları: gizlilik politikaları ve hesap silme.")
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -41,25 +47,25 @@ def page(title: str, body: str, depth: int, description: str = "") -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="asnus">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://asnus.com/images/paylasim.png">
+<link rel="icon" href="/images/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<script src="/assets/js/tema.js"></script>
+<link rel="stylesheet" href="/assets/fonts/outfit.css">
+<link rel="stylesheet" href="/assets/css/ortak.css">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="{up or './'}">{LOGO_SVG}<span>{SITE_NAME}</span></a>
-    <nav><a href="{up}#uygulamalar">Uygulamalar</a><a href="{up}#iletisim">İletişim</a></nav>
-  </div>
-</header>
+{UST}
 <main class="wrap">
 {body}
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© {YEAR} {SITE_NAME}</span>
-    <a href="mailto:{SUPPORT}">{SUPPORT}</a>
-  </div>
-</footer>
+{ALT}
 </body>
 </html>
 """
@@ -81,17 +87,33 @@ def app_links(app, prefix: str) -> str:
     )
 
 
+def magaza_linkleri(app) -> str:
+    return "".join(f'<a class="btn" href="{app[k]}">{ad}</a>' for k, ad in (("apple", "App Store"), ("play", "Google Play")) if app.get(k))
+
+
 def app_header(app, depth: int, subtitle: str) -> str:
     up = "../" * depth
+    # Uygulamanın kendi sayfasında başlık zaten adıdır, üstte tekrar yazılmaz.
+    ust = "" if subtitle == app["name"] else f'<p class="eyebrow"><a href="{up}{app["slug"]}/">{html.escape(app["name"])}</a></p>'
     return f"""
 <div class="app-head">
   <img class="app-icon" src="{up}{app['icon']}" alt="" width="72" height="72">
   <div>
-    <p class="eyebrow"><a href="{up}{app['slug']}/">{html.escape(app['name'])}</a></p>
+    {ust}
     <h1>{html.escape(subtitle)}</h1>
     <p class="muted">Son güncelleme: {app['updated']} · Geliştirici: {SITE_NAME}</p>
   </div>
 </div>"""
+
+
+def gorsel(app) -> str:
+    """Uygulama sayfasındaki tanıtım panosu (apps.json → vitrin)."""
+    v = app.get("vitrin", {})
+    if not v.get("gorsel"):
+        return ""
+    telefon = f'<img class="pano-telefon" src="../{v["telefon"]}" alt="">' if v.get("telefon") else ""
+    return (f'<div class="pano pano--{v["duzen"]}" style="background:{v["zemin"]}">'
+            f'<img class="pano-gorsel" src="../{v["gorsel"]}" alt="{html.escape(app["name"])} ekran görüntüsü">{telefon}</div>')
 
 
 def build():
@@ -100,14 +122,18 @@ def build():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
-    (OUT / "assets" / "favicon.svg").write_text(LOGO_SVG.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
+    # Eski adresi kullanan önbellekler için simge burada da durur.
+    shutil.copy(ROOT.parent / "static" / "images" / "a.svg", OUT / "assets" / "favicon.svg")
 
     # ---- Ana sayfa ----
     cards = []
     for a in apps:
+        baglanti = a.get("url") or a["slug"] + "/"
+        linkler = magaza_linkleri(a) + ('<a class="btn" href="/gizlilik-politikasi/">Gizlilik politikası</a>'
+                                        if a.get("url") else app_links(a, ""))
         cards.append(f"""
-<article class="card">
-  <a class="card-top" href="{a['slug']}/">
+<article class="card" id="{a['slug']}">
+  <a class="card-top" href="{baglanti}">
     <img class="app-icon" src="{a['icon']}" alt="" width="64" height="64">
     <div>
       <h3>{html.escape(a['name'])}</h3>
@@ -115,13 +141,13 @@ def build():
     </div>
   </a>
   <p>{html.escape(a['tagline'])}</p>
-  <div class="links">{app_links(a, '')}</div>
+  <div class="links">{linkler}</div>
 </article>""")
     home = f"""
 <section class="hero">
-  <h1>Basit, kullanışlı ve gizliliğinize saygılı uygulamalar.</h1>
-  <p>{SITE_NAME}, günlük hayatı kolaylaştıran Android ve Android TV uygulamaları geliştirir.
-  Her uygulamanın gizlilik politikasına ve hesap/veri silme adımlarına bu sayfadan ulaşabilirsiniz.</p>
+  <h1>Uygulamalar</h1>
+  <p>Günlük hayatı kolaylaştıran Android, iOS ve Android TV uygulamaları geliştiriyoruz.
+  Gizlilik politikaları ve hesap/veri silme adımları da bu sayfadadır.</p>
 </section>
 <section id="uygulamalar">
   <h2 class="section-title">Uygulamalar</h2>
@@ -132,9 +158,10 @@ def build():
   <p>Soru, öneri, hata bildirimi veya veri talepleriniz için bize yazın. Genellikle birkaç iş günü içinde yanıt veririz.</p>
   <a class="btn primary" href="mailto:{SUPPORT}">{SUPPORT}</a>
 </section>"""
-    (OUT / "index.html").write_text(page(f"{SITE_NAME}: Uygulamalar", home, 0), encoding="utf-8")
+    (OUT / "index.html").write_text(page(f"Uygulamalar | {SITE_NAME}", home, 0), encoding="utf-8")
 
-    # ---- Uygulama sayfaları ----
+    # ---- Uygulama sayfaları ---- ("url" alanı olanların sayfası burada üretilmez)
+    apps = [a for a in apps if not a.get("url")]
     for a in apps:
         s = a["slug"]
         src = ROOT / "content" / s
@@ -154,9 +181,11 @@ def build():
 {app_header(a, 1, a['name'])}
 <p class="lead">{html.escape(a['tagline'])}</p>
 <div class="chips">{chips(a['platforms'])}</div>
+{gorsel(a)}
 <div class="prose">{about}</div>
-<div class="links big">{app_links(a, '../')}</div>
-<p class="muted small">Paket adı: <code>{a['package']}</code></p>"""
+<div class="links big">{magaza_linkleri(a)}{app_links(a, '../')}</div>
+<p class="muted small">Paket adı: <code>{a['package']}</code></p>
+<p class="imza">bir <a href="/">{LOGO}</a> uygulaması</p>"""
         d = OUT / s
         (d / "gizlilik").mkdir(parents=True)
         (d / "hesap-silme").mkdir(parents=True)

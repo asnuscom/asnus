@@ -8,7 +8,8 @@ export default function Link({ children, to, activeClassName, partiallyActive, .
     // Tailor the following test to your environment.
     // This example assumes that any internal link (intended for Gatsby)
     // will start with exactly one slash, and that anything else is external.
-    const internal = /^\/(?!\/)/.test(to);
+    // /apps/ ve /araclar/ static/ altındaki hazır sayfalardır, Gatsby yönlendirmesine girmez.
+    const internal = /^\/(?!\/)/.test(to) && !/^\/(apps|araclar)(\/|$)/.test(to);
 
     // Use Gatsby Link for internal links, and <a> for others
     if (internal) {

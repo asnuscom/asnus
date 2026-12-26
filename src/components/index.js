@@ -6,7 +6,11 @@ import SectionContent from './SectionContent';
 import SectionForm from './SectionForm';
 import SectionHero from './SectionHero';
 import SectionPosts from './SectionPosts';
-import FeaturedPosts from './FeaturedPosts';
+import SectionApps from './SectionApps';
+import SectionTools from './SectionTools';
+import SectionMedia from './SectionMedia';
+import YaziListesi from './YaziListesi';
+import Yazarlar from './Yazarlar';
 
 import Layout from './Layout';
 
@@ -19,7 +23,11 @@ export {
     SectionForm,
     SectionHero,
     SectionPosts,
-    FeaturedPosts,
+    SectionApps,
+    SectionTools,
+    SectionMedia,
+    YaziListesi,
+    Yazarlar,
     Layout
 };
 
@@ -32,6 +40,10 @@ export default {
     SectionForm,
     SectionHero,
     SectionPosts,
-    FeaturedPosts,
+    SectionApps,
+    SectionTools,
+    SectionMedia,
+    YaziListesi,
+    Yazarlar,
     Layout
 };

@@ -1,10 +1,11 @@
 import React from 'react';
 import _ from 'lodash';
-import moment from 'moment-strftime';
 import { graphql } from 'gatsby';
 
-import { Layout } from '../components/index';
+import { Layout, Yazarlar } from '../components/index';
+import { yazarListesi } from '../components/Yazarlar';
 import { htmlToReact, withPrefix } from '../utils';
+import tarih from '../utils/tarih';
 
 // this minimal GraphQL query ensures that when 'gatsby develop' is running,
 // any changes to content files are reflected in browser
@@ -18,38 +19,22 @@ export const query = graphql`
 
 export default class Post extends React.Component {
   render() {
+    const f = _.get(this.props, 'pageContext.frontmatter', {});
+    const t = tarih(f.date);
     return (
       <Layout {...this.props}>
-        <article className="post post-full">
-          <header className="post-header inner-sm">
-            <div style={{display: 'flex'}}>
-            {_.get(this.props, 'pageContext.frontmatter.author', null) && (_.split(_.get(this.props, 'pageContext.frontmatter.author', null), ',').map((author, index) => {
-              return <a href={withPrefix(author.trim())}  className="author" >
-                <img className="profile-pic" src={withPrefix('images/' + author.trim() + '.png')} alt="profile_pic" />
-                <h6>{htmlToReact(author.trim())}</h6>
-              </a>
-            })
-            )}
+        <article className="kap kap--dar">
+          <header className="sayfa-bas">
+            <h1>{f.title}</h1>
+            {f.subtitle && <div className="giris">{htmlToReact(f.subtitle)}</div>}
+            <div className="kunye kunye--yazi">
+              {yazarListesi(f.author).map((y) => <img key={y} src={withPrefix('images/' + y + '.png')} alt="" width="40" height="40" />)}
+              <Yazarlar author={f.author} />
+              {t && <time dateTime={t.iso}>{t.metin}</time>}
             </div>
-            <h1 className="post-title underline">{_.get(this.props, 'pageContext.frontmatter.title', null)}</h1>
-            {_.get(this.props, 'pageContext.frontmatter.subtitle', null) && (
-              <div className="post-subtitle">
-                {htmlToReact(_.get(this.props, 'pageContext.frontmatter.subtitle', null))}
-              </div>
-            )}
           </header>
-          {_.get(this.props, 'pageContext.frontmatter.content_img_path', null) && (
-            <div className="post-image">
-              <img src={withPrefix(_.get(this.props, 'pageContext.frontmatter.content_img_path', null))} alt={_.get(this.props, 'pageContext.frontmatter.content_img_alt', null)} />
-            </div>
-          )}
-          <div className="post-content inner-sm">
-            {htmlToReact(_.get(this.props, 'pageContext.html', null))}
-          </div>
-          <footer className="post-meta inner-sm">
-            <time className="published"
-              dateTime={moment(_.get(this.props, 'pageContext.frontmatter.date', null)).strftime('%Y-%m-%d %H:%M')}>{moment(_.get(this.props, 'pageContext.frontmatter.date', null)).strftime('%A, %B %e, %Y')}</time>
-          </footer>
+          {f.content_img_path && <img className="kapak" src={withPrefix(f.content_img_path)} alt={f.content_img_alt || ''} />}
+          <div className="metin sayfa-govde">{htmlToReact(_.get(this.props, 'pageContext.html', null))}</div>
         </article>
       </Layout>
     );

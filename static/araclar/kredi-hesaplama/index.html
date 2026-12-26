@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kredi Hesaplama 2026 - İhtiyaç, Konut ve Taşıt Kredisi Taksit Hesaplayıcı | Asnus</title>
+  <title>Kredi Hesaplama 2026 - İhtiyaç, Konut ve Taşıt Kredisi Taksit Hesaplayıcı | asnus</title>
   <meta name="description" content="2026 banka faiz oranlarına göre aylık taksit tutarı, toplam faiz, KKDF ve BSMV vergi kesintileri ile ay ay ayrıntılı kredi geri ödeme (itfa) planı tablosu.">
   <link rel="canonical" href="https://asnus.com/araclar/kredi-hesaplama/">
-  <link rel="icon" href="/images/favicon.ico">
+  <link rel="icon" href="/images/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://asnus.com/images/paylasim.png">
 
   <!-- Google Fonts & Tailwind CSS CDN -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <script src="/assets/js/tema.js"></script>
+  <link rel="stylesheet" href="/assets/fonts/outfit.css">
+  <link rel="stylesheet" href="/assets/css/ortak.css">
+  <link rel="stylesheet" href="/assets/css/arac.css">
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Tag (gtag.js) -->
@@ -74,81 +79,33 @@
   }
   </script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-              900: '#14532d',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <script src="/assets/js/arac-tema.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+<body class="antialiased">
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 backdrop-blur-md bg-white/95">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5">
-          <img src="/images/logo.svg" alt="Asnus" class="h-8 w-auto">
-          <span class="font-extrabold text-slate-900 text-lg tracking-tight">Asnus</span>
-          <span class="text-[11px] bg-brand-100 text-brand-800 font-bold px-2 py-0.5 rounded-full ml-0.5">Araçlar</span>
-        </a>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="/araclar/" class="text-xs sm:text-sm font-bold text-brand-700 hover:text-brand-800 px-3 py-1.5 rounded-xl bg-brand-50 border border-brand-200 transition flex items-center gap-1">
-          <span>←</span> Tüm Araçlar
-        </a>
-        <a href="/blog/" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 px-2 py-1.5 hidden sm:inline-block">Blog</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Breadcrumb -->
-  <div class="bg-slate-100/60 border-b border-slate-200/80 py-2 px-4 text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto flex items-center gap-1.5">
-      <a href="/" class="hover:text-slate-900">Anasayfa</a>
-      <span>/</span>
-      <a href="/araclar/" class="hover:text-slate-900">Araçlar</a>
-      <span>/</span>
-      <span class="text-slate-800 font-bold">Kredi Hesaplama & Amortisman Planı</span>
-    </div>
+  <header class="ust">
+  <div class="kap ust-ic">
+    <a class="ust-logo" href="/"><img class="logo-acik" src="/images/logo.svg" alt="asnus" width="496" height="100"><img class="logo-koyu" src="/images/logo-koyu.svg" alt="asnus" width="496" height="100"></a>
+    <nav id="menu" class="ust-menu" aria-label="Ana menü"><a href="/apps/">Uygulamalar</a><a href="/araclar/" aria-current="page">Araçlar</a><a href="/blog/">Yazılar</a><a href="/about/">Hakkımızda</a><a href="/contact/">İletişim</a></nav>
+    <button type="button" class="tema-dugme" data-tema-dugme aria-label="Açık ya da koyu tema"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+    <button type="button" class="ust-dugme" data-menu-dugme aria-expanded="false" aria-controls="menu">Menü</button>
   </div>
+</header>
+
+  <nav class="kap arac-yol" aria-label="Konum"><a href="/araclar/">Araçlar</a> / Kredi Hesaplama & Amortisman Planı</nav>
 
   <!-- Hero Section -->
-  <section class="bg-gradient-to-b from-blue-50/60 via-slate-50 to-slate-50 pt-8 pb-4 border-b border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 text-center space-y-2">
-      <span class="inline-flex items-center gap-1.5 bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-        <span>🏦</span> KKDF & BSMV Yasal Vergi Uyumlu
-      </span>
-      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-        Kredi Hesaplama & Geri Ödeme Planı
-      </h1>
-      <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
-        İhtiyaç, konut veya taşıt kredinizi hesaplayın; aylık taksit tutarını, toplam faiz yükünü ve ay ay anapara-faiz dökümlü amortisman tablosunu anında görün.
-      </p>
-    </div>
+  <section class="kap arac-bas">
+    <span class="arac-rozet">KKDF & BSMV Yasal Vergi Uyumlu</span>
+    <h1>Kredi Hesaplama & Geri Ödeme Planı</h1>
+    <p>İhtiyaç, konut veya taşıt kredinizi hesaplayın; aylık taksit tutarını, toplam faiz yükünü ve ay ay anapara-faiz dökümlü amortisman tablosunu anında görün.</p>
   </section>
 
   <!-- Google AdSense Top Banner -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div class="w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
-      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">REKLAM ALANI</span>
+    <div class="reklam w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
+      <span class="text-xs  font-mono  text-slate-400 block mb-1">Reklam</span>
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="ca-pub-1373717518987632"
@@ -160,7 +117,7 @@
   </div>
 
   <!-- Main Calculator Grid -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-8">
+  <main class="kap py-8 flex-1 space-y-8">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -168,26 +125,26 @@
       <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Kredi Parametreleri</h2>
+          <h2 class="text-lg font-semibold text-slate-900">Kredi Parametreleri</h2>
           <p class="text-xs text-slate-500 mt-0.5">Kredi türünü, tutarı ve faiz oranını belirleyin.</p>
         </div>
 
         <div class="space-y-5">
           <!-- Kredi Türü Seçimi -->
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1.5 uppercase tracking-wide">Kredi Türü</label>
+            <label class="text-xs font-semibold text-slate-700 block mb-1.5 ">Kredi Türü</label>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="setLoanType('ihtiyac')" id="btn-type-ihtiyac" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-slate-900 text-white border-slate-900 shadow-sm">
+              <button type="button" onclick="setLoanType('ihtiyac')" id="btn-type-ihtiyac" class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition text-center bg-slate-900 text-white border-slate-900 shadow-sm">
                 İhtiyaç Kredisi
               </button>
-              <button type="button" onclick="setLoanType('konut')" id="btn-type-konut" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              <button type="button" onclick="setLoanType('konut')" id="btn-type-konut" class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
                 Konut Kredisi
               </button>
-              <button type="button" onclick="setLoanType('tasit')" id="btn-type-tasit" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              <button type="button" onclick="setLoanType('tasit')" id="btn-type-tasit" class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
                 Taşıt Kredisi
               </button>
             </div>
-            <div class="mt-2 text-[11px] font-mono text-slate-500" id="tax-info-text">
+            <div class="mt-2 text-xs font-mono text-slate-500" id="tax-info-text">
               Yasal Vergi: %15 KKDF + %15 BSMV
             </div>
           </div>
@@ -195,30 +152,30 @@
           <!-- Kredi Tutarı -->
           <div>
             <div class="flex justify-between items-center mb-1">
-              <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Kredi Tutarı (TL)</label>
-              <span id="display-loan-amount" class="text-xs font-bold font-mono text-brand-700">100.000 TL</span>
+              <label class="text-xs font-semibold text-slate-700 ">Kredi Tutarı (TL)</label>
+              <span id="display-loan-amount" class="text-xs font-semibold font-mono text-brand-700">100.000 TL</span>
             </div>
             <div class="relative">
-              <input type="number" id="input-loan-amount" value="100000" step="5000" min="5000" max="10000000" oninput="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <input type="number" id="input-loan-amount" value="100000" step="5000" min="5000" max="10000000" oninput="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
               <span class="absolute right-3.5 top-3 text-xs font-semibold text-slate-400">TL</span>
             </div>
             <!-- Hızlı Butonlar -->
             <div class="flex flex-wrap gap-1.5 mt-2">
-              <button type="button" onclick="setAmount(50000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">50 Bin</button>
-              <button type="button" onclick="setAmount(100000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">100 Bin</button>
-              <button type="button" onclick="setAmount(250000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">250 Bin</button>
-              <button type="button" onclick="setAmount(500000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">500 Bin</button>
-              <button type="button" onclick="setAmount(1000000)" class="text-[11px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">1 Milyon</button>
+              <button type="button" onclick="setAmount(50000)" class="text-xs font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">50 Bin</button>
+              <button type="button" onclick="setAmount(100000)" class="text-xs font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">100 Bin</button>
+              <button type="button" onclick="setAmount(250000)" class="text-xs font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">250 Bin</button>
+              <button type="button" onclick="setAmount(500000)" class="text-xs font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">500 Bin</button>
+              <button type="button" onclick="setAmount(1000000)" class="text-xs font-mono font-semibold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg">1 Milyon</button>
             </div>
           </div>
 
           <!-- Vade (Ay) -->
           <div>
             <div class="flex justify-between items-center mb-1">
-              <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Vade Süresi</label>
-              <span id="display-vade" class="text-xs font-bold font-mono text-brand-700">24 Ay</span>
+              <label class="text-xs font-semibold text-slate-700 ">Vade Süresi</label>
+              <span id="display-vade" class="text-xs font-semibold font-mono text-brand-700">24 Ay</span>
             </div>
-            <select id="input-vade" onchange="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800">
+            <select id="input-vade" onchange="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-800">
               <option value="6">6 Ay</option>
               <option value="12">12 Ay (1 Yıl)</option>
               <option value="18">18 Ay</option>
@@ -233,11 +190,11 @@
           <!-- Aylık Faiz Oranı (%) -->
           <div>
             <div class="flex justify-between items-center mb-1">
-              <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Aylık Faiz Oranı (%)</label>
-              <span class="text-[11px] text-slate-400">Örn: 3.49%</span>
+              <label class="text-xs font-semibold text-slate-700 ">Aylık Faiz Oranı (%)</label>
+              <span class="text-xs text-slate-400">Örn: 3.49%</span>
             </div>
             <div class="relative">
-              <input type="number" id="input-interest-rate" value="3.49" step="0.05" min="0.1" max="15" oninput="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <input type="number" id="input-interest-rate" value="3.49" step="0.05" min="0.1" max="15" oninput="calcLoan()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
               <span class="absolute right-3.5 top-3 text-xs font-semibold text-slate-400">% / Ay</span>
             </div>
           </div>
@@ -253,33 +210,33 @@
         <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-7 rounded-3xl shadow-xl space-y-6">
           <div class="flex items-center justify-between border-b border-slate-700 pb-4">
             <div>
-              <span class="text-xs text-slate-400 font-semibold uppercase">Aylık Taksit Tutarı</span>
-              <h3 id="res-monthly-installment" class="text-3xl sm:text-4xl font-black text-brand-400 mt-0.5 font-mono">
+              <span class="text-xs text-slate-400 font-semibold ">Aylık Taksit Tutarı</span>
+              <h3 id="res-monthly-installment" class="text-3xl sm:text-4xl font-semibold text-brand-400 mt-0.5 font-mono">
                 6.842 TL
               </h3>
             </div>
             <div class="text-right">
-              <span class="text-[11px] text-slate-400 block font-mono">Efektif Aylık Faiz</span>
-              <span id="res-effective-rate" class="text-sm font-bold text-slate-200 font-mono">%4.537 / ay</span>
+              <span class="text-xs text-slate-400 block font-mono">Efektif Aylık Faiz</span>
+              <span id="res-effective-rate" class="text-sm font-semibold text-slate-200 font-mono">%4.537 / ay</span>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
             <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
-              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">Kredi Tutarı</span>
-              <strong id="res-total-principal" class="text-sm font-bold text-white block mt-0.5">100.000 TL</strong>
+              <span class="text-xs text-slate-400 block  font-sans font-semibold">Kredi Tutarı</span>
+              <strong id="res-total-principal" class="text-sm font-semibold text-white block mt-0.5">100.000 TL</strong>
             </div>
             <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
-              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">Toplam Faiz</span>
-              <strong id="res-total-interest" class="text-sm font-bold text-amber-400 block mt-0.5">49.400 TL</strong>
+              <span class="text-xs text-slate-400 block  font-sans font-semibold">Toplam Faiz</span>
+              <strong id="res-total-interest" class="text-sm font-semibold text-amber-400 block mt-0.5">49.400 TL</strong>
             </div>
             <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
-              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">KKDF + BSMV</span>
-              <strong id="res-total-tax" class="text-sm font-bold text-rose-400 block mt-0.5">14.820 TL</strong>
+              <span class="text-xs text-slate-400 block  font-sans font-semibold">KKDF + BSMV</span>
+              <strong id="res-total-tax" class="text-sm font-semibold text-rose-400 block mt-0.5">14.820 TL</strong>
             </div>
             <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700">
-              <span class="text-[10px] text-slate-400 block uppercase font-sans font-bold">Toplam Geri Ödeme</span>
-              <strong id="res-total-payment" class="text-sm font-black text-brand-400 block mt-0.5">164.220 TL</strong>
+              <span class="text-xs text-slate-400 block  font-sans font-semibold">Toplam Geri Ödeme</span>
+              <strong id="res-total-payment" class="text-sm font-semibold text-brand-400 block mt-0.5">164.220 TL</strong>
             </div>
           </div>
         </div>
@@ -288,17 +245,17 @@
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-base">Geri Ödeme Planı (İtfa Tablosu)</h3>
+              <h3 class="font-semibold text-slate-900 text-base">Geri Ödeme Planı (İtfa Tablosu)</h3>
               <p class="text-xs text-slate-500">Her ay anaparadan düşen ve faize giden tutarların tam dökümü</p>
             </div>
-            <button onclick="exportToCSV()" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl border border-slate-300 transition flex items-center gap-1.5">
-              <span>📥</span> Excel / CSV İndir
+            <button onclick="exportToCSV()" class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl border border-slate-300 transition flex items-center gap-1.5">
+              Excel / CSV İndir
             </button>
           </div>
 
           <div class="overflow-x-auto max-h-96">
             <table class="w-full text-xs text-left" id="amortization-table">
-              <thead class="sticky top-0 bg-slate-100 text-slate-600 font-mono uppercase text-[11px]">
+              <thead class="sticky top-0 bg-slate-100 text-slate-600 font-mono  text-xs">
                 <tr>
                   <th class="py-2.5 px-3">Taksit</th>
                   <th class="py-2.5 px-3 text-right">Taksit Tutarı</th>
@@ -321,28 +278,28 @@
 
     <!-- REHBER & BİLGİ BÖLÜMÜ -->
     <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-      <h3 class="text-xl font-extrabold text-slate-900">Kredi Hesaplamasında Dikkat Edilmesi Gerekenler</h3>
+      <h3 class="text-xl font-semibold text-slate-900">Kredi Hesaplamasında Dikkat Edilmesi Gerekenler</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 leading-relaxed">
         <div class="space-y-2">
-          <h4 class="font-bold text-slate-900 text-sm">Akdi Faiz ile Efektif Faiz Arasındaki Fark Nedir?</h4>
+          <h4 class="font-semibold text-slate-900 text-sm">Akdi Faiz ile Efektif Faiz Arasındaki Fark Nedir?</h4>
           <p>
             Bankaların ilan ettiği faiz oranı <em>akdi faiz</em>dir. Ancak ihtiyaç ve taşıt kredilerinde faiz tutarının üzerine devlet adına KKDF ve BSMV vergileri eklenir. Bu vergiler maliyetinizi yaklaşık %20 ile %30 oranında artırarak <em>efektif faiz</em>i oluşturur.
           </p>
         </div>
         <div class="space-y-2">
-          <h4 class="font-bold text-slate-900 text-sm">Neden İlk Aylarda Anapara Daha Az Düşer?</h4>
+          <h4 class="font-semibold text-slate-900 text-sm">Neden İlk Aylarda Anapara Daha Az Düşer?</h4>
           <p>
             Eşit taksitli kredilerde (Fransız amortisman modeli) faiz her ay kalan anapara üzerinden hesaplanır. Başlangıçta borcunuz en yüksek seviyede olduğundan taksitinizin büyük kısmı faize gider; son aylara doğru ise faiz azalır ve anapara ödemesi hızlanır.
           </p>
         </div>
         <div class="space-y-2">
-          <h4 class="font-bold text-slate-900 text-sm">Konut Kredisinde Vergi Muafiyeti</h4>
+          <h4 class="font-semibold text-slate-900 text-sm">Konut Kredisinde Vergi Muafiyeti</h4>
           <p>
             Bireysel konut alım kredileri 6802 sayılı Gider Vergileri Kanunu kapsamında KKDF (%0) ve BSMV'den (%0) tamamen muaftır. Bu nedenle konut kredisinde brüt faiz doğrudan efektif faize eşittir.
           </p>
         </div>
         <div class="space-y-2">
-          <h4 class="font-bold text-slate-900 text-sm">Erken Kapatma veya Ara Ödeme Cezası Var mı?</h4>
+          <h4 class="font-semibold text-slate-900 text-sm">Erken Kapatma veya Ara Ödeme Cezası Var mı?</h4>
           <p>
             İhtiyaç kredilerinde erken kapatma cezası yasal olarak alınamaz. Konut kredilerinde ise kalan vadesi 36 ayı aşmayan kredilerde en fazla %1, 36 ayı aşanlarda ise en fazla %2 erken ödeme tazminatı uygulanabilir.
           </p>
@@ -354,8 +311,8 @@
 
   <!-- Google AdSense Bottom Banner -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <div class="w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
-      <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">SPONSORLU BAĞLANTI</span>
+    <div class="reklam w-full bg-slate-100 rounded-2xl border border-slate-200/80 p-2 text-center text-xs text-slate-400 min-h-[90px] flex flex-col items-center justify-center">
+      <span class="text-xs  font-mono  text-slate-400 block mb-1">Reklam</span>
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="ca-pub-1373717518987632"
@@ -367,22 +324,14 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 space-y-3">
-      <div class="flex justify-center items-center gap-4 text-slate-600 font-semibold">
-        <a href="/" class="hover:text-slate-900">Anasayfa</a>
-        <span>•</span>
-        <a href="/blog/" class="hover:text-slate-900">Blog</a>
-        <span>•</span>
-        <a href="/araclar/" class="hover:text-slate-900">Tüm Araçlar</a>
-        <span>•</span>
-        <a href="/araclar/tasit-ve-konut-finansman-hesaplama/" class="hover:text-slate-900">Faizsiz Finansman</a>
-        <span>•</span>
-        <a href="/araclar/brutten-nete-maas-hesaplama/" class="hover:text-slate-900">Maaş Bordrosu</a>
-      </div>
-      <p>© 2026 Asnus. Tüm hakları saklıdır. Bu hesaplama tahmini geri ödeme planı sunar; kesin şartlar bankanızın sözleşmesinde geçerlidir.</p>
-    </div>
-  </footer>
+  <footer class="alt">
+  <div class="kap alt-ic">
+    <div class="alt-marka"><a href="/"><img src="/images/logo-koyu.svg" alt="asnus" width="496" height="100"></a><p>Mobil ve TV uygulamaları, web araçları, video ve teknoloji yayınları.</p></div>
+    <nav class="alt-liste" aria-label="Site bağlantıları"><a href="/apps/">Uygulamalar</a><a href="/araclar/">Araçlar</a><a href="/blog/">Yazılar</a><a href="/about/">Hakkımızda</a><a href="/contact/">İletişim</a><a href="/gizlilik-politikasi/">Gizlilik politikası</a></nav>
+    <div class="alt-liste"><a href="mailto:destek@asnus.com">destek@asnus.com</a><a href="https://www.instagram.com/asnusweb" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://github.com/asnuscom" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.youtube.com/@asnus" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+  </div>
+  <div class="kap alt-son"><p style="margin: 0 0 10px; max-width: 60em;">Bu hesaplama tahmini geri ödeme planı sunar; kesin şartlar bankanızın sözleşmesinde geçerlidir.</p>© 2026 asnus. Tüm hakları saklıdır.</div>
+</footer>
 
   <!-- JAVASCRIPT KREDİ HESAPLAMA MOTORU -->
   <script>
@@ -404,8 +353,8 @@
       const btnTas = document.getElementById('btn-type-tasit');
       const taxText = document.getElementById('tax-info-text');
 
-      const activeClass = "py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-slate-900 text-white border-slate-900 shadow-sm";
-      const inactiveClass = "py-2.5 px-2 rounded-xl text-xs font-bold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+      const activeClass = "py-2.5 px-2 rounded-xl text-xs font-semibold border transition text-center bg-slate-900 text-white border-slate-900 shadow-sm";
+      const inactiveClass = "py-2.5 px-2 rounded-xl text-xs font-semibold border transition text-center bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
 
       btnIht.className = type === 'ihtiyac' ? activeClass : inactiveClass;
       btnKon.className = type === 'konut' ? activeClass : inactiveClass;
@@ -500,12 +449,12 @@
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50 transition";
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-bold text-slate-900">${row.month}. Taksit</td>
-          <td class="py-2.5 px-3 text-right font-bold text-brand-700">${formatMoneyExact(row.payment)}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${row.month}. Taksit</td>
+          <td class="py-2.5 px-3 text-right font-semibold text-brand-700">${formatMoneyExact(row.payment)}</td>
           <td class="py-2.5 px-3 text-right text-slate-800">${formatMoneyExact(row.principalPaid)}</td>
           <td class="py-2.5 px-3 text-right text-amber-700">${formatMoneyExact(row.interestPaid)}</td>
           <td class="py-2.5 px-3 text-right text-rose-700">${formatMoneyExact(row.taxPaid)}</td>
-          <td class="py-2.5 px-3 text-right font-bold text-slate-900">${formatMoneyExact(row.remaining)}</td>
+          <td class="py-2.5 px-3 text-right font-semibold text-slate-900">${formatMoneyExact(row.remaining)}</td>
         `;
         tbody.appendChild(tr);
       });

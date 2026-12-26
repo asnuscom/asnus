@@ -16,19 +16,13 @@ export const query = graphql`
 
 export default class Advanced extends React.Component {
     render() {
+        const f = _.get(this.props, 'pageContext.frontmatter', {});
         return (
             <Layout {...this.props}>
-              {(!_.get(this.props, 'pageContext.frontmatter.hide_title', null)) && (
-              <header className="post-header inner-sm">
-                <h2 className="post-title underline">{_.get(this.props, 'pageContext.frontmatter.title', null)}</h2>
-              </header>
-              )}
-              {_.map(_.get(this.props, 'pageContext.frontmatter.sections', null), (section, section_idx) => {
-                  let component = _.upperFirst(_.camelCase(_.get(section, 'type', null)));
-                  let Component = components[component];
-                  return (
-                    <Component key={section_idx} {...this.props} section={section} site={this.props.pageContext.site} />
-                  )
+              {!f.hide_title && <header className="kap kap--dar sayfa-bas"><h1>{f.title}</h1></header>}
+              {_.map(f.sections, (section, i) => {
+                  let Component = components[_.upperFirst(_.camelCase(section.type))];
+                  return <Component key={i} {...this.props} section={section} site={this.props.pageContext.site} />;
               })}
             </Layout>
         );

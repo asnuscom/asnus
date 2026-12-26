@@ -36,10 +36,10 @@ http://georgielabs.net Bu adresten bilgisarınıza uygun olanı yükleyin.
 Aynı şekilde Google Playden (http://play.google.com/store/apps/details?id=com.georgie.SoundWire) uygulamayı telefona yükleyin.
 
 
-![images/soundware-app.jpeg](/images/soundware-app.jpeg)
+![images/soundwire-app.jpeg](/images/soundwire-app.jpeg)
 
 Şimdi ise telefonuzundaki uygulamadan bilgisayarın ip adresini girin. Ip adresi bilgisayardaki programda gözüküyor. Daha sonra ise ikona tıklayarak uygulamayı aktif edin. Bilgisayarınızdaki programda connected yazısı gördüyseniz eğer işlem başarılıdır.
 
-![images/soundware-software.png](/images/soundware-software.png)
+![images/soundwire-software.png](/images/soundwire-software.png)
 
 İşte bu kadar. İyi eğlenceler

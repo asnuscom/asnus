@@ -1,0 +1,10 @@
+[
+  { "ad": "Taşıt ve konut finansmanı", "aciklama": "Faizsiz finansmanı banka kredisiyle karşılaştırın.", "url": "/araclar/tasit-ve-konut-finansman-hesaplama/" },
+  { "ad": "Brütten nete maaş", "aciklama": "12 aylık bordro dökümü ve vergi dilimleri.", "url": "/araclar/brutten-nete-maas-hesaplama/" },
+  { "ad": "Kıdem ve ihbar tazminatı", "aciklama": "Giriş ve çıkış tarihine göre tazminat hesabı.", "url": "/araclar/kidem-ve-ihbar-tazminati-hesaplama/" },
+  { "ad": "İşsizlik maaşı", "aciklama": "Ne kadar ve kaç ay alacağınızı görün.", "url": "/araclar/issizlik-maasi-hesaplama/" },
+  { "ad": "Kredi hesaplama", "aciklama": "Taksit tutarı ve ay ay ödeme planı.", "url": "/araclar/kredi-hesaplama/" },
+  { "ad": "YKS puan hesaplama", "aciklama": "TYT ve AYT netlerinden yerleştirme puanı.", "url": "/araclar/yks-tyt-ayt-puan-hesaplama/" },
+  { "ad": "Gebelik takvimi", "aciklama": "Kaç haftalık olduğunuz ve tahmini doğum günü.", "url": "/araclar/gebelik-hesaplama/" },
+  { "ad": "Geliştirici araçları", "aciklama": "Token, hash, JSON, QR kod ve 100'den fazla araç.", "url": "/araclar/gelistirici/" }
+]
